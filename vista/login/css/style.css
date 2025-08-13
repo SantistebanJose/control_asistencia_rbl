@@ -53,7 +53,7 @@ form{
 
 .login-content h2{
 	margin: 15px 0;
-	color: #333;
+	color: #2c2c2c;
 	text-transform: uppercase;
 	font-size: 2.9rem;
 }
@@ -103,7 +103,7 @@ form{
 	bottom: -2px;
 	width: 0%;
 	height: 2px;
-	background-color: #04a1fc;
+	background-color: #f1c40f;
 	transition: .4s;
 }
 
@@ -125,7 +125,7 @@ form{
 }
 
 .input-div.focus > .i > i{
-	color: #04a1fc;
+	color: #f1c40f;
 }
 
 .input-div > div > input{
@@ -171,7 +171,7 @@ a{
 }
 
 a:hover{
-	color: #04a1fc;
+	color: #e67e22;
 }
 
 .btn{
@@ -181,7 +181,7 @@ a:hover{
 	border-radius: 25px;
 	outline: none;
 	border: none;
-	background: #04a1fc;
+	background: #f1c40f;
 	background-size: 200%;
 	font-size: 1.2rem;
 	color: #fff;
@@ -193,8 +193,8 @@ a:hover{
 }
 .btn:hover{
 	background-position: right;
-	background: #142e3d;
-	color: wheat;
+	background: #e67e22;
+	color: white;
 }
 
 
@@ -240,7 +240,7 @@ a:hover{
 
 
 .error{
-    background: #FF3D3D;
+    background: #e74c3c;
     color: white;
 }
 

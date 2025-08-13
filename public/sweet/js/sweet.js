@@ -1,5 +1,6 @@
-$(".formulario-eliminar").submit(function (e) {
-	e.preventDefault();
+function advertencia(e){
+	e.preventDefault();	/* para evitar que se ejecute el submit */
+	var url=e.currentTarget.getAttribute('href');	/* para obtener el href del enlace */
 	Swal.fire({
 		title: '¿Está seguro?',
 		text: '¡ No podrá recuperar este registro !',
@@ -25,8 +26,8 @@ $(".formulario-eliminar").submit(function (e) {
 	}).then((result) => {
 		/* Read more about isConfirmed, isDenied below */
 		if (result.isConfirmed) {
-		  this.submit();
+			window.Location.href=url;	
+		  //this.submit();
 		}
 	  })
-})
-
+}

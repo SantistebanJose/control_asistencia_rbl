@@ -15,7 +15,7 @@
 }
 .input:focus {
     border-bottom: 2px solid rgba(98, 191, 253, 0.644);
-    border-right: 2px solid rgba(98, 191, 253, 0.644);
+    border-right: 2px solid rgba(1, 11, 17, 0.644);
 }
 
 .input::placeholder {

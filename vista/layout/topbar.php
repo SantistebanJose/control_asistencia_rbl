@@ -7,7 +7,7 @@
         <meta charset="utf-8">
         <meta content="width=device-width, initial-scale=1, user-scalable=no" name="viewport">
         <meta content="ie=edge" http-equiv="x-ua-compatible">
-        <title>Plantilla-php</title>
+        <title></title>
 
 
 
@@ -23,6 +23,7 @@
         <!-- font awesome -->
         <link rel="stylesheet" href="../public/fontawesome/css/all.min.css">
         <link rel="stylesheet" href="../public/fontawesome/css/fontawesome.min.css">
+        <script src="https://kit.fontawesome.com/2f65e57719.js" crossorigin="anonymous"></script>
 
         <!-- datatables -->
         <link rel="stylesheet" href="../public/app/publico/css/lib/datatables-net/datatables.min.css">
@@ -125,7 +126,7 @@
 
                             <div class="dropdown dropdown-notification">
                                 <h6 class="text-light mt-2">
-                                    <?php echo $_SESSION['nombre'] ?>
+                                    <?php echo $_SESSION['nombre'] . " " . $_SESSION['apellido'] ?>
                                 </h6>
                             </div>
 
@@ -135,8 +136,9 @@
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right pt-0" aria-labelledby="dd-user-menu">
 
-                                    <h5 class="p-2 text-center bg-primary"><?php echo $_SESSION['nombre'] ?></h5>
-                                    <a class="dropdown-item" href=""><span class="font-icon glyphicon glyphicon-user"></span>Perfil</a>
+                                    <h5 class="p-2 text-center bg-primary">
+                                        <?php $_SESSION['nombre'] . " " . $_SESSION['apellido']  ?>
+                                    </h5> <a class="dropdown-item" href=""><span class="font-icon glyphicon glyphicon-user"></span>Perfil</a>
                                     <a class="dropdown-item" href=""><span class="font-icon glyphicon glyphicon-lock"></span>Cambiar contraseña</a>
 
                                     <div class="dropdown-divider"></div>

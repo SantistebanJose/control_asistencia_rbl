@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
@@ -8,44 +8,42 @@
     <link rel="stylesheet" href="css/bootstrap.css">
     <link rel="stylesheet" type="text/css" href="css/style.css">
     <link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="css/all.min.css"> -->
-    <!-- <link rel="stylesheet" href="css/fontawesome.min.css"> -->
     <link href="https://tresplazas.com/web/img/big_punto_de_venta.png" rel="shortcut icon">
-    <title>Inicio de sesión</title>
+    <title>Sistema de Asistencia - Iniciar Sesión</title>
 </head>
 
 <body>
     <img class="wave" src="img/wave.png">
     <div class="container">
         <div class="img">
-            <img src="img/bg.svg">
+            <img src="img/Logotipo 01.png">
         </div>
         <div class="login-content">
             <form method="POST" action="">
                 <img src="img/avatar.svg">
                 <h2 class="title">BIENVENIDO</h2>
-                <!-- AQUI VA EL MENSAJE DE ERROR -->
-                <!-- <div class="alert alert-warning alert-dismissible fade show mb-0" role="alert">
-                        <small>mensaje de error</small>
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div> -->
+                <h5 class="subtitle text-center mb-3">Sistema de Asistencia Personal</h5>
+                
                 <?php
                 include "../../modelo/conexion.php";
                 include "../../controlador/login.php";
                 ?>
+                
                 <div class="input-div one">
                     <div class="i">
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="div">
-                        <!-- <h5>Usuario</h5> -->
+                        <h5>Usuario</h5>
                         <input id="usuario" type="text"
                             class="input" name="usuario"
-                            title="ingrese su nombre de usuario" value="docente">
+                            title="Ingrese su nombre de usuario" 
+                            placeholder="Nombre de usuario"
+                            value="<?php echo isset($_POST['usuario']) ? htmlspecialchars($_POST['usuario']) : ''; ?>"
+                            required>
                     </div>
                 </div>
+                
                 <div class="input-div pass">
                     <div class="i">
                         <i class="fas fa-lock"></i>
@@ -53,22 +51,37 @@
                     <div class="div">
                         <h5>Contraseña</h5>
                         <input type="password" id="input" class="input"
-                            name="password" title="ingrese su clave para ingresar" autocomplete="current-password">
+                            name="password" title="Ingrese su contraseña" 
+                            placeholder="Contraseña"
+                            autocomplete="current-password"
+                            required>
                     </div>
                 </div>
+                
                 <div class="view">
                     <div class="fas fa-eye verPassword" onclick="vista()" id="verPassword"></div>
                 </div>
 
-
                 <div class="text-center">
                     <a class="font-italic isai5" href="">Olvidé mi contraseña</a>
                 </div>
-                <input name="btningresar" class="btn" title="click para ingresar" type="submit"
-                    value="INICIAR SESION">
+                
+                <input name="btningresar" class="btn" title="Click para ingresar" type="submit"
+                    value="INICIAR SESIÓN">
+                    
+                <!-- Información de usuarios de prueba 
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <strong>Usuarios de prueba:</strong><br>
+                        Admin: admin / admin123<br>
+                        Supervisor: jperez / 123456<br>
+                        Empleado: crodriguez / 123456
+                    </small>
+                </div> -->
             </form>
         </div>
     </div>
+    
     <script src="js/fontawesome.js"></script>
     <script src="js/main.js"></script>
     <script src="js/main2.js"></script>
