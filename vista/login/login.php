@@ -13,14 +13,14 @@
 </head>
 
 <body>
-    <img class="wave" src="img/wave.png">
+    <img class="wave" src="img/wave2.png">
     <div class="container">
         <div class="img">
             <img src="img/Logotipo 01.png">
         </div>
         <div class="login-content">
             <form method="POST" action="">
-                <img src="img/avatar.svg">
+                <img src="img/avatar2.svg">
                 <h2 class="title">BIENVENIDO</h2>
                 <h5 class="subtitle text-center mb-3">Sistema de Asistencia Personal</h5>
                 
