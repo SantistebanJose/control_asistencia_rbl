@@ -7,7 +7,8 @@
 
     <link rel="stylesheet" href="css/bootstrap.css">
     <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://tresplazas.com/web/img/big_punto_de_venta.png" rel="shortcut icon">
     <title>Sistema de Asistencia - Iniciar Sesión</title>
 </head>
@@ -16,11 +17,11 @@
     <img class="wave" src="img/wave2.png">
     <div class="container">
         <div class="img">
-            <img src="img/Logotipo 01.png">
+            <img src="img/Logotipo 01.png" alt="Logo de la empresa">
         </div>
         <div class="login-content">
-            <form method="POST" action="">
-                <img src="img/avatar2.svg">
+            <form method="POST" action="" autocomplete="on">
+                <img src="img/avatar2.svg" alt="Avatar usuario">
                 <h2 class="title">BIENVENIDO</h2>
                 <h5 class="subtitle text-center mb-3">Sistema de Asistencia Personal</h5>
                 
@@ -40,6 +41,7 @@
                             title="Ingrese su nombre de usuario" 
                             placeholder="Nombre de usuario"
                             value="<?php echo isset($_POST['usuario']) ? htmlspecialchars($_POST['usuario']) : ''; ?>"
+                            autocomplete="username"
                             required>
                     </div>
                 </div>
@@ -59,11 +61,11 @@
                 </div>
                 
                 <div class="view">
-                    <div class="fas fa-eye verPassword" onclick="vista()" id="verPassword"></div>
+                    <div class="fas fa-eye verPassword" onclick="vista()" id="verPassword" title="Mostrar/Ocultar contraseña"></div>
                 </div>
 
                 <div class="text-center">
-                    <a class="font-italic isai5" href="">Olvidé mi contraseña</a>
+                    <a class="font-italic isai5" href="#" title="Recuperar contraseña">¿Olvidé mi contraseña?</a>
                 </div>
                 
                 <input name="btningresar" class="btn" title="Click para ingresar" type="submit"
