@@ -63,9 +63,56 @@
         <script src="../public/chart/chart.js"></script>
 
         <style>
+            /* Header personalizado con colores RBL */
+            .site-header {
+                background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
+                box-shadow: 0 2px 10px rgba(241, 196, 15, 0.3);
+            }
+
+            .site-header .site-logo {
+                color: #2c3e50 !important;
+                font-weight: bold;
+            }
+
+            .site-header-content h6 {
+                color: #2c3e50 !important;
+                font-weight: 600;
+            }
+
+            .dropdown-menu {
+                border: 1px solid #f1c40f;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
+            }
+
+            .dropdown-menu .bg-primary {
+                background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
+                color: #2c3e50 !important;
+            }
+
+            .dropdown-item {
+                color: #2c3e50;
+                transition: all 0.3s ease;
+            }
+
+            .dropdown-item:hover {
+                background-color: #f1c40f;
+                color: #2c3e50;
+            }
+
+            .show-hide-sidebar,
+            .hamburger {
+                color: #2c3e50 !important;
+            }
+
+            .show-hide-sidebar:hover,
+            .hamburger:hover {
+                background-color: rgba(44, 62, 80, 0.1);
+            }
+
             .marca {
                 width: 100%;
-                background: rgb(13, 39, 48);
+                background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
                 position: fixed;
                 bottom: 0;
                 z-index: 999;
@@ -73,6 +120,7 @@
                 justify-content: center;
                 align-items: center;
                 padding: 10px;
+                border-top: 3px solid #f1c40f;
             }
 
             .marca__parrafo {
@@ -81,12 +129,12 @@
             }
 
             .marca__texto {
-                color: rgb(0, 162, 255);
+                color: #f1c40f;
                 text-decoration: underline;
             }
 
             .marca__parrafo span {
-                color: red;
+                color: #e67e22;
             }
 
             .page-content {
@@ -97,6 +145,26 @@
                 .page-content {
                     padding: 15px !important;
                 }
+            }
+
+            /* Botones personalizados */
+            .btn-primary {
+                background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%);
+                border-color: #f1c40f;
+                color: #2c3e50;
+                font-weight: 600;
+            }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #e67e22 0%, #f1c40f 100%);
+                border-color: #e67e22;
+                color: #2c3e50;
+            }
+
+            /* Enlaces activos */
+            .nav-link.active {
+                background-color: #f1c40f !important;
+                color: #2c3e50 !important;
             }
         </style>
 

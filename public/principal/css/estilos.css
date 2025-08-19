@@ -3,19 +3,19 @@
     border: none;
     background: white;
     padding: 15px;
-    border-bottom: 2px solid rgb(238, 238, 238);
-    border-right: 2px solid rgb(238, 238, 238);
+    border-bottom: 2px solid #f1c40f;
+    border-right: 2px solid #f1c40f;
     transition: all 0.3s;
-    color: rgb(7, 7, 7) !important;
+    color: #2c3e50 !important;
     font-weight: 600;
     font-size: 17px;
-    box-shadow: 1px 1px 2px rgb(238, 238, 238);
+    box-shadow: 1px 1px 2px #f1c40f;
     margin-bottom: -5px;
     outline: none !important;
 }
 .input:focus {
-    border-bottom: 2px solid rgba(98, 191, 253, 0.644);
-    border-right: 2px solid rgba(1, 11, 17, 0.644);
+    border-bottom: 2px solid #e67e22;
+    border-right: 2px solid #2c3e50;
 }
 
 .input::placeholder {
@@ -24,7 +24,7 @@
 }
 
 .error__text {
-    color: red;
+    color: #e67e22;
     font-size: 12px;
     padding-left: 10px;
 }

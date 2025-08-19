@@ -11,33 +11,121 @@ function isActive($page_name, $current_page)
 ?>
 
 <style>
+    .side-menu {
+        background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+        box-shadow: 2px 0 10px rgba(241, 196, 15, 0.1);
+    }
+
     .side-menu a {
         display: flex;
         align-items: center;
         padding: 15px 20px;
         text-decoration: none;
-        color: #333;
+        color: #ecf0f1;
         transition: all 0.3s ease;
         gap: 12px;
+        border-left: 3px solid transparent;
+        font-weight: 500;
     }
 
     .side-menu a:hover {
-        background-color: #f0f8ff;
+        background: linear-gradient(90deg, rgba(241, 196, 15, 0.1) 0%, rgba(230, 126, 34, 0.1) 100%);
+        border-left: 3px solid #f1c40f;
+        color: #f1c40f;
+        transform: translateX(5px);
     }
 
     /* Solo aplicar el estilo a elementos con clase activo */
     .side-menu a.activo {
-        background: rgb(11, 150, 214) !important;
-        color: white !important;
+        background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
+        color: #2c3e50 !important;
+        border-left: 3px solid #e67e22;
+        font-weight: 600;
+        box-shadow: 0 2px 10px rgba(241, 196, 15, 0.3);
     }
 
     .side-menu a.activo .lbl {
-        color: white;
+        color: #2c3e50;
+        font-weight: 600;
     }
 
     .side-menu a.activo svg {
         /* Cambiar color de los SVG cuando está activo */
+        filter: brightness(0) saturate(100%) invert(17%) sepia(15%) saturate(1649%) hue-rotate(173deg) brightness(95%) contrast(89%);
+    }
+
+    .side-menu a.activo .img-inicio {
+        filter: brightness(0) saturate(100%) invert(17%) sepia(15%) saturate(1649%) hue-rotate(173deg) brightness(95%) contrast(89%);
+    }
+
+    /* Estilos para las imágenes del menú */
+    .img-inicio {
+        width: 24px;
+        height: 24px;
         filter: brightness(0) invert(1);
+        transition: all 0.3s ease;
+    }
+
+    .side-menu a:hover .img-inicio {
+        filter: brightness(0) saturate(100%) invert(78%) sepia(75%) saturate(433%) hue-rotate(3deg) brightness(101%) contrast(92%);
+    }
+
+    /* Personalización de los SVG con colores RBL */
+    .side-menu svg circle,
+    .side-menu svg rect,
+    .side-menu svg path {
+        transition: all 0.3s ease;
+    }
+
+    .side-menu a:hover svg circle[fill="#4A90E2"],
+    .side-menu a:hover svg rect[fill="#4A90E2"],
+    .side-menu a:hover svg path[fill="#4A90E2"] {
+        fill: #f1c40f;
+    }
+
+    .side-menu a:hover svg circle[fill="#2E5B9A"],
+    .side-menu a:hover svg rect[fill="#2E5B9A"] {
+        fill: #e67e22;
+    }
+
+    /* Separador visual entre elementos del menú */
+    .side-menu-list li {
+        border-bottom: 1px solid rgba(241, 196, 15, 0.1);
+    }
+
+    .side-menu-list li:last-child {
+        border-bottom: none;
+    }
+
+    /* Efecto de resplandor para el elemento activo */
+    .side-menu a.activo::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, #f1c40f 0%, #e67e22 100%);
+        box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+    }
+
+    /* Estilo para el texto del menú */
+    .side-menu .lbl {
+        font-family: 'Roboto', sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .side-menu a {
+            padding: 12px 15px;
+        }
+        
+        .side-menu .lbl {
+            font-size: 12px;
+        }
     }
 </style>
 
