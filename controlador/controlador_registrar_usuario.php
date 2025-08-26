@@ -1,5 +1,5 @@
 <?php
-// Incluir el archivo de conexión a la base de datos
+// Archivo: controlador/controlador_registrar_usuario.php
 include_once('../modelo/conexion.php');
 
 if (!empty($_POST['btn-registrar'])) {
@@ -10,7 +10,7 @@ if (!empty($_POST['btn-registrar'])) {
     
     foreach($campos_obligatorios as $campo) {
         if (empty($_POST[$campo])) {
-            $campos_vacios[] = str_replace('txt', '', $campo);
+            $campos_vacios[] = str_replace('txt', '', ucfirst($campo));
         }
     }
     
@@ -19,8 +19,8 @@ if (!empty($_POST['btn-registrar'])) {
         <script>
             $(function notification() {
                 new PNotify({
-                    title: 'ERROR',
-                    text: 'Los siguientes campos son obligatorios: <?php echo implode(", ", $campos_vacios); ?>',
+                    title: 'CAMPOS OBLIGATORIOS',
+                    text: 'Complete los siguientes campos: <?php echo implode(", ", $campos_vacios); ?>',
                     type: 'error',
                     styling: 'bootstrap3'
                 })
@@ -42,13 +42,33 @@ if (!empty($_POST['btn-registrar'])) {
         // Validaciones adicionales
         $errores = [];
         
-        // Validar longitudes
-        if (strlen($usuario) < 3) {
-            $errores[] = "El usuario debe tener al menos 3 caracteres";
+        // Validar formato de nombres (solo letras y espacios)
+        if (!preg_match("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/", $nombre)) {
+            $errores[] = "El nombre solo debe contener letras";
         }
         
-        if (strlen($password) < 6) {
-            $errores[] = "La contraseña debe tener al menos 6 caracteres";
+        if (!preg_match("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/", $apellido)) {
+            $errores[] = "El apellido solo debe contener letras";
+        }
+        
+        // Validar longitudes
+        if (strlen($usuario) < 3 || strlen($usuario) > 20) {
+            $errores[] = "El usuario debe tener entre 3 y 20 caracteres";
+        }
+        
+        // Validar formato de usuario (solo letras, números y guiones bajos)
+        if (!preg_match("/^[a-zA-Z0-9_]+$/", $usuario)) {
+            $errores[] = "El usuario solo puede contener letras, números y guiones bajos";
+        }
+        
+        // Validar contraseña
+        if (strlen($password) < 8) {
+            $errores[] = "La contraseña debe tener al menos 8 caracteres";
+        }
+        
+        // Validar complejidad de contraseña
+        if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/", $password)) {
+            $errores[] = "La contraseña debe contener al menos una minúscula, una mayúscula y un número";
         }
         
         // Validar que las contraseñas coincidan
@@ -68,12 +88,21 @@ if (!empty($_POST['btn-registrar'])) {
         
         // Validar rol según permisos del usuario actual
         $roles_permitidos = ['usuario'];
-        if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin') {
-            $roles_permitidos = ['usuario', 'supervisor', 'admin'];
+        if (isset($_SESSION['rol'])) {
+            switch ($_SESSION['rol']) {
+                case 'admin':
+                    $roles_permitidos = ['usuario', 'supervisor', 'admin'];
+                    break;
+                case 'supervisor':
+                    $roles_permitidos = ['usuario'];
+                    break;
+                default:
+                    $roles_permitidos = [];
+            }
         }
         
         if (!in_array($rol, $roles_permitidos)) {
-            $errores[] = "No tiene permisos para asignar este rol";
+            $errores[] = "No tiene permisos para asignar el rol: " . ucfirst($rol);
         }
         
         if (!empty($errores)) {
@@ -82,7 +111,7 @@ if (!empty($_POST['btn-registrar'])) {
                 $(function notification() {
                     new PNotify({
                         title: 'ERRORES DE VALIDACIÓN',
-                        text: '<?php echo implode("\\n", $errores); ?>',
+                        text: '<?php echo implode("\\n• ", $errores); ?>',
                         type: 'error',
                         styling: 'bootstrap3'
                     })
@@ -114,8 +143,8 @@ if (!empty($_POST['btn-registrar'])) {
                 <script>
                     $(function notification() {
                         new PNotify({
-                            title: 'ERROR',
-                            text: 'El nombre de usuario ya existe',
+                            title: 'USUARIO DUPLICADO',
+                            text: 'El nombre de usuario "<?php echo $usuario; ?>" ya existe',
                             type: 'error',
                             styling: 'bootstrap3'
                         })
@@ -127,8 +156,8 @@ if (!empty($_POST['btn-registrar'])) {
                 <script>
                     $(function notification() {
                         new PNotify({
-                            title: 'ERROR',
-                            text: 'El email ya está registrado',
+                            title: 'EMAIL DUPLICADO',
+                            text: 'El email "<?php echo $email; ?>" ya está registrado',
                             type: 'error',
                             styling: 'bootstrap3'
                         })
@@ -136,23 +165,31 @@ if (!empty($_POST['btn-registrar'])) {
                 </script>
                 <?php
             } else {
-                // Encriptar la contraseña
-                $password_hash = md5($password); // Para compatibilidad con tu sistema actual
-                // Para mayor seguridad usar: $password_hash = password_hash($password, PASSWORD_DEFAULT);
+                // Encriptar la contraseña de forma más segura
+                $password_hash = password_hash($password, PASSWORD_DEFAULT);
                 
                 // Preparar la consulta para insertar el nuevo usuario
-                $stmt = $conexion->prepare("INSERT INTO usuario (nombre, apellido, usuario, password, email, telefono, rol, estado, fecha_creacion, fecha_actualizacion) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())");
+                $stmt = $conexion->prepare("INSERT INTO usuario (nombre, apellido, usuario, password, email, telefono, rol, estado, fecha_creacion, fecha_actualizacion, intentos_fallidos, bloqueado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW(), 0, 0)");
                 
                 $stmt->bind_param("sssssssi", $nombre, $apellido, $usuario, $password_hash, $email, $telefono, $rol, $estado);
                 
                 if ($stmt->execute()) {
-                    // Registro exitoso
+                    $nuevo_id = $conexion->insert_id;
+                    
+                    // Registro de auditoría (opcional)
+                    $stmt_log = $conexion->prepare("INSERT INTO log_usuarios (accion, id_usuario_afectado, id_usuario_ejecutor, fecha, detalles) VALUES ('CREAR', ?, ?, NOW(), ?)");
+                    $detalles = "Usuario creado: $usuario ($nombre $apellido) - Rol: $rol";
+                    $id_ejecutor = $_SESSION['id_usuario'] ?? 0;
+                    $stmt_log->bind_param("iis", $nuevo_id, $id_ejecutor, $detalles);
+                    $stmt_log->execute();
+                    $stmt_log->close();
+                    
                     ?>
                     <script>
                         $(function notification() {
                             new PNotify({
-                                title: 'ÉXITO',
-                                text: 'Usuario registrado correctamente',
+                                title: '¡REGISTRO EXITOSO!',
+                                text: 'Usuario "<?php echo $nombre . " " . $apellido; ?>" registrado correctamente',
                                 type: 'success',
                                 styling: 'bootstrap3'
                             })
@@ -161,17 +198,18 @@ if (!empty($_POST['btn-registrar'])) {
                         // Limpiar el formulario después del registro exitoso
                         setTimeout(() => {
                             document.querySelector("form").reset();
-                        }, 1500);
+                            // Opcional: redirigir a la lista de usuarios
+                            // window.location.href = 'usuario.php';
+                        }, 2000);
                     </script>
                     <?php
                 } else {
-                    // Error en la inserción
                     ?>
                     <script>
                         $(function notification() {
                             new PNotify({
-                                title: 'ERROR',
-                                text: 'Error al registrar el usuario: <?php echo $conexion->error; ?>',
+                                title: 'ERROR EN REGISTRO',
+                                text: 'Error al registrar el usuario. Intente nuevamente.',
                                 type: 'error',
                                 styling: 'bootstrap3'
                             })
@@ -184,11 +222,11 @@ if (!empty($_POST['btn-registrar'])) {
         }
     }
     
-    // Para evitar que se recargue la página y se envíen los datos nuevamente 
+    // Limpiar la URL para evitar reenvío de formulario
     ?>
     <script>
         setTimeout(() => {
-            window.history.replaceState(null, null, window.location.pathname)
+            window.history.replaceState(null, null, window.location.pathname);
         }, 0);
     </script>
     <?php

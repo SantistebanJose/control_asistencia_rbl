@@ -122,7 +122,7 @@ function isActive($page_name, $current_page)
         .side-menu a {
             padding: 12px 15px;
         }
-        
+
         .side-menu .lbl {
             font-size: 12px;
         }
@@ -168,19 +168,34 @@ function isActive($page_name, $current_page)
             </a>
         </li>
 
+
+
+
         <li class="red">
-            <a href="subir_archivos.php" class="<?php echo isActive('subir_archivos.php', $current_page); ?>">
-                <img src="../public/img-inicio/cuota.png" class="img-inicio" alt="">
-                <span class="lbl">COMPARTIR ARCHIVOS</span>
+            <a href="empleado.php" class="<?php echo isActive('empleado.php', $current_page); ?>">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Empleado principal -->
+                    <circle cx="12" cy="7" r="2.5" fill="#4A90E2" />
+                    <path d="M12 10.5c-3 0-5 1.5-5 3.5v1h10v-1c0-2-2-3.5-5-3.5z" fill="#4A90E2" />
+
+                    <!-- Empleado izquierdo (más pequeño) -->
+                    <circle cx="6" cy="8" r="1.8" fill="#6B7280" />
+                    <path d="M6 10.8c-2 0-3.5 1-3.5 2.5v0.7h7c0-1.5-1.5-3.2-3.5-3.2z" fill="#6B7280" />
+
+                    <!-- Empleado derecho (más pequeño) -->
+                    <circle cx="18" cy="8" r="1.8" fill="#6B7280" />
+                    <path d="M18 10.8c2 0 3.5 1 3.5 2.5v0.7h-7c0-1.5 1.5-3.2 3.5-3.2z" fill="#6B7280" />
+
+                    <!-- Corbatas/identificadores profesionales -->
+                    <rect x="11.5" y="9" width="1" height="3" fill="#E53E3E" rx="0.2" />
+                    <rect x="5.7" y="9.5" width="0.6" height="2" fill="#E53E3E" rx="0.1" />
+                    <rect x="17.7" y="9.5" width="0.6" height="2" fill="#E53E3E" rx="0.1" />
+                </svg>
+                <span class="lbl">EMPLEADOS</span>
             </a>
         </li>
 
-        <li class="red">
-            <a href="ver_trabajos.php" class="<?php echo isActive('ver_trabajos.php', $current_page); ?>">
-                <img src="../public/img-inicio/archivo.png" class="img-inicio" alt="">
-                <span class="lbl">VER TRABAJOS</span>
-            </a>
-        </li>
+
 
         <li class="red">
             <a href="../controlador/controlador_cerrar_sesion.php" class="<?php echo isActive('controlador_cerrar_sesion.php', $current_page); ?>">
