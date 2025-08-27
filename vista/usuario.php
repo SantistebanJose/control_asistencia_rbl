@@ -51,7 +51,6 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 
   <?php
   include '../modelo/conexion.php';
-  include '../controlador/eliminar_usuario.php';
   include '../controlador/gestionar_usuario_estado.php';
   
   // Obtener estadísticas
