@@ -229,3 +229,4 @@ function exportarTabla() {
 
 <!-- por ultimo se carga el footer -->
 <?php require('./layout/footer.php'); ?>
+
