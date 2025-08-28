@@ -63,6 +63,30 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 
     return true;
   }
+
+  // Función para cargar empleados via AJAX
+  function cargarEmpleados() {
+    const select = document.getElementById('empleado_select');
+    if (select) {
+      fetch('../controlador/obtener_empleados.php')
+        .then(response => response.json())
+        .then(data => {
+          select.innerHTML = '<option value="">Seleccionar empleado (opcional)</option>';
+          data.forEach(empleado => {
+            const option = document.createElement('option');
+            option.value = empleado.id_empleado;
+            option.textContent = `${empleado.nombre} ${empleado.apellido} - ${empleado.cargo}`;
+            select.appendChild(option);
+          });
+        })
+        .catch(error => {
+          console.error('Error cargando empleados:', error);
+        });
+    }
+  }
+
+  // Cargar empleados al cargar la página
+  document.addEventListener('DOMContentLoaded', cargarEmpleados);
 </script>
 
 <!-- primero se carga el topbar -->
@@ -102,6 +126,18 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
       <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
         <input type="text" id="telefono" placeholder="Teléfono (9 dígitos)" class="input input__text" name="txttelefono" maxlength="9">
         <small class="text-muted">Opcional - Solo números</small>
+      </div>
+
+      <!-- Relación con Empleado -->
+      <div class="col-12 mb-3 mt-4">
+        <h5 class="text-secondary border-bottom pb-2">Relación con Empleado</h5>
+      </div>
+
+      <div class="fl-flex-label mb-4 px-2 col-12">
+        <select id="empleado_select" class="input input__text" name="txtid_empleado">
+          <option value="">Cargando empleados...</option>
+        </select>
+        <small class="text-muted">Opcional - Vincular este usuario con un empleado existente</small>
       </div>
 
       <!-- Información de Acceso -->

@@ -30,16 +30,17 @@ if (!empty($_POST['btn-registrar'])) {
         $telefono = !empty($_POST['txttelefono']) ? preg_replace('/[^0-9]/', '', $_POST['txttelefono']) : null;
         $rol = $_POST['txtrol'];
         $estado = isset($_POST['txtestado']) ? intval($_POST['txtestado']) : 1;
+        $id_empleado = !empty($_POST['txtid_empleado']) ? intval($_POST['txtid_empleado']) : null;
         
         // Validaciones adicionales
         $errores = [];
         
         // Validar formato de nombres (solo letras y espacios)
-        if (!preg_match("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/u", $nombre)) {
+        if (!preg_match("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ'\s]+$/u", $nombre)) {
             $errores[] = "El nombre solo debe contener letras";
         }
         
-        if (!preg_match("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/u", $apellido)) {
+        if (!preg_match("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ'\s]+$/u", $apellido)) {
             $errores[] = "El apellido solo debe contener letras";
         }
         
@@ -54,7 +55,7 @@ if (!empty($_POST['btn-registrar'])) {
         }
         
         // Validar contraseña
-        if (strlen($password) < 6) { // Cambiado de 8 a 6 para coincidir con tu validación JS
+        if (strlen($password) < 6) {
             $errores[] = "La contraseña debe tener al menos 6 caracteres";
         }
         
@@ -71,6 +72,28 @@ if (!empty($_POST['btn-registrar'])) {
         // Validar teléfono si se proporcionó
         if (!empty($_POST['txttelefono']) && strlen($telefono) !== 9) {
             $errores[] = "El teléfono debe tener exactamente 9 dígitos";
+        }
+        
+        // Validar empleado si se proporcionó
+        if ($id_empleado) {
+            $stmt_emp = $conexion->prepare("SELECT id_empleado FROM empleado WHERE id_empleado = ? AND estado = 1");
+            $stmt_emp->bind_param("i", $id_empleado);
+            $stmt_emp->execute();
+            $result_emp = $stmt_emp->get_result();
+            if ($result_emp->num_rows == 0) {
+                $errores[] = "El empleado seleccionado no existe o está inactivo";
+            }
+            $stmt_emp->close();
+            
+            // Verificar que el empleado no tenga ya un usuario
+            $stmt_user_emp = $conexion->prepare("SELECT id_usuario FROM usuario WHERE id_empleado = ?");
+            $stmt_user_emp->bind_param("i", $id_empleado);
+            $stmt_user_emp->execute();
+            $result_user_emp = $stmt_user_emp->get_result();
+            if ($result_user_emp->num_rows > 0) {
+                $errores[] = "Este empleado ya tiene un usuario asignado";
+            }
+            $stmt_user_emp->close();
         }
         
         // Validar rol según permisos del usuario actual
@@ -128,13 +151,14 @@ if (!empty($_POST['btn-registrar'])) {
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                       </div>';
             } else {
-                // Encriptar la contraseña de forma más segura
-                $password_hash = password_hash($password, PASSWORD_DEFAULT);
+                // CORRECCIÓN: Usar MD5 para mantener compatibilidad con contraseñas existentes
+                // RECOMENDACIÓN: Migrar a password_hash() gradualmente
+                $password_hash = md5($password);
                 
                 // Preparar la consulta para insertar el nuevo usuario
-                $stmt = $conexion->prepare("INSERT INTO usuario (nombre, apellido, usuario, password, email, telefono, rol, estado, fecha_creacion, fecha_actualizacion, intentos_fallidos, bloqueado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW(), 0, 0)");
+                $stmt = $conexion->prepare("INSERT INTO usuario (nombre, apellido, usuario, password, email, telefono, rol, estado, fecha_creacion, fecha_actualizacion, intentos_fallidos, bloqueado, id_empleado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW(), 0, 0, ?)");
                 
-                $stmt->bind_param("sssssssi", $nombre, $apellido, $usuario, $password_hash, $email, $telefono, $rol, $estado);
+                $stmt->bind_param("sssssssii", $nombre, $apellido, $usuario, $password_hash, $email, $telefono, $rol, $estado, $id_empleado);
                 
                 if ($stmt->execute()) {
                     echo '<div class="alert alert-success alert-dismissible fade show" role="alert">

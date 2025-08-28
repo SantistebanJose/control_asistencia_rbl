@@ -183,14 +183,7 @@ if (isset($_GET['action'])) {
     COUNT(CASE WHEN id_horario IS NOT NULL AND estado = 1 THEN 1 END) as con_horario
     FROM empleado")->fetch_object();
 
-  // Obtener estadísticas por cargo (solo activos)
-  $statsCargos = $conexion->query("SELECT 
-    c.nombre as cargo_nombre,
-    COUNT(e.id_empleado) as cantidad
-    FROM cargo c
-    LEFT JOIN empleado e ON c.id_cargo = e.cargo AND e.estado = 1
-    GROUP BY c.id_cargo, c.nombre
-    ORDER BY cantidad DESC")->fetch_all(MYSQLI_ASSOC);
+  
   ?>
 
   <!-- Estadísticas -->
@@ -249,30 +242,7 @@ if (isset($_GET['action'])) {
     </div>
   </div>
 
-  <!-- Distribución por cargos -->
-  <div class="row mb-4">
-    <div class="col-md-12">
-      <div class="card card-rbl">
-        <div class="card-header" style="background-color: var(--rbl-secondary); color: white;">
-          <h6 class="mb-0"><i class="fa-solid fa-chart-bar me-2"></i>Distribución por Cargos (Solo Activos)</h6>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <?php foreach($statsCargos as $cargo): ?>
-              <div class="col-md-3 mb-2">
-                <div class="d-flex justify-content-between align-items-center p-2 rounded" style="background-color: #f8f9fa;">
-                  <span class="small"><?=ucwords($cargo['cargo_nombre'])?></span>
-                  <span class="badge" style="background-color: var(--rbl-primary); color: var(--rbl-secondary);">
-                    <?=$cargo['cantidad']?>
-                  </span>
-                </div>
-              </div>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  
 
   <div class="row mb-3">
     <div class="col-md-4">
@@ -484,4 +454,4 @@ $(document).ready(function() {
 </script>
 
 <!-- por ultimo se carga el footer -->
-<?php require('./layout/footer.php'); ?>
+<?php require('./layout/footer.php'); ?> 
