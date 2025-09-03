@@ -201,10 +201,10 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
                   </button>
                 <?php endif; ?>
                 
-                <a href="cambiar_password.php?id=<?=$datos->id_usuario?>" 
+               <!--  <a href="cambiar_password.php?id= ?=$datos->id_usuario?>"  
                    class="btn btn-primary btn-sm" title="Cambiar Contraseña">
                   <i class="fa-solid fa-key"></i>
-                </a>
+                </a> -->
                 
                 <?php if ($datos->rol != 'admin' || $stats->total > 1): ?>
                   <a href="usuario.php?action=delete&id=<?=$datos->id_usuario?>" 

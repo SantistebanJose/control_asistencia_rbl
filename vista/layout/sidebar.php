@@ -213,19 +213,17 @@ function isActive($page_name, $current_page)
         <li class="red">
             <a href="acerca.php" class="<?php echo isActive('acerca-de.php', $current_page); ?>">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#4A90E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- Nodo principal -->
-                    <circle cx="12" cy="4" r="2" fill="#4A90E2"></circle>
-                    <!-- Conexiones hacia abajo -->
-                    <line x1="12" y1="6" x2="12" y2="10"></line>
-                    <line x1="12" y1="10" x2="6" y2="14"></line>
-                    <line x1="12" y1="10" x2="18" y2="14"></line>
-                    <!-- Nodos inferiores -->
-                    <circle cx="6" cy="16" r="2" fill="#28A745"></circle>
-                    <circle cx="18" cy="16" r="2" fill="#FFC107"></circle>
+                    <!-- Círculo exterior -->
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <!-- Punto de la "i" -->
+                    <line x1="12" y1="8" x2="12" y2="8"></line>
+                    <!-- Cuerpo de la "i" -->
+                    <line x1="12" y1="12" x2="12" y2="16"></line>
                 </svg>
                 <span class="lbl">ACERCA DE</span>
             </a>
         </li>
+
 
 
 

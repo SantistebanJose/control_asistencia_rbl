@@ -201,9 +201,11 @@ include '../controlador/controlador_editar_usuario.php';
                   <button type="submit" name="btn-actualizar-usuario" class="btn btn-success me-md-2">
                     <i class="fa-solid fa-save"></i> Actualizar Usuario
                   </button>
-                  <a href="cambiar_password.php?id=<?=$id_usuario?>" class="btn btn-primary me-md-2">
+                  
+                 <!-- <a href="cambiar_password.php?id=<?=$id_usuario?>" class="btn btn-primary me-md-2">
                     <i class="fa-solid fa-key"></i> Cambiar Contraseña
-                  </a>
+                  </a> -->
+
                   <?php if ($usuario_data->bloqueado == 1): ?>
                     <a href="usuario.php?action=unlock&id=<?=$id_usuario?>" class="btn btn-info me-md-2" 
                        onclick="return confirm('¿Desbloquear este usuario?')">

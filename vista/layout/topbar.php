@@ -206,7 +206,7 @@
 
                                     <h5 class="p-2 text-center bg-primary">
                                         <?php $_SESSION['nombre'] . " " . $_SESSION['apellido']  ?>
-                                    </h5> <a class="dropdown-item" href=""><span class="font-icon glyphicon glyphicon-user"></span>Perfil</a>
+                                    </h5> <a class="dropdown-item" href="perfil.php"><span class="font-icon glyphicon glyphicon-user"></span>Perfil</a>
                                     <a class="dropdown-item" href=""><span class="font-icon glyphicon glyphicon-lock"></span>Cambiar contraseña</a>
 
                                     <div class="dropdown-divider"></div>
