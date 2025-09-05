@@ -2,16 +2,11 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js" integrity="sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG" crossorigin="anonymous">
     </script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 
-
-    <script src="../public/app/publico/js/lib/jquery/jquery.min.js">
-    </script>
-    <script src="../public/app/publico/js/lib/tether/tether.min.js">
-    </script>
-    <script src="../public/app/publico/js/lib/bootstrap/bootstrap.min.js">
-    </script>
+<script src="../public/app/publico/js/lib/jquery/jquery.min.js"></script>
+<script src="../public/app/publico/js/lib/tether/tether.min.js"></script>
+    
+    <script src="../public/app/publico/js/lib/bootstrap/bootstrap.min.js"></script>
     <script src="../public/app/publico/js/plugins.js">
     </script>
 
@@ -24,54 +19,7 @@
 
     <!-- Estilos personalizados RBL para componentes -->
     <style>
-        /* DataTables con colores RBL */
-        .dataTables_wrapper .dataTables_length select,
-        .dataTables_wrapper .dataTables_filter input {
-            border: 2px solid #f1c40f !important;
-            border-radius: 5px !important;
-            color: #2c3e50 !important;
-            background-color: white !important;
-        }
 
-        .dataTables_wrapper .dataTables_length select:focus,
-        .dataTables_wrapper .dataTables_filter input:focus {
-            border-color: #e67e22 !important;
-            box-shadow: 0 0 0 0.2rem rgba(241, 196, 15, 0.25) !important;
-        }
-
-        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
-            border: 1px solid #f1c40f !important;
-            color: #2c3e50 !important;
-            font-weight: 600 !important;
-        }
-
-        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-            background: linear-gradient(135deg, #e67e22 0%, #f1c40f 100%) !important;
-            border: 1px solid #e67e22 !important;
-            color: #2c3e50 !important;
-        }
-
-        .dataTables_wrapper .dataTables_info {
-            color: #2c3e50 !important;
-            font-weight: 500 !important;
-        }
-
-        /* Tabla con bordes RBL */
-        #example thead th {
-            background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
-            color: #2c3e50 !important;
-            font-weight: 600 !important;
-            border-bottom: 2px solid #e67e22 !important;
-        }
-
-        #example tbody tr:hover {
-            background-color: rgba(241, 196, 15, 0.1) !important;
-        }
-
-        #example tbody tr.selected {
-            background: linear-gradient(135deg, rgba(241, 196, 15, 0.2) 0%, rgba(230, 126, 34, 0.2) 100%) !important;
-        }
 
         /* Sweet Alert personalizado */
         .swal2-popup {
@@ -95,11 +43,6 @@
             border-radius: 8px !important;
         }
 
-        .panel-heading {
-            background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
-            color: #2c3e50 !important;
-            font-weight: 600 !important;
-        }
 
         /* Scrollbars personalizados */
         ::-webkit-scrollbar {
@@ -112,23 +55,21 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%);
+            background:  #c9c9c9ff;
             border-radius: 4px;
         }
 
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(135deg, #e67e22 0%, #f1c40f 100%);
-        }
     </style>
 
     <script>
         $(function() {
             $('#example').DataTable({
-                select: {
-                    //style: 'multi'
-                },
                 responsive: true,
-                "language": {
+                searching: false,
+                info: false,
+                lengthChange: false,
+
+                language: {
                     "sProcessing": "Procesando...",
                     "sLengthMenu": "Mostrar _MENU_ registros",
                     "sZeroRecords": "No se encontraron resultados",
@@ -136,10 +77,6 @@
                     "sInfo": "Registros del _START_ al _END_ de _TOTAL_ registros",
                     "sInfoEmpty": "Registros del 0 al 0 de 0 registros",
                     "sInfoFiltered": "-",
-                    "sInfoPostFix": "",
-                    "sSearch": "Buscar:",
-                    "sUrl": "",
-                    "sInfoThousands": ",",
                     "sLoadingRecords": "Cargando...",
                     "oPaginate": {
                         "sFirst": "Primero",
@@ -147,13 +84,13 @@
                         "sNext": "Siguiente",
                         "sPrevious": "Anterior"
                     },
-                    "oAria": {
-                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
-                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    oAria: {
+                        sSortAscending: ": Activar para ordenar la columna de manera ascendente",
+                        sSortDescending: ": Activar para ordenar la columna de manera descendente"
                     },
-                    "buttons": {
-                        "copy": "Copiar",
-                        "colvis": "Visibilidad"
+                    buttons: {
+                        copy: "Copiar",
+                        colvis: "Visibilidad"
                     }
                 }
             });
@@ -323,7 +260,6 @@
         (function($) {
             $(document).ready(function() {
                 $('.fl-flex-label').flexLabel();
-                
                 // Aplicar colores RBL a elementos flex-label
                 $('.fl-flex-label input, .fl-flex-label select, .fl-flex-label textarea').on('focus', function() {
                     $(this).css({
@@ -339,7 +275,4 @@
             });
         })(jQuery);
     </script>
-
-    </body>
-
-    </html>
+</script>
