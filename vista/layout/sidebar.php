@@ -10,6 +10,8 @@ function isActive($page_name, $current_page)
 }
 ?>
 
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
 <style>
     .side-menu {
         background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
