@@ -63,15 +63,8 @@
         <script src="../public/chart/chart.js"></script>
 
         <style>
-            /* Header personalizado con colores RBL */
             .site-header {
-                background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
-                box-shadow: 0 2px 10px rgba(241, 196, 15, 0.3);
-            }
-
-            .site-header .site-logo {
-                color: #2c3e50 !important;
-                font-weight: bold;
+                background: #ffffff;
             }
 
             .site-header-content h6 {
@@ -80,61 +73,16 @@
             }
 
             .dropdown-menu {
-                border: 1px solid #f1c40f;
-                border-radius: 8px;
-                box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
-            }
-
-            .dropdown-menu .bg-primary {
-                background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%) !important;
-                color: #2c3e50 !important;
-            }
-
-            .dropdown-item {
-                color: #2c3e50;
-                transition: all 0.3s ease;
+                border-radius: 5px;
             }
 
             .dropdown-item:hover {
-                background-color: #f1c40f;
-                color: #2c3e50;
+                background-color: transparent !important;
+                color: #f1c40f !important;
             }
 
-            .show-hide-sidebar,
-            .hamburger {
-                color: #2c3e50 !important;
-            }
-
-            .show-hide-sidebar:hover,
-            .hamburger:hover {
-                background-color: rgba(44, 62, 80, 0.1);
-            }
-
-            .marca {
-                width: 100%;
-                background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-                position: fixed;
-                bottom: 0;
-                z-index: 999;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                padding: 10px;
-                border-top: 3px solid #f1c40f;
-            }
-
-            .marca__parrafo {
-                margin: 0 !important;
-                color: white;
-            }
-
-            .marca__texto {
+            .dropdown-item:hover .font-icon {
                 color: #f1c40f;
-                text-decoration: underline;
-            }
-
-            .marca__parrafo span {
-                color: #e67e22;
             }
 
             .page-content {
@@ -147,39 +95,14 @@
                 }
             }
 
-            /* Botones personalizados */
-            .btn-primary {
-                background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%);
-                border-color: #f1c40f;
-                color: #2c3e50;
-                font-weight: 600;
-            }
-
-            .btn-primary:hover {
-                background: linear-gradient(135deg, #e67e22 0%, #f1c40f 100%);
-                border-color: #e67e22;
-                color: #2c3e50;
-            }
-
-            /* Enlaces activos */
-            .nav-link.active {
-                background-color: #f1c40f !important;
-                color: #2c3e50 !important;
-            }
         </style>
-
     </head>
 </head>
 
 <body class="with-side-menu">
     <div id="app">
-
         <header class="site-header">
             <div class="container-fluid" style="padding-left: 40px;">
-
-                <a href="#" class="site-logo">
-
-                </a>
 
                 <button id="show-hide-sidebar-toggle" class="show-hide-sidebar">
                     <span>toggle menu</span>
@@ -194,7 +117,7 @@
 
                             <div class="dropdown dropdown-notification">
                                 <h6 class="text-light mt-2">
-                                    <?php echo $_SESSION['nombre'] . " " . $_SESSION['apellido'] ?>
+                                    <?php echo "Hola, " . ucfirst($_SESSION['nombre']); ?>
                                 </h6>
                             </div>
 
@@ -217,7 +140,6 @@
                             </div>
                         </div>
                         <!--.site-header-shown-->
-
                         <div class="mobile-menu-right-overlay"></div>
                         <div class="site-header-collapsed">
 
