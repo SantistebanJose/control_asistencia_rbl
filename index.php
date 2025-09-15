@@ -1,7 +1,3 @@
-<?php
-// Iniciar sesión para poder acceder a las notificaciones
-session_start();
-?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,19 +5,191 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Asistencia</title>
-    <!-- PNotify -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/pnotify/3.2.1/pnotify.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/pnotify/3.2.1/pnotify.buttons.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/pnotify/3.2.1/pnotify.brighttheme.css" rel="stylesheet">
     <link rel="stylesheet" href="public/estilos/estilos.css">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Iconos -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* Estilos para los modales */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+            overflow: hidden;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .modal-header.success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .modal-header.error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+
+        .modal-header.warning {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+
+        .modal-header i {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .modal-body {
+            padding: 25px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .employee-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+        }
+
+        .employee-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .btn-modal {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-modal:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Spinner de carga */
+        .loading-spinner {
+            display: none;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Deshabilitar botones durante carga */
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
 </head>
 
 <body>
-    <!-- Header mejorado -->
+    <!-- Header -->
     <header class="header">
         <div class="header-content">
             <div class="logo">
@@ -64,7 +232,7 @@ session_start();
                 <p>Ingresa tu número de DNI para registrar tu asistencia</p>
             </div>
 
-            <form action="" method="POST" id="attendanceForm">
+            <form id="attendanceForm">
                 <div class="input-group">
                     <div class="input-icon">
                         <i class="fas fa-id-badge"></i>
@@ -82,18 +250,21 @@ session_start();
                 </div>
 
                 <div class="action-buttons">
-                    <button type="submit" name="accion" value="entrada" class="btn btn-entrada">
+                    <button type="button" id="btn-entrada" class="btn btn-entrada">
                         <i class="fas fa-sign-in-alt"></i>
                         <span class="btn-text">ENTRADA</span>
                         <div class="btn-ripple"></div>
                     </button>
                     
-                    <button type="submit" name="accion" value="salida" class="btn btn-salida">
+                    <button type="button" id="btn-salida" class="btn btn-salida">
                         <i class="fas fa-sign-out-alt"></i>
                         <span class="btn-text">SALIDA</span>
                         <div class="btn-ripple"></div>
                     </button>
                 </div>
+
+                <!-- Spinner de carga -->
+                <div class="loading-spinner" id="loading-spinner"></div>
             </form>
         </div>
 
@@ -107,20 +278,45 @@ session_start();
                 <i class="fas fa-shield-alt"></i>
                 <p>Tu información está segura y protegida</p>
             </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <p>Puedes llegar hasta 30 minutos antes de tu horario</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Después de 2 horas de retraso no podrás registrar entrada</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Respuesta -->
+    <div id="responseModal" class="modal">
+        <div class="modal-content">
+            <div id="modal-header" class="modal-header">
+                <i id="modal-icon"></i>
+                <h2 id="modal-title"></h2>
+            </div>
+            <div class="modal-body">
+                <div id="modal-message"></div>
+                <div id="employee-info" class="employee-info" style="display: none;">
+                    <!-- Información del empleado se llenará dinámicamente -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal" onclick="cerrarModal()">Cerrar</button>
+            </div>
         </div>
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pnotify/3.2.1/pnotify.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pnotify/3.2.1/pnotify.buttons.js"></script>
-
     <script>
-        // Función mejorada para mostrar fecha y hora
+        // Variables globales
+        let procesandoSolicitud = false;
+
+        // Función para mostrar fecha y hora
         function actualizarFechaHora() {
             const ahora = new Date();
             
-            // Formatear fecha
             const opcionesFecha = { 
                 weekday: 'long', 
                 year: 'numeric', 
@@ -129,7 +325,6 @@ session_start();
             };
             const fechaTexto = ahora.toLocaleDateString('es-ES', opcionesFecha);
             
-            // Formatear hora
             const opcionesHora = { 
                 hour: '2-digit', 
                 minute: '2-digit', 
@@ -140,10 +335,6 @@ session_start();
             document.getElementById('fecha-texto').textContent = fechaTexto;
             document.getElementById('hora-texto').textContent = horaTexto;
         }
-
-        // Actualizar cada segundo
-        setInterval(actualizarFechaHora, 1000);
-        actualizarFechaHora(); // Llamar inmediatamente
 
         // Validación del DNI
         document.getElementById('txtdni').addEventListener('input', function(e) {
@@ -161,60 +352,207 @@ session_start();
             }
         });
 
-        // Efectos de botones
-        document.querySelectorAll('.btn').forEach(button => {
-            button.addEventListener('click', function(e) {
-                const ripple = this.querySelector('.btn-ripple');
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
+        // Función para registrar asistencia
+        async function registrarAsistencia(accion) {
+            if (procesandoSolicitud) return;
+
+            const dni = document.getElementById('txtdni').value.trim();
+            
+            // Validar DNI
+            if (!dni || dni.length !== 8) {
+                mostrarModal('error', 'DNI Inválido', 'Por favor, ingrese un DNI válido de 8 dígitos numéricos.');
+                return;
+            }
+
+            // Mostrar spinner y deshabilitar botones
+            mostrarCarga(true);
+            procesandoSolicitud = true;
+
+            try {
+                const response = await fetch('controlador/controlador_registrar_asistencia.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        dni: dni,
+                        accion: accion
+                    })
+                });
+
+                const resultado = await response.json();
                 
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                ripple.classList.add('animate');
+                if (resultado.success) {
+                    if (resultado.message === 'entrada_exitosa') {
+                        mostrarModalExitoso('entrada', resultado.data);
+                    } else if (resultado.message === 'salida_exitosa') {
+                        mostrarModalExitoso('salida', resultado.data);
+                    }
+                    // Limpiar formulario después del éxito
+                    document.getElementById('txtdni').value = '';
+                } else {
+                    mostrarModal('error', 'Error en el Registro', resultado.message);
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarModal('error', 'Error de Conexión', 'No se pudo conectar con el servidor. Verifique su conexión a internet.');
+            } finally {
+                mostrarCarga(false);
+                procesandoSolicitud = false;
+            }
+        }
+
+        // Función para mostrar modal exitoso con información del empleado
+        function mostrarModalExitoso(tipo, data) {
+            const modal = document.getElementById('responseModal');
+            const header = document.getElementById('modal-header');
+            const icon = document.getElementById('modal-icon');
+            const title = document.getElementById('modal-title');
+            const message = document.getElementById('modal-message');
+            const employeeInfo = document.getElementById('employee-info');
+
+            if (tipo === 'entrada') {
+                header.className = 'modal-header success';
+                icon.className = 'fas fa-check-circle';
+                title.textContent = '¡Entrada Registrada!';
+                message.textContent = 'Bienvenido/a, su entrada ha sido registrada exitosamente.';
                 
-                setTimeout(() => {
-                    ripple.classList.remove('animate');
-                }, 600);
-            });
+                employeeInfo.innerHTML = `
+                    <h3>${data.empleado}</h3>
+                    <div class="info-row">
+                        <span class="info-label">Cargo:</span>
+                        <span class="info-value">${data.cargo}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Horario:</span>
+                        <span class="info-value">${data.horario}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Hora de entrada:</span>
+                        <span class="info-value">${data.hora}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Estado:</span>
+                        <span class="info-value">
+                            <span class="status-badge ${data.clase_estado}">${data.estado}</span>
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fecha:</span>
+                        <span class="info-value">${data.fecha}</span>
+                    </div>
+                `;
+            } else {
+                header.className = 'modal-header success';
+                icon.className = 'fas fa-sign-out-alt';
+                title.textContent = '¡Salida Registrada!';
+                message.textContent = '¡Que tenga buen día! Su salida ha sido registrada exitosamente.';
+                
+                employeeInfo.innerHTML = `
+                    <h3>${data.empleado}</h3>
+                    <div class="info-row">
+                        <span class="info-label">Hora entrada:</span>
+                        <span class="info-value">${data.hora_entrada}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Hora salida:</span>
+                        <span class="info-value">${data.hora_salida}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Tiempo trabajado:</span>
+                        <span class="info-value">${data.tiempo_trabajado} horas</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Estado:</span>
+                        <span class="info-value">
+                            <span class="status-badge ${data.clase_estado}">${data.estado}</span>
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fecha:</span>
+                        <span class="info-value">${data.fecha}</span>
+                    </div>
+                `;
+            }
+
+            employeeInfo.style.display = 'block';
+            modal.style.display = 'block';
+        }
+
+        // Función para mostrar modal de error
+        function mostrarModal(tipo, titulo, mensaje) {
+            const modal = document.getElementById('responseModal');
+            const header = document.getElementById('modal-header');
+            const icon = document.getElementById('modal-icon');
+            const title = document.getElementById('modal-title');
+            const message = document.getElementById('modal-message');
+            const employeeInfo = document.getElementById('employee-info');
+
+            // Ocultar información del empleado
+            employeeInfo.style.display = 'none';
+
+            if (tipo === 'error') {
+                header.className = 'modal-header error';
+                icon.className = 'fas fa-exclamation-triangle';
+            } else if (tipo === 'warning') {
+                header.className = 'modal-header warning';
+                icon.className = 'fas fa-exclamation-circle';
+            }
+
+            title.textContent = titulo;
+            message.textContent = mensaje;
+            modal.style.display = 'block';
+        }
+
+        // Función para cerrar modal
+        function cerrarModal() {
+            document.getElementById('responseModal').style.display = 'none';
+        }
+
+        // Función para mostrar/ocultar carga
+        function mostrarCarga(mostrar) {
+            const spinner = document.getElementById('loading-spinner');
+            const botones = document.querySelectorAll('.btn');
+            
+            if (mostrar) {
+                spinner.style.display = 'block';
+                botones.forEach(btn => btn.disabled = true);
+            } else {
+                spinner.style.display = 'none';
+                botones.forEach(btn => btn.disabled = false);
+            }
+        }
+
+        // Event listeners para botones
+        document.getElementById('btn-entrada').addEventListener('click', () => {
+            registrarAsistencia('entrada');
         });
 
-        // PNotify mejorado
-        $(document).ready(function() {
-            <?php if (isset($_SESSION['success'])): ?>
-                new PNotify({
-                    title: 'Éxito',
-                    text: '<?php echo $_SESSION["success"]; ?>',
-                    type: 'success',
-                    styling: 'brighttheme',
-                    delay: 3000,
-                    animate: {
-                        animate: true,
-                        in_class: 'fadeInDown',
-                        out_class: 'fadeOutUp'
-                    }
-                });
-                <?php unset($_SESSION['success']); ?>
-            <?php endif; ?>
-
-            <?php if (isset($_SESSION['error'])): ?>
-                new PNotify({
-                    title: 'Error',
-                    text: '<?php echo $_SESSION["error"]; ?>',
-                    type: 'error',
-                    styling: 'brighttheme',
-                    delay: 4000,
-                    animate: {
-                        animate: true,
-                        in_class: 'fadeInDown',
-                        out_class: 'fadeOutUp'
-                    }
-                });
-                <?php unset($_SESSION['error']); ?>
-            <?php endif; ?>
+        document.getElementById('btn-salida').addEventListener('click', () => {
+            registrarAsistencia('salida');
         });
+
+        // Cerrar modal al hacer clic fuera de él
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('responseModal');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        });
+
+        // Permitir registro con Enter
+        document.getElementById('txtdni').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                // Por defecto, registrar entrada con Enter
+                registrarAsistencia('entrada');
+            }
+        });
+
+        // Inicializar
+        setInterval(actualizarFechaHora, 1000);
+        actualizarFechaHora();
     </script>
 </body>
 
