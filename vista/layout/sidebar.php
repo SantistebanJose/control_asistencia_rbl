@@ -113,7 +113,13 @@ function isActive($page_name, $current_page)
         </li>
 
         <li class="acerca">
-            <a href="acerca.php" class="<?php echo isActive('acerca-de.php', $current_page); ?>">
+            <a href="proyectos.php" class="<?php echo isActive('proyectos.php', $current_page); ?>">
+                <span class="material-icons">info</span>
+                <span class="lbl">Proyectos</span>
+            </a>
+        </li>
+         <li class="acerca">
+            <a href="acerca.php" class="<?php echo isActive('acerca.php', $current_page); ?>">
                 <span class="material-icons">info</span>
                 <span class="lbl">Acerca de</span>
             </a>

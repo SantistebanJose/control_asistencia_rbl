@@ -1,5 +1,7 @@
 <?php
 // Configuración de headers para respuestas JSON
+date_default_timezone_set('America/Lima');
+
 header('Content-Type: application/json; charset=utf-8');
 
 // Configuración de la base de datos
