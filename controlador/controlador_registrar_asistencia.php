@@ -8,7 +8,7 @@ header('Content-Type: application/json; charset=utf-8');
 $host = 'localhost';
 $dbname = 'bd_asistencia';
 $username = 'root'; // Ajusta según tu configuración
-$password = '';     // Ajusta según tu configuración
+$password = '76008509';     // Ajusta según tu configuración
 
 // Función para enviar respuesta JSON
 function enviarRespuesta($success, $message, $data = null) {
