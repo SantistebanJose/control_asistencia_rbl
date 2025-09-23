@@ -6,12 +6,163 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 ?>
 
 <style>
-  ul li:nth-child(2).activo{
-    background: rgb(11, 150, 214) !important;
+  /* Activo en sidebar específico para usuarios */
+  ul li:nth-child(2).activo {
+    background: #FFC107 !important;
+    color: #000000 !important;
   }
-  .estado-activo { color: #28a745; }
-  .estado-inactivo { color: #dc3545; }
-  .estado-bloqueado { color: #ffc107; }
+
+  /* Tabla minimalista específica para usuarios */
+  .table {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .table thead th {
+    background: #f8f9fa !important;
+    color: #343a40 !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: none;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    padding: 12px 16px;
+  }
+
+  .table thead th:last-child {
+    border-right: none;
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: #ffffff;
+  }
+
+  .table tbody tr:hover {
+    background: #f8f9fa;
+  }
+
+  .table tbody td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    border: none;
+    border-right: 1px solid #e9ecef;
+    color: #343a40;
+    font-size: 0.875rem;
+  }
+
+  .table tbody td:last-child {
+    border-right: none;
+  }
+
+  /* Estilos para barra de herramientas */
+  .toolbar-section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Levantar botones de acción de la tabla */
+  .table-responsive {
+    margin-top: 20px;
+  }
+
+  .table tbody td:last-child {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .btn-group .btn {
+    margin-top: -5px;
+    transform: translateY(-3px);
+  }
+
+  /* Botón Exportar */
+  .btn-exportar {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #343a40 !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-exportar:hover {
+    background: #f8f9fa !important;
+    border-color: #343a40 !important;
+  }
+
+  /* Botón Agregar Usuario */
+  .btn-agregar {
+    background: #000000 !important;
+    border: 1px solid #000000 !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-agregar:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Campo de búsqueda */
+  .search-input-wrapper {
+    height: 36px !important;
+    width: auto !important;
+    position: relative;
+    margin-bottom: 10;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 0.875rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-left: 35px !important;
+    border: 1px solid #dee2e6 !important;
+    background: #ffffff !important;
+    color: #343a40 !important;
+    font-size: 0.875rem !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+  }
+
+  /* Filtro de estado */
+  .filter-select {
+    border: 1px solid #dee2e6 !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+    color: #343a40 !important;
+    font-size: 0.875rem !important;
+    height: 36px !important;
+    min-width: 140px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .filter-select:focus {
+    border-color: #343a40 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
 </style>
 
 <script>
@@ -47,7 +198,7 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 <!-- inicio del contenido principal -->
 <div class="page-content">
 
-  <h4 class="text-center text-secondary">GESTIÓN DE USUARIOS</h4>
+  <h1 class="page-title">Gestión de Usuarios</h1>
 
   <?php
   include '../modelo/conexion.php';
@@ -65,71 +216,70 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   <!-- Estadísticas -->
   <div class="row mb-4">
     <div class="col-md-3">
-      <div class="card bg-primary text-white">
-        <div class="card-body">
-          <h5><?=$stats->total?></h5>
-          <small>Total Usuarios</small>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Total Usuarios</div>
+        <div class="stats-number primary"><?=$stats->total?></div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card bg-success text-white">
-        <div class="card-body">
-          <h5><?=$stats->activos?></h5>
-          <small>Activos</small>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Activos</div>
+        <div class="stats-number success"><?=$stats->activos?></div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card bg-secondary text-white">
-        <div class="card-body">
-          <h5><?=$stats->inactivos?></h5>
-          <small>Inactivos</small>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Inactivos</div>
+        <div class="stats-number warning"><?=$stats->inactivos?></div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card bg-warning text-white">
-        <div class="card-body">
-          <h5><?=$stats->bloqueados?></h5>
-          <small>Bloqueados</small>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Bloqueados</div>
+        <div class="stats-number danger"><?=$stats->bloqueados?></div>
       </div>
     </div>
   </div>
 
-  <div class="row mb-3">
-    <div class="col-md-6">
-      <a href="registro_usuario.php" class="btn btn-primary btn-rounded">
-        <i class="fa-solid fa-plus"></i> &nbsp; Agregar Usuario
-      </a>
-    </div>
-    <div class="col-md-6 text-end">
-      <div class="btn-group" role="group">
-        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="location.reload()">
-          <i class="fa-solid fa-refresh"></i> Actualizar
+  <!-- Barra de herramientas superior -->
+  <div class="toolbar-section mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input type="text" id="searchInput" class="form-control search-input" placeholder="Buscar usuarios...">
+          <i class="fa-solid fa-search search-icon"></i>
+        </div>
+      </div>
+      <div class="action-buttons d-flex align-items-center gap-3">
+        <select id="estadoFilter" class="form-select filter-select">
+          <option value="">Todos los estados</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+        <button type="button" class="btn btn-exportar" onclick="exportarTabla()">
+          <i class="fa-solid fa-download"></i> &nbsp; Exportar
         </button>
-        <button type="button" class="btn btn-outline-info btn-sm" onclick="exportarTabla()">
-          <i class="fa-solid fa-download"></i> Exportar
-        </button>
+        <a href="registro_usuario.php" class="btn btn-agregar">
+          <i class="fa-solid fa-plus"></i> &nbsp; Agregar Usuario
+        </a>
       </div>
     </div>
   </div>
   
   <!-- Contenedor responsivo para la tabla -->
   <div class="table-responsive">
-    <table class="table table-bordered table-hover w-100" id="example">
+    <table class="table table-bordered table-hover w-100">
       <thead class="table-dark">
         <tr>
-          <th scope="col" class="text-center">ID</th>
-          <th scope="col">NOMBRE COMPLETO</th>
-          <th scope="col">USUARIO</th>
-          <th scope="col">EMAIL</th>
-          <th scope="col">TELÉFONO</th>
-          <th scope="col" class="text-center">ROL</th>
-          <th scope="col" class="text-center">ÚLTIMO ACCESO</th>
-          <th scope="col" class="text-center">ESTADO</th>
-          <th scope="col" class="text-center">ACCIONES</th>
+          <th scope="col" class="text-center">Id</th>
+          <th scope="col">Nombre Completo</th>
+          <th scope="col">Usuario</th>
+          <th scope="col">Email</th>
+          <th scope="col">Teléfono</th>
+          <th scope="col" class="text-center">Rol</th>
+          <th scope="col" class="text-center">Último Acceso</th>
+          <th scope="col" class="text-center">Estado</th>
+          <th scope="col" class="text-center">Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -146,13 +296,13 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
               <?php
               switch($datos->rol) {
                 case 'admin':
-                  echo '<span class="badge bg-danger">Administrador</span>';
+                  echo '<span class="badge-rol badge-admin"><i class="fa-solid fa-crown"></i> Administrador</span>';
                   break;
                 case 'supervisor':
-                  echo '<span class="badge bg-warning">Supervisor</span>';
+                  echo '<span class="badge-rol badge-supervisor"><i class="fa-solid fa-user-shield"></i> Supervisor</span>';
                   break;
                 default:
-                  echo '<span class="badge bg-info">Usuario</span>';
+                  echo '<span class="badge-rol badge-usuario"><i class="fa-solid fa-user"></i> Usuario</span>';
               }
               ?>
             </td>
@@ -169,11 +319,11 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
             <td class="text-center">
               <?php 
               if ($datos->bloqueado == 1) {
-                echo '<span class="badge bg-warning">Bloqueado</span>';
+                echo '<span class="badge-estado badge-bloqueado"><i class="fa-solid fa-lock"></i> Bloqueado</span>';
               } else {
                 echo $datos->estado == 1 ? 
-                  '<span class="badge bg-success">Activo</span>' : 
-                  '<span class="badge bg-secondary">Inactivo</span>';
+                  '<span class="badge-estado badge-activo"><i class="fa-solid fa-check"></i> Activo</span>' : 
+                  '<span class="badge-estado badge-inactivo"><i class="fa-solid fa-times"></i> Inactivo</span>';
               }
               
               if ($datos->intentos_fallidos > 0) {
@@ -216,14 +366,65 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
             </td>
           </tr>
         <?php } ?>
-      </tbody>
-    </table>
-  </div>
+    </tbody>
+  </table>
+</div>
+
 
 </div>
 <!-- fin del contenido principal -->
 
+<!-- Scripts específicos para esta página -->
 <script>
+$(document).ready(function() {
+  // Evento para búsqueda
+  $('#searchInput').on('keyup', handleSearch);
+  
+  // Evento para filtro por estado
+  $('#estadoFilter').on('change', handleFilter);
+});
+
+
+function handleSearch() {
+  applyFilters();
+}
+
+function handleFilter() {
+  applyFilters();
+}
+
+function applyFilters() {
+  const searchTerm = $('#searchInput').val().toLowerCase();
+  const estadoFilter = $('#estadoFilter').val().toLowerCase();
+  
+  $('tbody tr').each(function() {
+    const row = $(this);
+    const rowText = row.text().toLowerCase();
+    let show = true;
+    
+    // Filtro de búsqueda
+    if (searchTerm !== '' && rowText.indexOf(searchTerm) === -1) {
+      show = false;
+    }
+    
+    // Filtro por estado
+    if (estadoFilter !== '') {
+      const estadoText = row.find('.badge-estado').text().toLowerCase();
+      if (estadoText.indexOf(estadoFilter) === -1) {
+        show = false;
+      }
+    }
+    
+    // Mostrar/ocultar fila
+    if (show) {
+      row.show();
+    } else {
+      row.hide();
+    }
+  });
+}
+
+
 function exportarTabla() {
   // Función para exportar la tabla a Excel (requiere librería adicional)
   alert('Funcionalidad de exportación pendiente de implementar');

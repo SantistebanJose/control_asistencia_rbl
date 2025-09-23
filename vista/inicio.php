@@ -7,44 +7,158 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 ?>
 
 <style>
+  :root {
+    --yellow-accent: #FFC107;
+    --green-success: #28a745;
+    --orange-warning: #fd7e14;
+    --red-danger:rgba(220, 53, 70, 0.51);
+    --gray-light: #f8f9fa;
+    --gray-medium: #6c757d;
+    --gray-dark: #343a40;
+    --black: #000000;
+    --white: #ffffff;
+  }
+
+  /* Activo en sidebar */
   ul li:nth-child(1).activo {
-    background: rgb(11, 150, 214) !important;
+    background: var(--yellow-accent) !important;
+    color: var(--black) !important;
   }
   
-  /* Estilos para indicadores de estado */
-  .estado-completa {
-    background-color: #d4edda !important;
-    color: #155724;
+  /* Estados de filas */
+  .estado-completa, .estado-curso, .estado-tardanza, .estado-temprana {
+    background: var(--white) !important;
+    color: var(--gray-dark);
   }
   
-  .estado-curso {
-    background-color: #fff3cd !important;
-    color: #856404;
-  }
-  
-  .estado-tardanza {
-    background-color: #f8d7da !important;
-    color: #721c24;
-  }
-  
-  .estado-temprana {
-    background-color: #e2e3e5 !important;
-    color: #383d41;
-  }
-  
+  /* Badges de estado */
   .badge-estado {
     font-size: 0.75em;
-    padding: 0.25em 0.5em;
+    padding: 0.35em 0.65em;
+    border-radius: 12px;
+    font-weight: 500;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
   }
+
+  .badge-completa { background: var(--green-success); color: var(--white); }
+  .badge-curso { background: var(--orange-warning); color: var(--white); }
+  .badge-tardanza { background: var(--red-danger); color: var(--white); }
+  .badge-temprana { background: var(--gray-medium); color: var(--white); }
   
+  /* Horas trabajadas */
   .horas-trabajadas {
-    font-weight: bold;
-    color: #007bff;
+    font-weight: 600;
+    color: var(--gray-dark);
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
   }
   
+  /* Botones pequeños */
   .btn-sm {
-    padding: 0.25rem 0.5rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    margin: 0 1px;
+    border: 1px solidrgb(82, 122, 163);
+    background: var(--white);
+    color: var(--gray-dark);
+    transition: none;
+  }
+
+  .btn-sm:hover {
+    background: var(--gray-light);
+    border-color: #adb5bd;
+  }
+
+  /* Tabla */
+  .table {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: none;
+  }
+
+  .table thead th {
+    background: var(--gray-light) !important;
+    color: var(--gray-dark) !important;
+    font-weight: 600;
     font-size: 0.875rem;
+    border: none;
+    border-bottom: 1px solid #dee2e6;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: var(--white);
+  }
+
+  .table tbody tr:hover {
+    background: var(--gray-light);
+  }
+
+  .table tbody td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    border: none;
+    color: var(--gray-dark);
+    font-size: 0.875rem;
+  }
+
+  /* Título */
+  .page-title {
+    color: var(--gray-dark);
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  /* Tarjetas de estadísticas */
+  .stats-card {
+    background: var(--white);
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: left;
+    margin-bottom: 1rem;
+    box-shadow: none;
+  }
+
+  .stats-number {
+    font-size: 3rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+    margin-top: 0.5rem;
+  }
+
+  .stats-number.primary { color: var(--yellow-accent); }
+  .stats-number.success { color: var(--green-success); }
+  .stats-number.warning { color: var(--orange-warning); }
+  .stats-number.danger { color: var(--red-danger); }
+
+  .stats-label {
+    color: #616161;
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: 0;
+  }
+
+  /* Botones específicos */
+  .btn-info { background: var(--black); border-color: var(--black); color: var(--white); }
+  .btn-warning { background: var(--orange-warning); border-color: var(--orange-warning); color: var(--white); }
+  .btn-secondary { background: var(--gray-medium); border-color: var(--gray-medium); color: var(--white); }
+  .btn-danger { background: var(--red-danger); border-color: var(--red-danger); color: var(--white); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .btn-sm { padding: 0.3rem 0.5rem; font-size: 0.75rem; }
+    .stats-number { font-size: 2rem; }
   }
 </style>
 
@@ -56,11 +170,61 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 <!-- inicio del contenido principal -->
 <div class="page-content">
 
-  <h4 class="text-center text-secondary">CONTROL DE ASISTENCIA DE PERSONAL</h4>
+  <h1 class="page-title">Control de Asistencia</h1>
+
+  <!-- Resumen del día -->
+  <div class="row mb-4">
+    <?php
+    include '../modelo/conexion.php';
+    
+    // Consulta simplificada para estadísticas del día actual
+    $hoy = date('Y-m-d');
+    
+    // Total de registros del día
+    $total_query = $conexion->query("SELECT COUNT(*) as total FROM asistencia WHERE DATE(entrada) = '$hoy'");
+    $total = $total_query->fetch_object()->total ?? 0;
+    
+    // Registros sin salida (en curso)
+    $en_curso_query = $conexion->query("SELECT COUNT(*) as en_curso FROM asistencia WHERE DATE(entrada) = '$hoy' AND salida IS NULL");
+    $en_curso = $en_curso_query->fetch_object()->en_curso ?? 0;
+    
+    // Tardanzas (simplificado)
+    $tardanzas_query = $conexion->query("SELECT COUNT(*) as tardanzas FROM asistencia a 
+      INNER JOIN empleado e ON a.id_empleado = e.id_empleado 
+      INNER JOIN horario h ON e.id_horario = h.id_horario 
+      WHERE DATE(a.entrada) = '$hoy' AND TIME(a.entrada) > h.hora_entrada");
+    $tardanzas = $tardanzas_query->fetch_object()->tardanzas ?? 0;
+    
+    // Puntuales
+    $puntuales = $total - $tardanzas;
+    ?>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-label">Total Registros Hoy</div>
+          <div class="stats-number primary"><?= $total ?></div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-label">Personal en Turno</div>
+          <div class="stats-number warning"><?= $en_curso ?></div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-label">Tardanzas Hoy</div>
+          <div class="stats-number danger"><?= $tardanzas ?></div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-label">Puntuales</div>
+          <div class="stats-number success"><?= $puntuales ?></div>
+        </div>
+      </div>
+  </div>
 
   <?php
-  include '../modelo/conexion.php';
-  
   // Consulta mejorada con datos adicionales
   $sql = $conexion->query("SELECT
     asistencia.id_asistencia,
@@ -103,20 +267,20 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 
   <!-- Contenedor responsivo para la tabla -->
   <div class="table-responsive">
-    <table class="table table-bordered table-hover w-100" id="example">
+    <table class="table table-bordered table-hover w-100">
       <thead class="table-dark">
         <tr>
-          <th scope="col" class="text-center">ID</th>
-          <th scope="col">EMPLEADO</th>
-          <th scope="col" class="text-center">DNI</th>
-          <th scope="col">CARGO</th>
-          <th scope="col" class="text-center">FECHA</th>
-          <th scope="col" class="text-center">TURNO</th>
-          <th scope="col" class="text-center">ENTRADA</th>
-          <th scope="col" class="text-center">SALIDA</th>
-          <th scope="col" class="text-center">HORAS</th>
-          <th scope="col" class="text-center">ESTADO</th>
-          <th scope="col" class="text-center">ACCIÓN</th>
+          <th scope="col" class="text-center">Id</th>
+          <th scope="col" class="text-center">Empleado</th>
+          <th scope="col" class="text-center">Dni</th>
+          <th scope="col" class="text-center">Cargo</th>
+          <th scope="col" class="text-center">Fecha</th>
+          <th scope="col" class="text-center">Turno</th>
+          <th scope="col" class="text-center">Entrada</th>
+          <th scope="col" class="text-center">Salida</th>
+          <th scope="col" class="text-center">Horas</th>
+          <th scope="col" class="text-center">Estado</th>
+          <th scope="col" class="text-center">Acción</th>
         </tr>
       </thead>
       <tbody>
@@ -184,7 +348,24 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
               ?>
             </td>
             <td class="text-center">
-              <span class="badge badge-estado <?= $claseEstado ?>">
+              <?php
+              $badgeClass = '';
+              switch($datos->estado) {
+                case 'Completa':
+                  $badgeClass = 'badge-completa';
+                  break;
+                case 'En curso':
+                  $badgeClass = 'badge-curso';
+                  break;
+                case 'Tardanza':
+                  $badgeClass = 'badge-tardanza';
+                  break;
+                case 'Salida temprana':
+                  $badgeClass = 'badge-temprana';
+                  break;
+              }
+              ?>
+              <span class="badge-estado <?= $badgeClass ?>">
                 <?= $iconoEstado ?> <?= $datos->estado ?>
               </span>
             </td>
@@ -221,60 +402,13 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     </table>
   </div>
 
-  <!-- Resumen estadístico opcional -->
-  <div class="row mt-4">
-    <div class="col-md-12">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="card-title">Resumen del Día</h5>
-        </div>
-        <div class="card-body">
-          <?php
-          // Consulta para estadísticas del día actual
-          $hoy = date('Y-m-d');
-          $estadisticas = $conexion->query("SELECT
-            COUNT(*) as total_registros,
-            SUM(CASE WHEN salida IS NULL THEN 1 ELSE 0 END) as en_curso,
-            SUM(CASE WHEN TIME(entrada) > (SELECT hora_entrada FROM horario WHERE id_horario = empleado.id_horario) THEN 1 ELSE 0 END) as tardanzas
-            FROM asistencia 
-            INNER JOIN empleado ON asistencia.id_empleado = empleado.id_empleado
-            WHERE DATE(entrada) = '$hoy'");
-          
-          if($stats = $estadisticas->fetch_object()):
-          ?>
-            <div class="row">
-              <div class="col-md-3">
-                <div class="text-center">
-                  <h4 class="text-primary"><?= $stats->total_registros ?></h4>
-                  <small>Total Registros Hoy</small>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="text-center">
-                  <h4 class="text-warning"><?= $stats->en_curso ?></h4>
-                  <small>Personal en Turno</small>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="text-center">
-                  <h4 class="text-danger"><?= $stats->tardanzas ?></h4>
-                  <small>Tardanzas Hoy</small>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="text-center">
-                  <h4 class="text-success"><?= ($stats->total_registros - $stats->tardanzas) ?></h4>
-                  <small>Puntuales</small>
-                </div>
-              </div>
-            </div>
-          <?php endif; ?>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 <!-- fin del contenido principal -->
+
+<!-- Scripts específicos para esta página -->
+<script>
+// Scripts específicos para la página de inicio (si se necesitan en el futuro)
+</script>
 
 <!-- por ultimo se carga el footer -->
 <?php require('./layout/footer.php'); ?>

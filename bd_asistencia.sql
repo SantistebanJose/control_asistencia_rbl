@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 13-08-2025 a las 16:21:31
+-- Tiempo de generación: 27-08-2025 a las 20:01:50
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -34,14 +34,6 @@ CREATE TABLE `asistencia` (
   `salida` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Volcado de datos para la tabla `asistencia`
---
-
-INSERT INTO `asistencia` (`id_asistencia`, `id_empleado`, `entrada`, `salida`) VALUES
-(43, 37, '2025-01-10 07:20:00', '2025-01-10 13:10:00'),
-(44, 37, '2025-01-11 07:35:00', '2025-01-11 13:05:00');
-
 -- --------------------------------------------------------
 
 --
@@ -58,15 +50,52 @@ CREATE TABLE `cargo` (
 --
 
 INSERT INTO `cargo` (`id_cargo`, `nombre`) VALUES
-(1, 'cirujano'),
-(2, 'odontologo'),
-(3, 'farmacia'),
-(4, 'limpieza'),
-(5, 'enfermera'),
-(12, 'docente'),
-(13, 'personal administrativo'),
-(14, 'psicólogo'),
-(15, 'vigilante');
+(1, 'Gerente General'),
+(2, 'Gerente de Proyectos'),
+(3, 'Jefe de Obra'),
+(4, 'Supervisor de Seguridad y Salud'),
+(5, 'Ingeniero Civil'),
+(6, 'Arquitecto'),
+(7, 'Ingeniero de Seguridad'),
+(8, 'Ingeniero de Sistemas'),
+(9, 'Topógrafo'),
+(10, 'Maestro de Obra'),
+(11, 'Albañil'),
+(12, 'Electricista'),
+(13, 'Carpintero'),
+(14, 'Pintor'),
+(15, 'Operario de Maquinaria'),
+(16, 'Ayudante de Construcción'),
+(17, 'Asistente Administrativo'),
+(18, 'Contador'),
+(19, 'Recursos Humanos'),
+(20, 'Secretaria'),
+(21, 'Vigilante'),
+(22, 'Personal de Limpieza');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `contrato`
+--
+
+CREATE TABLE `contrato` (
+  `id_contrato` int(11) NOT NULL,
+  `id_empleado` int(11) NOT NULL,
+  `id_proyecto` int(11) NOT NULL,
+  `fecha_inicio` date NOT NULL,
+  `fecha_fin` date DEFAULT NULL,
+  `estado` enum('activo','finalizado') DEFAULT 'activo'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `contrato`
+--
+
+INSERT INTO `contrato` (`id_contrato`, `id_empleado`, `id_proyecto`, `fecha_inicio`, `fecha_fin`, `estado`) VALUES
+(1, 41, 1, '2023-05-10', NULL, 'activo'),
+(2, 40, 1, '2022-03-15', NULL, 'activo'),
+(3, 42, 2, '2025-01-10', NULL, 'activo');
 
 -- --------------------------------------------------------
 
@@ -85,21 +114,20 @@ CREATE TABLE `empleado` (
   `direccion` varchar(255) DEFAULT NULL,
   `genero` varchar(10) DEFAULT NULL,
   `fecha_nacimiento` date DEFAULT NULL,
-  `id_horario` int(11) DEFAULT NULL
+  `id_horario` int(11) DEFAULT NULL,
+  `estado` tinyint(1) DEFAULT 1 COMMENT '1=Activo, 0=Inactivo',
+  `fecha_ingreso` date DEFAULT NULL,
+  `tipo_contrato` enum('fijo','proyecto') DEFAULT 'fijo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Volcado de datos para la tabla `empleado`
 --
 
-INSERT INTO `empleado` (`id_empleado`, `nombre`, `apellido`, `dni`, `cargo`, `correo`, `telefono`, `direccion`, `genero`, `fecha_nacimiento`, `id_horario`) VALUES
-(1, 'juan manuel', 'quispe chocce', '78945612', 1, NULL, NULL, NULL, NULL, NULL, NULL),
-(2, 'josep', 'vega chavez', '77441122', 2, NULL, NULL, NULL, NULL, NULL, NULL),
-(3, 'erick', 'muleta paredes', '77885522', 3, NULL, NULL, NULL, NULL, NULL, NULL),
-(4, 'maria', 'molina gutierrez', '00225566', 5, NULL, NULL, NULL, NULL, NULL, NULL),
-(6, 'ismael', 'sandoval', '74433542', 4, NULL, NULL, NULL, NULL, NULL, NULL),
-(11, 'prueba', 'prueba', '00225588', 1, NULL, NULL, NULL, NULL, NULL, NULL),
-(37, 'Sandra Elena', 'Vargas Mendoza', '45678912', 12, 'sandra.vargas@colegio.edu', '987123456', 'Av. La Cultura 245', 'femenino', '1987-05-20', 1);
+INSERT INTO `empleado` (`id_empleado`, `nombre`, `apellido`, `dni`, `cargo`, `correo`, `telefono`, `direccion`, `genero`, `fecha_nacimiento`, `id_horario`, `estado`, `fecha_ingreso`, `tipo_contrato`) VALUES
+(40, 'Adriana', 'Galindo', '00225588', 17, 'adriana@gmail.com', '', 'Av. Central 123', 'femenino', '2000-11-12', 3, 1, '2022-03-15', 'fijo'),
+(41, 'José Orlando', 'Santisteban Casusol', '76008509', 8, 'jose.santisteban@empresa.com', '974825769', 'Ca. Alfonso Ugarte N°01, Tranca Sasape, Mórrope', 'masculino', '2001-09-11', 1, 1, '2025-07-17', 'fijo'),
+(42, 'Jasmin', 'Mera', '12324560', 8, 'jasmin@gmail.com', '902430969', 'Av. Progreso 456', 'femenino', '2000-12-26', 2, 1, NULL, 'fijo');
 
 -- --------------------------------------------------------
 
@@ -161,6 +189,29 @@ CREATE TABLE `justificacion` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `proyecto`
+--
+
+CREATE TABLE `proyecto` (
+  `id_proyecto` int(11) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `ubicacion` varchar(255) DEFAULT NULL,
+  `fecha_inicio` date NOT NULL,
+  `fecha_fin` date DEFAULT NULL,
+  `estado` enum('activo','finalizado') DEFAULT 'activo'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `proyecto`
+--
+
+INSERT INTO `proyecto` (`id_proyecto`, `nombre`, `ubicacion`, `fecha_inicio`, `fecha_fin`, `estado`) VALUES
+(1, 'Oficina Central RBL', 'Av. La Cultura 123, Chiclayo', '2020-01-01', NULL, 'activo'),
+(2, 'Residencial Las Torres RBL', 'Av. Progreso 456, Chiclayo', '2025-01-05', NULL, 'activo');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `usuario`
 --
 
@@ -178,16 +229,18 @@ CREATE TABLE `usuario` (
   `rol` enum('admin','usuario','supervisor') DEFAULT 'usuario',
   `ultimo_acceso` timestamp NULL DEFAULT NULL,
   `intentos_fallidos` int(11) DEFAULT 0,
-  `bloqueado` tinyint(1) DEFAULT 0
+  `bloqueado` tinyint(1) DEFAULT 0,
+  `id_empleado` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Volcado de datos para la tabla `usuario`
 --
 
-INSERT INTO `usuario` (`id_usuario`, `nombre`, `apellido`, `usuario`, `password`, `fecha_creacion`, `fecha_actualizacion`, `estado`, `email`, `telefono`, `rol`, `ultimo_acceso`, `intentos_fallidos`, `bloqueado`) VALUES
-(1, 'ismaelito', 'sandoval', 'isai', '202cb962ac59075b964b07152d234b70', '2025-07-11 22:35:19', '2025-07-11 22:35:19', 1, NULL, NULL, 'usuario', NULL, 0, 0),
-(2, 'juan', 'mamani', 'juan', '202cb962ac59075b964b07152d234b70', '2025-07-11 22:35:19', '2025-07-11 22:35:19', 1, NULL, NULL, 'usuario', NULL, 0, 0);
+INSERT INTO `usuario` (`id_usuario`, `nombre`, `apellido`, `usuario`, `password`, `fecha_creacion`, `fecha_actualizacion`, `estado`, `email`, `telefono`, `rol`, `ultimo_acceso`, `intentos_fallidos`, `bloqueado`, `id_empleado`) VALUES
+(13, 'José Orlando', 'Santisteban Casusol', 'josesantisteban', '18e29f6b9801286710b24b40451d56cf', '2025-08-27 17:44:22', '2025-08-27 17:44:22', 1, 'jose.santisteban@empresa.com', '974825769', 'admin', NULL, 0, 0, 41),
+(14, 'Adriana', 'Galindo', 'agalindo', 'f7a779ecfcc7c674673159467d81a857', '2025-08-27 17:44:22', '2025-08-27 17:44:22', 1, 'adriana@gmail.com', '', 'supervisor', NULL, 0, 0, 40),
+(15, 'Jasmin', 'Mera', 'jmera', '7844943f5d1b6571c6ce748db7ccfd87', '2025-08-27 17:44:22', '2025-08-27 17:44:22', 1, 'jasmin@gmail.com', '902430969', 'usuario', NULL, 0, 0, 42);
 
 --
 -- Índices para tablas volcadas
@@ -205,6 +258,14 @@ ALTER TABLE `asistencia`
 --
 ALTER TABLE `cargo`
   ADD PRIMARY KEY (`id_cargo`);
+
+--
+-- Indices de la tabla `contrato`
+--
+ALTER TABLE `contrato`
+  ADD PRIMARY KEY (`id_contrato`),
+  ADD KEY `id_empleado` (`id_empleado`),
+  ADD KEY `id_proyecto` (`id_proyecto`);
 
 --
 -- Indices de la tabla `empleado`
@@ -234,13 +295,20 @@ ALTER TABLE `justificacion`
   ADD KEY `id_empleado` (`id_empleado`);
 
 --
+-- Indices de la tabla `proyecto`
+--
+ALTER TABLE `proyecto`
+  ADD PRIMARY KEY (`id_proyecto`);
+
+--
 -- Indices de la tabla `usuario`
 --
 ALTER TABLE `usuario`
   ADD PRIMARY KEY (`id_usuario`),
   ADD KEY `idx_usuario_estado` (`estado`),
   ADD KEY `idx_usuario_email` (`email`),
-  ADD KEY `idx_usuario_rol` (`rol`);
+  ADD KEY `idx_usuario_rol` (`rol`),
+  ADD KEY `fk_usuario_empleado` (`id_empleado`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -250,19 +318,25 @@ ALTER TABLE `usuario`
 -- AUTO_INCREMENT de la tabla `asistencia`
 --
 ALTER TABLE `asistencia`
-  MODIFY `id_asistencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id_asistencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT de la tabla `cargo`
 --
 ALTER TABLE `cargo`
-  MODIFY `id_cargo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id_cargo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+
+--
+-- AUTO_INCREMENT de la tabla `contrato`
+--
+ALTER TABLE `contrato`
+  MODIFY `id_contrato` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `empleado`
 --
 ALTER TABLE `empleado`
-  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT de la tabla `empresa`
@@ -280,13 +354,19 @@ ALTER TABLE `horario`
 -- AUTO_INCREMENT de la tabla `justificacion`
 --
 ALTER TABLE `justificacion`
-  MODIFY `id_justificacion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_justificacion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT de la tabla `proyecto`
+--
+ALTER TABLE `proyecto`
+  MODIFY `id_proyecto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- Restricciones para tablas volcadas
@@ -297,6 +377,13 @@ ALTER TABLE `usuario`
 --
 ALTER TABLE `asistencia`
   ADD CONSTRAINT `fk2` FOREIGN KEY (`id_empleado`) REFERENCES `empleado` (`id_empleado`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `contrato`
+--
+ALTER TABLE `contrato`
+  ADD CONSTRAINT `contrato_ibfk_1` FOREIGN KEY (`id_empleado`) REFERENCES `empleado` (`id_empleado`) ON DELETE CASCADE,
+  ADD CONSTRAINT `contrato_ibfk_2` FOREIGN KEY (`id_proyecto`) REFERENCES `proyecto` (`id_proyecto`) ON DELETE CASCADE;
 
 --
 -- Filtros para la tabla `empleado`
@@ -310,6 +397,12 @@ ALTER TABLE `empleado`
 --
 ALTER TABLE `justificacion`
   ADD CONSTRAINT `justificacion_ibfk_1` FOREIGN KEY (`id_empleado`) REFERENCES `empleado` (`id_empleado`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `usuario`
+--
+ALTER TABLE `usuario`
+  ADD CONSTRAINT `fk_usuario_empleado` FOREIGN KEY (`id_empleado`) REFERENCES `empleado` (`id_empleado`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
