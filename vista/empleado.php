@@ -28,61 +28,205 @@ if (isset($_GET['action'])) {
 ?>
 
 <style>
-  :root {
-    --rbl-primary: #FFC107; /* Amarillo corporativo RBL */
-    --rbl-secondary: #424242; /* Gris oscuro corporativo RBL */
-    --rbl-accent: #FF9800; /* Naranja complementario */
-    --rbl-success: #4CAF50;
-    --rbl-danger: #F44336;
-    --rbl-warning: #FF9800;
-    --rbl-info: #2196F3;
+  /* Activo en sidebar específico para empleados */
+  ul li:nth-child(4).activo {
+    background: #007bff !important;
+    color: #ffffff !important;
   }
 
-  ul li:nth-child(3).activo{
-    background: var(--rbl-primary) !important;
-    color: var(--rbl-secondary) !important;
+  /* Tabla minimalista específica para empleados */
+  .table {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: none;
   }
 
-  .btn-rbl-primary {
-    background-color: var(--rbl-primary);
-    border-color: var(--rbl-primary);
-    color: var(--rbl-secondary);
+  .table thead th {
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    padding: 0.75rem;
+    color:rgb(0, 0, 0);
     font-weight: 600;
   }
 
-  .btn-rbl-primary:hover {
-    background-color: var(--rbl-accent);
-    border-color: var(--rbl-accent);
-    color: white;
+  .table thead th:last-child {
+    border-right: none;
   }
 
-  .card-rbl {
-    border-left: 4px solid var(--rbl-primary);
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: #ffffff;
   }
 
-  .table-rbl thead {
-    background-color: var(--rbl-secondary) !important;
-    color: white !important;
+  .table tbody tr:hover {
+    background: #f8f9fa;
   }
 
-  .badge-rbl-admin {
-    background-color: var(--rbl-danger) !important;
+  .table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #e9ecef;
+    color: #343a40;
+    font-size: 0.875rem;
   }
 
-  .badge-rbl-supervisor {
-    background-color: var(--rbl-primary) !important;
-    color: var(--rbl-secondary) !important;
+  .table tbody td:last-child {
+    border-right: none;
   }
 
-  .badge-rbl-usuario {
-    background-color: var(--rbl-info) !important;
+  /* Estilos para barra de herramientas */
+  .toolbar-section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    margin-bottom: 0.5rem;
   }
 
-  .page-title {
-    color: var(--rbl-secondary);
-    border-bottom: 3px solid var(--rbl-primary);
-    padding-bottom: 10px;
-    margin-bottom: 30px;
+  /* Botón Exportar */
+  .btn-exportar {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #343a40 !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-exportar:hover {
+    background: #f8f9fa !important;
+    border-color: #343a40 !important;
+  }
+
+  /* Botón Agregar Empleado */
+  .btn-agregar {
+    background: #000000 !important;
+    border: 1px solid #000000 !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-agregar:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Campo de búsqueda */
+  .search-input-wrapper {
+    height: 36px !important;
+    width: auto !important;
+    position: relative;
+    margin-bottom: 10;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 0.875rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-left: 35px !important;
+    border: 1px solid #dee2e6 !important;
+    background: #ffffff !important;
+    color: #343a40 !important;
+    font-size: 0.875rem !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+  }
+
+  /* Filtro de estado */
+  .filter-select {
+    border: 1px solid #dee2e6 !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+    color: #343a40 !important;
+    font-size: 0.875rem !important;
+    height: 36px !important;
+    min-width: 140px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .filter-select:focus {
+    border-color: #343a40 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  /* Badges minimalistas */
+  .badge-rol, .badge-estado {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 400;
+    gap: 0.5rem;
+    background: #f5f5f5 !important;
+    color: #343a40 !important;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .badge-admin::before { content: '👑'; margin-right: 0.25rem; }
+  .badge-supervisor::before { content: '👥'; margin-right: 0.25rem; }
+  .badge-usuario::before { content: '👤'; margin-right: 0.25rem; }
+
+  .badge-activo::before { content: '✓'; margin-right: 0.25rem; color: #28a745; }
+  .badge-inactivo::before { content: '✗'; margin-right: 0.25rem; color: #dc3545; }
+
+  /* Tabla minimalista - exactamente como usuario.php */
+  .table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #ffffff;
+  }
+
+  .table thead th {
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    padding: 0.75rem;
+    color:rgb(0, 0, 0);
+    font-weight: 600;
+  }
+
+  .table thead th:last-child {
+    border-right: none;
+  }
+
+  .table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #e9ecef;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+
+  .table tbody td:last-child {
+    border-right: none;
+  }
+
+  .table tbody tr:hover {
+    background-color: #f8f9fa;
   }
 
   /* Estilos para empleados inactivos */
@@ -93,19 +237,6 @@ if (isset($_GET['action'])) {
 
   .empleado-inactivo td {
     color: #6c757d !important;
-  }
-
-  /* Estilos para DataTables */
-  .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-    background: var(--rbl-primary) !important;
-    border-color: var(--rbl-primary) !important;
-    color: var(--rbl-secondary) !important;
-  }
-
-  .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-    background: var(--rbl-accent) !important;
-    border-color: var(--rbl-accent) !important;
-    color: white !important;
   }
 </style>
 
@@ -138,6 +269,54 @@ if (isset($_GET['action'])) {
       table.column(8).search('Inactivo').draw();
     }
   }
+
+  // Funcionalidad de búsqueda y filtros
+  $(document).ready(function() {
+    // Evento para búsqueda
+    $('#searchInput').on('keyup', handleSearch);
+    
+    // Evento para filtro por estado
+    $('#estadoFilter').on('change', handleFilter);
+  });
+
+  function handleSearch() {
+    applyFilters();
+  }
+
+  function handleFilter() {
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const searchTerm = $('#searchInput').val().toLowerCase();
+    const estadoFilter = $('#estadoFilter').val().toLowerCase();
+    
+    $('tbody tr').each(function() {
+      const row = $(this);
+      const rowText = row.text().toLowerCase();
+      let show = true;
+      
+      // Filtro de búsqueda
+      if (searchTerm !== '' && rowText.indexOf(searchTerm) === -1) {
+        show = false;
+      }
+      
+      // Filtro por estado
+      if (estadoFilter !== '') {
+        const estadoText = row.find('.badge-estado').text().toLowerCase();
+        if (estadoText.indexOf(estadoFilter) === -1) {
+          show = false;
+        }
+      }
+      
+      // Mostrar/ocultar fila
+      if (show) {
+        row.show();
+      } else {
+        row.hide();
+      }
+    });
+  }
 </script>
 
 <!-- primero se carga el topbar -->
@@ -148,10 +327,7 @@ if (isset($_GET['action'])) {
 <!-- inicio del contenido principal -->
 <div class="page-content">
 
-  <h4 class="text-center page-title">
-    <i class="fa-solid fa-users me-2"></i>
-    LISTADO DE EMPLEADOS - RBL CONSTRUCTORA
-  </h4>
+  <h1 class="page-title">Gestión de Empleados</h1>
 
   <!-- Mensajes de alerta -->
   <?php if (isset($mensaje_success)): ?>
@@ -189,101 +365,71 @@ if (isset($_GET['action'])) {
   <!-- Estadísticas -->
   <div class="row mb-4">
     <div class="col-md-3">
-      <div class="card card-rbl text-white" style="background: linear-gradient(135deg, #FFC107, #FF9800);">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <i class="fa-solid fa-users fa-2x me-3"></i>
-            <div>
-              <h4 class="mb-0"><?=$statsEmpleados->total_empleados?></h4>
-              <small>Total Empleados</small>
-            </div>
-          </div>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Total Empleados</div>
+        <div class="stats-number primary"><?=$statsEmpleados->total_empleados?></div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card card-rbl text-white" style="background: linear-gradient(135deg, #4CAF50, #388E3C);">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <i class="fa-solid fa-user-check fa-2x me-3"></i>
-            <div>
-              <h4 class="mb-0"><?=$statsEmpleados->activos?></h4>
-              <small>Empleados Activos</small>
-            </div>
-          </div>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Activos</div>
+        <div class="stats-number success"><?=$statsEmpleados->activos?></div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card card-rbl text-white" style="background: linear-gradient(135deg, #F44336, #D32F2F);">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <i class="fa-solid fa-user-xmark fa-2x me-3"></i>
-            <div>
-              <h4 class="mb-0"><?=$statsEmpleados->inactivos?></h4>
-              <small>Empleados Inactivos</small>
-            </div>
-          </div>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Inactivos</div>
+        <div class="stats-number warning"><?=$statsEmpleados->inactivos?></div>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card card-rbl text-white" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <i class="fa-solid fa-clock fa-2x me-3"></i>
-            <div>
-              <h4 class="mb-0"><?=$statsEmpleados->con_horario?></h4>
-              <small>Con Horario</small>
-            </div>
-          </div>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Con Horario</div>
+        <div class="stats-number danger"><?=$statsEmpleados->con_horario?></div>
       </div>
     </div>
   </div>
 
-  
-
-  <div class="row mb-3">
-    <div class="col-md-4">
-      <a href="registro_empleado.php" class="btn btn-rbl-primary btn-rounded">
-        <i class="fa-solid fa-plus"></i> &nbsp; Agregar Empleado
-      </a>
-    </div>
-    <div class="col-md-4">
-      <select class="form-select" id="filtroEstado" onchange="filtrarEmpleados()">
-        <option value="todos">Todos los empleados</option>
-        <option value="activos">Solo activos</option>
-        <option value="inactivos">Solo inactivos</option>
-      </select>
-    </div>
-    <div class="col-md-4 text-end">
-      <div class="btn-group" role="group">
-        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="location.reload()">
-          <i class="fa-solid fa-refresh"></i> Actualizar
+  <!-- Barra de herramientas superior -->
+  <div class="toolbar-section mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input type="text" id="searchInput" class="form-control search-input" placeholder="Buscar empleados...">
+          <i class="fa-solid fa-search search-icon"></i>
+        </div>
+      </div>
+      <div class="action-buttons d-flex align-items-center gap-3">
+        <select id="estadoFilter" class="form-select filter-select">
+          <option value="">Todos los estados</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+        <button type="button" class="btn btn-exportar" onclick="exportarTabla()">
+          <i class="fa-solid fa-download"></i> &nbsp; Exportar
         </button>
-        <button type="button" class="btn btn-outline-warning btn-sm" onclick="exportarTabla()">
-          <i class="fa-solid fa-download"></i> Exportar
-        </button>
+        <a href="registro_empleado.php" class="btn btn-agregar">
+          <i class="fa-solid fa-plus"></i> &nbsp; Agregar Empleado
+        </a>
       </div>
     </div>
   </div>
-  
+
   <!-- Contenedor responsivo para la tabla -->
   <div class="table-responsive">
-    <table class="table table-bordered table-hover w-100" id="tablaEmpleados">
-      <thead class="table-rbl">
+    <table class="table table-bordered table-hover w-100">
+      <thead class="table-dark">
         <tr>
-          <th scope="col" class="text-center">ID</th>
-          <th scope="col">NOMBRE COMPLETO</th>
-          <th scope="col" class="text-center">DNI</th>
-          <th scope="col">CARGO</th>
-          <th scope="col">EMAIL</th>
-          <th scope="col" class="text-center">TELÉFONO</th>
-          <th scope="col" class="text-center">GÉNERO</th>
-          <th scope="col" class="text-center">HORARIO</th>
-          <th scope="col" class="text-center">ESTADO</th>
-          <th scope="col" class="text-center">ACCIONES</th>
+          <th scope="col" class="text-center">Id</th>
+          <th scope="col">Nombre Completo</th>
+          <th scope="col" class="text-center">Dni</th>
+          <th scope="col">Cargo</th>
+          <th scope="col" class="text-center">Email</th>
+          <th scope="col" class="text-center">Teléfono</th>
+          <th scope="col" class="text-center">Género</th>
+          <th scope="col" class="text-center">Horario</th>
+          <th scope="col" class="text-center">Estado</th>
+          <th scope="col" class="text-center">Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -310,10 +456,6 @@ if (isset($_GET['action'])) {
             </td>
             <td>
               <div class="d-flex align-items-center">
-                <div class="avatar-initial rounded-circle me-2" 
-                     style="background: <?=$esInactivo ? '#6c757d' : 'var(--rbl-primary)'?>; color: <?=$esInactivo ? 'white' : 'var(--rbl-secondary)'?>; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; font-weight: bold;">
-                  <?=strtoupper(substr($datos->nombre, 0, 1) . substr($datos->apellido, 0, 1))?>
-                </div>
                 <div>
                   <strong><?=ucwords(strtolower($datos->nombre . ' ' . $datos->apellido))?></strong>
                   <?php if ($datos->fecha_nacimiento): ?>
@@ -328,10 +470,10 @@ if (isset($_GET['action'])) {
               </div>
             </td>
             <td class="text-center">
-              <code><?=$datos->dni?></code>
+              <?=$datos->dni?>
             </td>
             <td>
-              <span class="badge bg-info">
+              <span class="badge-rol badge-usuario">
                 <?=ucwords($datos->cargo_nombre ?: 'Sin cargo')?>
               </span>
             </td>
@@ -378,29 +520,25 @@ if (isset($_GET['action'])) {
             </td>
             <td class="text-center">
               <?php if ($datos->estado == 1): ?>
-                <span class="badge bg-success">
-                  <i class="fa-solid fa-check me-1"></i>Activo
-                </span>
+                <span class="badge-estado badge-activo">Activo</span>
               <?php else: ?>
-                <span class="badge bg-danger">
-                  <i class="fa-solid fa-times me-1"></i>Inactivo
-                </span>
+                <span class="badge-estado badge-inactivo">Inactivo</span>
               <?php endif; ?>
             </td>
             <td class="text-center">
               <div class="btn-group" role="group">
                 <a href="editar_empleado.php?id=<?=$datos->id_empleado?>" 
-                   class="btn btn-warning btn-sm" title="Editar">
+                   class="btn btn-outline-secondary btn-sm" title="Editar">
                   <i class="fa-solid fa-pen-to-square"></i>
                 </a>
                 
                 <a href="ver_asistencia.php?id=<?=$datos->id_empleado?>" 
-                   class="btn btn-info btn-sm" title="Ver Asistencia">
+                   class="btn btn-outline-secondary btn-sm" title="Ver Asistencia">
                   <i class="fa-solid fa-calendar-check"></i>
                 </a>
                 
                 <button type="button" 
-                        class="btn btn-<?=$datos->estado == 1 ? 'secondary' : 'success'?> btn-sm" 
+                        class="btn btn-outline-secondary btn-sm" 
                         onclick="toggleEstado(<?=$datos->id_empleado?>, <?=$datos->estado?>)"
                         title="<?=$datos->estado == 1 ? 'Desactivar' : 'Activar'?>">
                   <i class="fa-solid fa-<?=$datos->estado == 1 ? 'user-slash' : 'user-check'?>"></i>

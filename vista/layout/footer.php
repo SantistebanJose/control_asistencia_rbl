@@ -1,25 +1,29 @@
-<script src="../public/bootstrap5/js/popper.min.js" integrity="sha384-KsvD1yqQ1/1+IA7gi3P0tyJcT3vR+NdBTt13hSJ2lnve8agRGXTTyNaBYmCR/Nwi" crossorigin="anonymous">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js" integrity="sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG" crossorigin="anonymous">
-    </script>
-
+<!-- jQuery -->
 <script src="../public/app/publico/js/lib/jquery/jquery.min.js"></script>
-<script src="../public/app/publico/js/lib/tether/tether.min.js"></script>
-    
-    <script src="../public/app/publico/js/lib/bootstrap/bootstrap.min.js"></script>
-    <script src="../public/app/publico/js/plugins.js">
-    </script>
 
-    <!-- datatables -->
-    <script src="../public/app/publico/js/lib/datatables-net/datatables.min.js"></script>
+<!-- Bootstrap -->
+<script src="../public/app/publico/js/lib/bootstrap/bootstrap.min.js"></script>
 
-    <!-- sweet alert -->
-    <script src="../public/sweet/js/sweetalert2.js"></script>
-    <script src="../public/sweet/js/sweet.js"></script>
+<!-- DataTables -->
+<script src="../public/app/publico/js/lib/datatables-net/datatables.min.js"></script>
+
+<!-- Sweet Alert -->
+<script src="../public/sweet/js/sweetalert2.js"></script>
+<script src="../public/sweet/js/sweet.js"></script>
 
     <!-- Estilos personalizados RBL para componentes -->
     <style>
-
+        :root {
+            --yellow-accent: #FFC107;
+            --green-success: #28a745;
+            --orange-warning: #fd7e14;
+            --red-danger: #dc3545;
+            --gray-light: #f8f9fa;
+            --gray-medium: #6c757d;
+            --gray-dark: #343a40;
+            --black: #000000;
+            --white: #ffffff;
+        }
 
         /* Sweet Alert personalizado */
         .swal2-popup {
@@ -37,12 +41,106 @@
             color: white !important;
         }
 
-        /* Paneles lobipanel */
-        .panel {
-            border: 1px solid #f1c40f !important;
-            border-radius: 8px !important;
+
+        /* MODELO DE TABLA MINIMALISTA GLOBAL */
+        
+        /* Título de página */
+        .page-title {
+            color: var(--gray-dark);
+            font-weight: 400;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
         }
 
+        /* Tarjetas de estadísticas */
+        .stats-card {
+            background: var(--white);
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: left;
+            margin-bottom: 1rem;
+            box-shadow: none;
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            margin-top: 0.5rem;
+        }
+
+        .stats-number.primary { color: var(--yellow-accent); }
+        .stats-number.success { color: var(--green-success); }
+        .stats-number.warning { color: var(--orange-warning); }
+        .stats-number.danger { color: var(--red-danger); }
+
+        .stats-label {
+            color: #616161;
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+
+        /* Botones pequeños minimalistas */
+        .btn-sm {
+            padding: 0.5rem !important;
+            font-size: 0.8rem !important;
+            border-radius: 6px !important;
+            margin: 0 2px !important;
+            border: none !important;
+            background: var(--gray-light) !important;
+            color: var(--gray-dark) !important;
+            transition: none !important;
+            width: 32px !important;
+            height: 32px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .btn-sm:hover {
+            background: #e9ecef !important;
+            transform: none !important;
+        }
+
+        .btn-sm i {
+            font-size: 0.75rem !important;
+            color: #1F2322 !important;
+        }
+
+        /* Botones específicos minimalistas */
+        .btn-primary { background: var(--black) !important; border: none !important; color: var(--white) !important; }
+        .btn-warning { background: var(--gray-light) !important; border: none !important; color: var(--orange-warning) !important; }
+        .btn-secondary { background: var(--gray-light) !important; border: none !important; color: var(--gray-dark) !important; }
+        .btn-danger { background: var(--gray-light) !important; border: none !important; color: var(--red-danger) !important; }
+        .btn-info { background: var(--gray-light) !important; border: none !important; color: var(--black) !important; }
+        .btn-success { background: var(--gray-light) !important; border: none !important; color: var(--green-success) !important; }
+
+
+        /* Badges minimalistas */
+        .badge-rol, .badge-estado {
+            font-size: 0.75em;
+            padding: 0.35em 0.65em;
+            border-radius: 12px;
+            font-weight: 500;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25em;
+        }
+
+        /* Badges de rol */
+        .badge-admin { background: #F8D7DA !important; color: #721C24 !important; }
+        .badge-supervisor { background: #D1ECF1 !important; color: #0C5460 !important; }
+        .badge-usuario { background: #FFF3CD !important; color: #856404 !important; }
+        
+        /* Badges de estado */
+        .badge-activo { background: #D4EDDA !important; color: #155724 !important; }
+        .badge-inactivo { background: #F8D7DA !important; color: #721C24 !important; }
+        .badge-bloqueado { background: #FFF3CD !important; color: #856404 !important; }
 
         /* Scrollbars personalizados */
         ::-webkit-scrollbar {
@@ -59,160 +157,15 @@
             border-radius: 4px;
         }
 
+        /* Responsive */
+        @media (max-width: 768px) {
+            .btn-sm { padding: 0.3rem 0.5rem; font-size: 0.75rem; }
+            .stats-number { font-size: 2rem; }
+        }
     </style>
 
-    <script>
-        $(function() {
-            $('#example').DataTable({
-                responsive: true,
-                searching: false,
-                info: false,
-                lengthChange: false,
-
-                language: {
-                    "sProcessing": "Procesando...",
-                    "sLengthMenu": "Mostrar _MENU_ registros",
-                    "sZeroRecords": "No se encontraron resultados",
-                    "sEmptyTable": "Ningún dato disponible en esta tabla =(",
-                    "sInfo": "Registros del _START_ al _END_ de _TOTAL_ registros",
-                    "sInfoEmpty": "Registros del 0 al 0 de 0 registros",
-                    "sInfoFiltered": "-",
-                    "sLoadingRecords": "Cargando...",
-                    "oPaginate": {
-                        "sFirst": "Primero",
-                        "sLast": "Último",
-                        "sNext": "Siguiente",
-                        "sPrevious": "Anterior"
-                    },
-                    oAria: {
-                        sSortAscending: ": Activar para ordenar la columna de manera ascendente",
-                        sSortDescending: ": Activar para ordenar la columna de manera descendente"
-                    },
-                    buttons: {
-                        copy: "Copiar",
-                        colvis: "Visibilidad"
-                    }
-                }
-            });
-        });
-    </script>
-
-    <script type="text/javascript" src="../public/app/publico/js/lib/jqueryui/jquery-ui.min.js"></script>
-    <script type="text/javascript" src="../public/app/publico/js/lib/lobipanel/lobipanel.min.js"></script>
-    <script type="text/javascript" src="../public/app/publico/js/lib/match-height/jquery.matchHeight.min.js">
-    </script>
-    <script type="text/javascript" src="../public/loader/loader.js"></script>
 
     <script>
-        $(document).ready(function() {
-
-            $('.panel').lobiPanel({
-                sortable: true
-            });
-            $('.panel').on('dragged.lobiPanel', function(ev, lobiPanel) {
-                $('.dahsboard-column').matchHeight();
-            });
-
-            google.charts.load('current', {
-                'packages': ['corechart']
-            });
-            google.charts.setOnLoadCallback(drawChart);
-
-            function drawChart() {
-                var dataTable = new google.visualization.DataTable();
-                dataTable.addColumn('string', 'Day');
-                dataTable.addColumn('number', 'Values');
-                // A column for custom tooltip content
-                dataTable.addColumn({
-                    type: 'string',
-                    role: 'tooltip',
-                    'p': {
-                        'html': true
-                    }
-                });
-                dataTable.addRows([
-                    ['LUN', 130, ' '],
-                    ['MAR', 130, '130'],
-                    ['MIE', 180, '180'],
-                    ['JUE', 175, '175'],
-                    ['VIE', 200, '200'],
-                    ['SAB', 170, '170'],
-                    ['DOM', 250, '250'],
-                    ['LUN', 220, '220'],
-                    ['MAR', 220, ' ']
-                ]);
-
-                var options = {
-                    height: 314,
-                    legend: 'none',
-                    areaOpacity: 0.18,
-                    axisTitlesPosition: 'out',
-                    hAxis: {
-                        title: '',
-                        textStyle: {
-                            color: '#2c3e50',
-                            fontName: 'Roboto',
-                            fontSize: 11,
-                            bold: true,
-                            italic: false
-                        },
-                        textPosition: 'out'
-                    },
-                    vAxis: {
-                        minValue: 0,
-                        textPosition: 'out',
-                        textStyle: {
-                            color: '#2c3e50',
-                            fontName: 'Roboto',
-                            fontSize: 11,
-                            bold: true,
-                            italic: false
-                        },
-                        baselineColor: '#f1c40f',
-                        ticks: [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350],
-                        gridlines: {
-                            color: '#e67e22',
-                            count: 15
-                        }
-                    },
-                    lineWidth: 3,
-                    colors: ['#f1c40f'],
-                    curveType: 'function',
-                    pointSize: 6,
-                    pointShapeType: 'circle',
-                    pointFillColor: '#e67e22',
-                    backgroundColor: {
-                        fill: 'linear-gradient(135deg, rgba(241, 196, 15, 0.1) 0%, rgba(230, 126, 34, 0.1) 100%)',
-                        strokeWidth: 0,
-                    },
-                    chartArea: {
-                        left: 40,
-                        top: 20,
-                        width: '85%',
-                        height: '80%'
-                    },
-                    fontSize: 11,
-                    fontName: 'Roboto',
-                    tooltip: {
-                        trigger: 'selection',
-                        isHtml: true,
-                        textStyle: {
-                            color: '#2c3e50',
-                            fontSize: 12,
-                            fontName: 'Roboto'
-                        }
-                    }
-                };
-
-                var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
-                chart.draw(dataTable, options);
-            }
-            $(window).resize(function() {
-                drawChart();
-                setTimeout(function() {}, 1000);
-            });
-        });
-
         // Personalización de Sweet Alert con colores RBL
         const Toast = Swal.mixin({
             toast: true,
@@ -251,28 +204,3 @@
             });
         }
     </script>
-    <script src="../public/app/publico/js/app.js">
-    </script>
-
-    <script src="../public/app/publico/js/lib/jquery-flex-label/jquery.flex.label.js"></script>
-
-    <script type="application/javascript">
-        (function($) {
-            $(document).ready(function() {
-                $('.fl-flex-label').flexLabel();
-                // Aplicar colores RBL a elementos flex-label
-                $('.fl-flex-label input, .fl-flex-label select, .fl-flex-label textarea').on('focus', function() {
-                    $(this).css({
-                        'border-color': '#f1c40f',
-                        'box-shadow': '0 0 0 0.2rem rgba(241, 196, 15, 0.25)'
-                    });
-                }).on('blur', function() {
-                    $(this).css({
-                        'border-color': '',
-                        'box-shadow': ''
-                    });
-                });
-            });
-        })(jQuery);
-    </script>
-</script>
