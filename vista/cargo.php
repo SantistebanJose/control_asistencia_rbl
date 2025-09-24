@@ -130,24 +130,6 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     transition: all 0.2s ease !important;
   }
 
-  /* Filtro de estado */
-  .filter-select {
-    border: 1px solid #dee2e6 !important;
-    border-radius: 4px !important;
-    background: #ffffff !important;
-    color: #343a40 !important;
-    font-size: 0.875rem !important;
-    height: 36px !important;
-    min-width: 140px !important;
-    transition: all 0.2s ease !important;
-  }
-
-  .filter-select:focus {
-    border-color: #343a40 !important;
-    box-shadow: none !important;
-    outline: none !important;
-  }
-
   /* Estilos para el modal personalizado */
   .modal-overlay {
     position: fixed;
@@ -314,13 +296,6 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     border-color: #1F2322 !important;
     color: #ffffff !important;
     font-weight: 600;
-  }
-
-  /* Forzar el color activo con mayor especificidad */
-  .pagination .page-item.active .page-link {
-    background-color: #1F2322 !important;
-    border-color: #1F2322 !important;
-    color: #ffffff !important;
   }
 
   .page-item.disabled .page-link {
