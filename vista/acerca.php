@@ -41,74 +41,92 @@ if (isset($_POST['btn-actualizar'])) {
 ?>
 
 <style>
-  ul li:nth-child(5).activo {
-    background: rgb(11, 150, 214) !important;
+  /* Activo en sidebar específico para acerca */
+  ul li:nth-child(6).activo {
+    background: #1F2322 !important;
+    color: #ffffff !important;
   }
-  
+
+  /* Título de página minimalista */
+  .page-title {
+    color: #343a40;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* Tarjeta de empresa minimalista */
   .empresa-card {
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    padding: 30px;
-    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: none;
+    position: relative;
   }
   
   .empresa-header {
     text-align: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #e9ecef;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #dee2e6;
   }
   
   .empresa-logo {
-    width: 80px;
-    height: 80px;
-    background: linear-gradient(45deg, #007bff, #0056b3);
+    width: 60px;
+    height: 60px;
+    background: #1F2322;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 20px;
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
+    margin: 0 auto 1rem;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
   }
   
   .info-item {
     display: flex;
     align-items: center;
-    margin-bottom: 15px;
-    padding: 15px;
-    background: #f8f9fa;
-    border-radius: 8px;
-    border-left: 4px solid #007bff;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    border-left: 3px solid #1F2322;
   }
   
   .info-icon {
-    width: 40px;
-    height: 40px;
-    background: #007bff;
-    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 15px;
-    color: white;
+    margin-right: 1rem;
+    color: #1F2322;
+    font-size: 0.875rem;
   }
   
   .info-content h6 {
     margin: 0;
     color: #6c757d;
-    font-size: 12px;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
   }
   
   .info-content p {
-    margin: 5px 0 0 0;
-    font-size: 16px;
-    font-weight: 500;
-    color: #495057;
+    margin: 0.25rem 0 0 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #343a40;
   }
   
   .edit-mode {
@@ -124,24 +142,131 @@ if (isset($_POST['btn-actualizar'])) {
   }
   
   .btn-edit {
-    position: absolute;
-    top: 20px;
-    right: 20px;
+    position: absolute !important;
+    top: 1.5rem !important;
+    right: 1.5rem !important;
+    background: #000000 !important;
+    border: 1px solid #000000 !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+  }
+
+  .btn-edit:hover,
+  .btn-edit:focus,
+  .btn-edit:active {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Forzar estilos con máxima especificidad */
+  button.btn-edit,
+  .empresa-card button.btn-edit,
+  .page-content button.btn-edit {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  button.btn-edit:hover,
+  .empresa-card button.btn-edit:hover,
+  .page-content button.btn-edit:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botones minimalistas */
+  .btn-primary {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+  }
+
+  .btn-primary:hover {
+    background: #2a2e2d !important;
+    border-color: #2a2e2d !important;
+    color: #ffffff !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .btn-secondary {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: rgb(0, 0, 0) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+  }
+
+  .btn-secondary:hover {
+    background: #f8f9fa !important;
+    border-color: #adb5bd !important;
+    color: rgb(0, 0, 0) !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Formularios minimalistas */
+  .form-control {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    background: #ffffff;
+    color: #343a40;
+    transition: border-color 0.2s ease;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #1F2322;
+    box-shadow: 0 0 0 2px rgba(31, 35, 34, 0.1);
+  }
+
+  .form-label {
+    color: #343a40;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
   }
   
   /* Estilos para notificaciones */
   .notification {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px 25px;
-    border-radius: 8px;
-    color: white;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    color: #ffffff;
     font-weight: 500;
-    z-index: 9999;
+    font-size: 0.875rem;
+    z-index: 1000;
+    border: none;
+    box-shadow: none;
     transform: translateX(400px);
     transition: transform 0.3s ease-in-out;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
   
   .notification.show {
@@ -149,15 +274,15 @@ if (isset($_POST['btn-actualizar'])) {
   }
   
   .notification.success {
-    background: linear-gradient(45deg, #28a745, #20c997);
+    background: #28a745;
   }
   
   .notification.error {
-    background: linear-gradient(45deg, #dc3545, #fd7e14);
+    background: #dc3545;
   }
   
   .notification i {
-    margin-right: 10px;
+    margin-right: 0.5rem;
   }
 </style>
 
@@ -180,6 +305,11 @@ if (isset($_POST['btn-actualizar'])) {
       btnEdit.innerHTML = '<i class="fas fa-times"></i> Cancelar';
       btnEdit.className = 'btn btn-secondary btn-sm btn-edit';
     }
+    
+    // Forzar estilos después del cambio
+    setTimeout(() => {
+      forceButtonStyles();
+    }, 100);
   }
 
   function validarRUC(ruc) {
@@ -231,8 +361,8 @@ if (isset($_POST['btn-actualizar'])) {
         <div class="empresa-logo">
           <?php echo strtoupper(substr($datos_empresa['nombre'], 0, 2)); ?>
         </div>
-        <h2 class="text-primary mb-0"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></h2>
-        <p class="text-muted">Información de la Empresa</p>
+        <h2 style="color: #343a40; font-weight: 600; margin: 0;"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></h2>
+        <p style="color: #6c757d; margin: 0.5rem 0 0 0; font-size: 0.875rem;">Datos corporativos</p>
       </div>
 
       <div class="row">
@@ -292,8 +422,8 @@ if (isset($_POST['btn-actualizar'])) {
         <div class="empresa-logo">
           <i class="fas fa-edit"></i>
         </div>
-        <h2 class="text-primary mb-0">Editar Datos de la Empresa</h2>
-        <p class="text-muted">Modifica la información de tu empresa</p>
+        <h2 style="color: #343a40; font-weight: 600; margin: 0;">Editar Datos de la Empresa</h2>
+        <p style="color: #6c757d; margin: 0.5rem 0 0 0; font-size: 0.875rem;">Modifica la información de tu empresa</p>
       </div>
 
       <form action="" method="POST" onsubmit="return validarFormulario()">
@@ -354,7 +484,7 @@ if (isset($_POST['btn-actualizar'])) {
           <button type="button" class="btn btn-secondary btn-rounded" onclick="toggleEditMode()">
             <i class="fas fa-times"></i> Cancelar
           </button>
-          <button type="submit" name="btn-actualizar" class="btn btn-success btn-rounded">
+          <button type="su  bmit" name="btn-actualizar" class="btn btn-success btn-rounded">
             <i class="fas fa-save"></i> Guardar Cambios
           </button>
         </div>
@@ -363,74 +493,6 @@ if (isset($_POST['btn-actualizar'])) {
 
   </div>
 
-  <!-- Información adicional -->
-  <div class="row">
-    <div class="col-md-12">
-      <div class="empresa-card">
-        <h5 class="text-secondary border-bottom pb-2 mb-3">
-          <i class="fas fa-info-circle"></i> Información del Sistema
-        </h5>
-        <div class="row">
-          <div class="col-md-4">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-users"></i>
-              </div>
-              <div class="info-content">
-                <h6>Empleados Registrados</h6>
-                <p>
-                  <?php 
-                  $query_empleados = "SELECT COUNT(*) as total FROM empleado WHERE estado = 1";
-                  $resultado_empleados = mysqli_query($conexion, $query_empleados);
-                  $total_empleados = mysqli_fetch_assoc($resultado_empleados);
-                  echo $total_empleados['total'];
-                  ?>
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-project-diagram"></i>
-              </div>
-              <div class="info-content">
-                <h6>Proyectos Activos</h6>
-                <p>
-                  <?php 
-                  $query_proyectos = "SELECT COUNT(*) as total FROM proyecto WHERE estado = 'activo'";
-                  $resultado_proyectos = mysqli_query($conexion, $query_proyectos);
-                  $total_proyectos = mysqli_fetch_assoc($resultado_proyectos);
-                  echo $total_proyectos['total'];
-                  ?>
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-user-shield"></i>
-              </div>
-              <div class="info-content">
-                <h6>Usuarios del Sistema</h6>
-                <p>
-                  <?php 
-                  $query_usuarios = "SELECT COUNT(*) as total FROM usuario WHERE estado = 1";
-                  $resultado_usuarios = mysqli_query($conexion, $query_usuarios);
-                  $total_usuarios = mysqli_fetch_assoc($resultado_usuarios);
-                  echo $total_usuarios['total'];
-                  ?>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
 </div>
 

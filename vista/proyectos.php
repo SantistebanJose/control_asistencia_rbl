@@ -26,67 +26,184 @@ $estadisticas = obtenerEstadisticas($conexion);
 ?>
 
 <style>
-  ul li:nth-child(4).activo{
-    background: rgb(11, 150, 214) !important;
+  /* Activo en sidebar específico para proyectos */
+  ul li:nth-child(5).activo {
+    background: #1F2322 !important;
+    color: #ffffff !important;
   }
-  
-  /* Estilos personalizados */
-  .card-stats {
-    background: linear-gradient(45deg, #007bff, #0056b3);
-    color: white;
+
+  /* Tabla minimalista específica para proyectos */
+  .table {
     border: none;
-    transition: transform 0.3s ease;
+    border-radius: 0;
+    box-shadow: none;
   }
-  .card-stats:hover {
-    transform: translateY(-5px);
+
+  .table thead th {
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding: 0.75rem;
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+    border-right: 1px solid #dee2e6;
   }
-  .card-warning {
-    background: linear-gradient(45deg, #ffc107, #e0a800);
-    color: white;
-    border: none;
+
+  .table thead th:last-child {
+    border-right: none;
   }
-  .card-success {
-    background: linear-gradient(45deg, #28a745, #1e7e34);
-    color: white;
-    border: none;
+
+  .table thead th:not(.text-center):not(.text-right) {
+    text-align: left !important;
   }
-  .card-info {
-    background: linear-gradient(45deg, #17a2b8, #138496);
-    color: white;
-    border: none;
+
+  .table tbody td {
+    border-top: 1px solid #e9ecef;
+    padding: 0.75rem;
+    vertical-align: middle;
+    font-size: 0.875rem;
+    color: #343a40;
+    border-right: 1px solid #e9ecef;
   }
-  
-  .empleado-card {
-    transition: all 0.3s ease;
-    cursor: pointer;
-    border-left: 4px solid #007bff;
+
+  .table tbody td:last-child {
+    border-right: none;
   }
-  .empleado-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+
+  .table tbody tr:hover {
+    background-color: #f8f9fa;
   }
-  .empleado-disponible {
-    border-left-color: #28a745;
+
+  /* Título de página minimalista */
+  .page-title {
+    color: #343a40;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
   }
-  .empleado-ocupado {
-    border-left-color: #ffc107;
+
+  /* Estadísticas minimalistas */
+  .stats-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: left;
+    box-shadow: none;
+    transition: none;
   }
-  
-  .proyecto-card {
-    transition: all 0.3s ease;
-    border-left: 4px solid #17a2b8;
+
+  .stats-number {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
   }
-  .proyecto-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(23,162,184,0.3);
+
+  .stats-number.primary {
+    color: #1F2322 !important;
+    background: transparent !important;
   }
-  
+
+  .stats-number.success {
+    color: #28a745 !important;
+    background: transparent !important;
+  }
+
+  .stats-number.warning {
+    color: #ffc107 !important;
+    background: transparent !important;
+  }
+
+  .stats-number.danger {
+    color: #dc3545 !important;
+    background: transparent !important;
+  }
+
+  .stats-label {
+    color: #6c757d;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+
+  /* Botones minimalistas */
+  .btn-agregar {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+  }
+
+  .btn-agregar:hover {
+    background: #2a2e2d !important;
+    border-color: #2a2e2d !important;
+    color: #ffffff !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .btn-exportar {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: rgb(0, 0, 0) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+  }
+
+  .btn-exportar:hover {
+    background: #f8f9fa !important;
+    border-color: #adb5bd !important;
+    color: rgb(0, 0, 0) !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+
+
+  /* Botones de acción de tabla */
+  .btn-outline-secondary {
+    border: 1px solid #dee2e6;
+    color: #6c757d;
+    background: transparent;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline-secondary:hover {
+    background: #f8f9fa;
+    border-color: #adb5bd;
+    color: #495057;
+  }
+
+
+  /* Estilos específicos para proyectos */
   .tab-content {
     min-height: 500px;
-  }
-  
-  .table-hover tbody tr:hover {
-    background-color: rgba(0,123,255,0.1);
   }
   
   .badge-lg {
@@ -112,9 +229,7 @@ $estadisticas = obtenerEstadisticas($conexion);
 <!-- inicio del contenido principal -->
 <div class="page-content">
 
-  <h4 class="text-center text-secondary mb-4">
-    <i class="fas fa-project-diagram"></i> GESTIÓN DE PROYECTOS Y PERSONAL
-  </h4>
+  <h1 class="page-title">Gestión de Proyectos</h1>
 
   <?php
   // Mostrar mensajes del controlador
@@ -153,39 +268,27 @@ $estadisticas = obtenerEstadisticas($conexion);
   <!-- Estadísticas Rápidas -->
   <div class="row mb-4">
     <div class="col-lg-3 col-md-6 mb-3">
-      <div class="card card-stats text-center">
-        <div class="card-body">
-          <i class="fas fa-project-diagram fa-2x mb-2"></i>
-          <h4><?= $estadisticas['proyectos_activos'] ?></h4>
-          <p class="mb-0">Proyectos Activos</p>
-        </div>
+      <div class="stats-card">
+        <div class="stats-number primary"><?= $estadisticas['proyectos_activos'] ?></div>
+        <div class="stats-label">Proyectos Activos</div>
       </div>
     </div>
     <div class="col-lg-3 col-md-6 mb-3">
-      <div class="card card-success text-center">
-        <div class="card-body">
-          <i class="fas fa-users fa-2x mb-2"></i>
-          <h4><?= $estadisticas['empleados_activos'] ?></h4>
-          <p class="mb-0">Empleados Activos</p>
-        </div>
+      <div class="stats-card">
+        <div class="stats-number success"><?= $estadisticas['empleados_activos'] ?></div>
+        <div class="stats-label">Empleados Activos</div>
       </div>
     </div>
     <div class="col-lg-3 col-md-6 mb-3">
-      <div class="card card-warning text-center">
-        <div class="card-body">
-          <i class="fas fa-handshake fa-2x mb-2"></i>
-          <h4><?= $estadisticas['contratos_activos'] ?></h4>
-          <p class="mb-0">Asignaciones Activas</p>
-        </div>
+      <div class="stats-card">
+        <div class="stats-number warning"><?= $estadisticas['contratos_activos'] ?></div>
+        <div class="stats-label">Asignaciones Activas</div>
       </div>
     </div>
     <div class="col-lg-3 col-md-6 mb-3">
-      <div class="card card-info text-center">
-        <div class="card-body">
-          <i class="fas fa-user-check fa-2x mb-2"></i>
-          <h4><?= $estadisticas['empleados_disponibles'] ?></h4>
-          <p class="mb-0">Personal Disponible</p>
-        </div>
+      <div class="stats-card">
+        <div class="stats-number danger"><?= $estadisticas['empleados_disponibles'] ?></div>
+        <div class="stats-label">Personal Disponible</div>
       </div>
     </div>
   </div>

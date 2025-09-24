@@ -6,10 +6,131 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 ?>
 
 <style>
-  ul li:nth-child(4).activo{
-    background: rgb(11, 150, 214) !important;
+  /* Activo en sidebar específico para cargos */
+  ul li:nth-child(4).activo {
+    background: #1F2322 !important;
+    color: #ffffff !important;
   }
-  
+
+  /* Tabla minimalista específica para cargos */
+  .table {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .table thead th {
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    padding: 0.75rem;
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+  }
+
+  .table thead th:last-child {
+    border-right: none;
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: #ffffff;
+  }
+
+  .table tbody tr:hover {
+    background: #f8f9fa;
+  }
+
+  .table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #e9ecef;
+    color: #343a40;
+    font-size: 0.875rem;
+  }
+
+  .table tbody td:last-child {
+    border-right: none;
+  }
+
+  /* Estilos para barra de herramientas */
+  .toolbar-section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Botón Exportar */
+  .btn-exportar {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #343a40 !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-exportar:hover {
+    background: #f8f9fa !important;
+    border-color: #343a40 !important;
+  }
+
+  /* Botón Agregar Cargo */
+  .btn-agregar {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-agregar:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Campo de búsqueda */
+  .search-input-wrapper {
+    height: 36px !important;
+    width: auto !important;
+    position: relative;
+    margin-bottom: 10;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 0.875rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-left: 35px !important;
+    border: 1px solid #dee2e6 !important;
+    background: #ffffff !important;
+    color: #343a40 !important;
+    font-size: 0.875rem !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+  }
+
+
   /* Estilos para el modal personalizado */
   .modal-overlay {
     position: fixed;
@@ -91,6 +212,181 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     justify-content: flex-end;
     gap: 10px;
   }
+
+  /* Estilos para estadísticas específicos de cargo */
+  .stats-number.primary {
+    color: #1F2322 !important;
+    background: transparent !important;
+  }
+
+  .stats-number.success {
+    color: #28a745 !important;
+    background: transparent !important;
+  }
+
+  .stats-number.warning {
+    color: #ffc107 !important;
+    background: transparent !important;
+  }
+
+  /* Badges minimalistas para empleados asignados */
+  .badge.bg-primary,
+  .badge.bg-secondary {
+    background: transparent !important;
+    color: #343a40 !important;
+    border: none !important;
+    font-size: 0.875rem !important;
+    padding: 0.25rem 0.75rem !important;
+    border-radius: 4px !important;
+  }
+
+  /* Estilos para contador de tabla */
+  .table-counter {
+    background: transparent;
+    border: none;
+    padding: 0.75rem 0;
+    width: 100%;
+  }
+
+  .counter-info,
+  .counter-pages {
+    font-size: 0.875rem;
+    color: #6c757d;
+  }
+
+  /* Estilos para paginación modernos */
+  .pagination {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .page-item {
+    display: inline-block;
+  }
+
+  .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    background: #ffffff !important;
+    color: rgb(0, 0, 0) !important;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .page-link:hover {
+    background: #f3f4f6 !important;
+    color: rgb(5, 5, 5) !important;
+    border-color: #d1d5db;
+  }
+
+  .page-item.active .page-link {
+    background: #1F2322 !important;
+    border-color: #1F2322 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+
+
+  .page-item.disabled .page-link {
+    background: #f9fafb;
+    color: rgb(0, 0, 0);
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+  }
+
+  .page-item.disabled .page-link:hover {
+    background: #f9fafb;
+    color: rgb(0, 0, 0);
+    border-color: #e5e7eb;
+  }
+
+  /* Estilos específicos para botones de navegación */
+  .page-item:first-child .page-link,
+  .page-item:nth-child(2) .page-link,
+  .page-item:nth-last-child(2) .page-link,
+  .page-item:last-child .page-link {
+    background: #f3f4f6 !important;
+    color: rgb(0, 0, 0) !important;
+    border-color: #e5e7eb;
+  }
+
+  .page-item:first-child .page-link:hover,
+  .page-item:nth-child(2) .page-link:hover,
+  .page-item:nth-last-child(2) .page-link:hover,
+  .page-item:last-child .page-link:hover {
+    background: #e5e7eb !important;
+    color: rgb(5, 5, 5) !important;
+    border-color: #d1d5db;
+  }
+
+  #numerosPagina {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin-left: auto;
+    gap: 1rem;
+  }
+
+  .pagination-controls .pagination {
+    margin: 0;
+  }
+
+  .pagination-controls .counter-pages {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6c757d;
+  }
+
+  /* Estilos para elipsis */
+  .page-link[style*="border:none"] {
+    border: 1px solid #e1e5e9 !important;
+    background: #ffffff !important;
+    color: #6b7280 !important;
+    font-weight: 400;
+    padding: 0 12px;
+    cursor: default;
+  }
+
+  .page-link[style*="border:none"]:hover {
+    background: #ffffff !important;
+    color: #6b7280 !important;
+    border-color: #e1e5e9 !important;
+  }
+
+  /* Forzar colores con máxima especificidad */
+  .pagination-controls .pagination .page-item .page-link {
+    color: rgb(0, 0, 0) !important;
+  }
+
+  .pagination-controls .pagination .page-item .page-link:hover {
+    color: rgb(5, 5, 5) !important;
+  }
+
+  .pagination-controls .pagination .page-item.active .page-link {
+    color: #ffffff !important;
+    background: #1F2322 !important;
+  }
+
 </style>
 
 <!-- primero se carga el topbar -->
@@ -101,10 +397,27 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 <!-- inicio del contenido principal -->
 <div class="page-content">
 
-  <h4 class="text-center text-secondary">LISTAR CARGOS</h4>
+  <h1 class="page-title">Gestión de Cargos</h1>
 
   <?php
   include '../modelo/conexion.php';
+  
+  // Obtener estadísticas y total de registros
+  $stats = $conexion->query("
+    SELECT 
+      COUNT(*) as total_cargos,
+      SUM(CASE WHEN total_empleados > 0 THEN 1 ELSE 0 END) as cargos_utilizados,
+      SUM(CASE WHEN total_empleados = 0 THEN 1 ELSE 0 END) as cargos_sin_usar
+    FROM (
+      SELECT COUNT(e.id_empleado) as total_empleados
+      FROM cargo c
+      LEFT JOIN empleado e ON c.id_cargo = e.cargo AND e.estado = 1
+      GROUP BY c.id_cargo
+    ) as subquery
+  ")->fetch_object();
+  
+  // Obtener total de registros para el contador
+  $total_registros = $conexion->query("SELECT COUNT(*) as total FROM cargo")->fetch_object()->total;
   
   // Procesar actualización de cargo
   if (isset($_POST['actualizar_cargo'])) {
@@ -179,20 +492,44 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   }
   ?>
 
-  <div class="row mb-3">
-    <div class="col-md-6">
-      <a href="registro_cargo.php" class="btn btn-primary btn-rounded">
-        <i class="fa-solid fa-plus"></i> &nbsp; Agregar Cargo
-      </a>
+  <!-- Estadísticas -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="stats-card">
+        <div class="stats-label">Total Cargos</div>
+        <div class="stats-number primary"><?=$stats->total_cargos?></div>
+      </div>
     </div>
-    <div class="col-md-6 text-end">
-      <div class="btn-group" role="group">
-        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="location.reload()">
-          <i class="fa-solid fa-refresh"></i> Actualizar
+    <div class="col-md-4">
+      <div class="stats-card">
+        <div class="stats-label">Con Empleados</div>
+        <div class="stats-number success"><?=$stats->cargos_utilizados?></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stats-card">
+        <div class="stats-label">Sin Empleados</div>
+        <div class="stats-number warning"><?=$stats->cargos_sin_usar?></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Barra de herramientas superior -->
+  <div class="toolbar-section mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input type="text" id="searchInput" class="form-control search-input" placeholder="Buscar cargos...">
+          <i class="fa-solid fa-search search-icon"></i>
+        </div>
+      </div>
+      <div class="action-buttons d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-exportar" onclick="exportarTabla()">
+          <i class="fa-solid fa-download"></i> &nbsp; Exportar
         </button>
-        <button type="button" class="btn btn-outline-info btn-sm" onclick="exportarTabla()">
-          <i class="fa-solid fa-download"></i> Exportar
-        </button>
+        <a href="registro_cargo.php" class="btn btn-agregar">
+          <i class="fa-solid fa-plus"></i> &nbsp; Agregar Cargo
+        </a>
       </div>
     </div>
   </div>
@@ -200,12 +537,12 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   <!-- Contenedor responsivo para la tabla -->
   <div class="table-responsive">
     <table class="table table-bordered table-hover w-100" id="example">
-      <thead class="table-dark">
+      <thead>
         <tr>
-          <th scope="col" class="text-center">ID</th>
-          <th scope="col">NOMBRE DEL CARGO</th>
-          <th scope="col" class="text-center">EMPLEADOS ASIGNADOS</th>
-          <th scope="col" class="text-center">ACCIONES</th>
+          <th scope="col" class="text-center">Id</th>
+          <th scope="col">Nombre del Cargo</th>
+          <th scope="col" class="text-center">Cantidad de Empleados</th>
+          <th scope="col" class="text-center">Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -231,7 +568,7 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
             <td class="text-center">
               <div class="btn-group" role="group">
                 <button type="button" 
-                        class="btn btn-warning btn-sm" 
+                        class="btn btn-outline-secondary btn-sm" 
                         title="Editar"
                         onclick="abrirModalEditar(<?=$datos->id_cargo?>, '<?=addslashes($datos->nombre)?>')">
                   <i class="fa-solid fa-pen-to-square"></i>
@@ -239,19 +576,19 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
                 
                 <?php if ($datos->total_empleados == 0): ?>
                   <a href="cargo.php?action=delete&id=<?=$datos->id_cargo?>" 
-                     class="btn btn-danger btn-sm" 
+                     class="btn btn-outline-secondary btn-sm" 
                      title="Eliminar"
                      onclick="return confirmarEliminacion('<?=addslashes($datos->nombre)?>')">
                     <i class="fa-solid fa-trash"></i>
                   </a>
                 <?php else: ?>
-                  <button class="btn btn-danger btn-sm" disabled title="No se puede eliminar - Tiene empleados asignados">
+                  <button class="btn btn-outline-secondary btn-sm" disabled title="No se puede eliminar - Tiene empleados asignados">
                     <i class="fa-solid fa-trash"></i>
                   </button>
                 <?php endif; ?>
                 
                 <a href="ver_empleados_cargo.php?id=<?=$datos->id_cargo?>" 
-                   class="btn btn-info btn-sm" title="Ver empleados">
+                   class="btn btn-outline-secondary btn-sm" title="Ver empleados">
                   <i class="fa-solid fa-users"></i>
                 </a>
               </div>
@@ -262,51 +599,19 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     </table>
   </div>
 
-  <?php
-  // Mostrar estadísticas
-  $stats = $conexion->query("
-    SELECT 
-      COUNT(*) as total_cargos,
-      SUM(CASE WHEN total_empleados > 0 THEN 1 ELSE 0 END) as cargos_utilizados,
-      SUM(CASE WHEN total_empleados = 0 THEN 1 ELSE 0 END) as cargos_sin_usar
-    FROM (
-      SELECT COUNT(e.id_empleado) as total_empleados
-      FROM cargo c
-      LEFT JOIN empleado e ON c.id_cargo = e.cargo AND e.estado = 1
-      GROUP BY c.id_cargo
-    ) as subquery
-  ")->fetch_object();
-  ?>
-
-  <div class="row mt-4">
-    <div class="col-md-12">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="card-title mb-0">Estadísticas de Cargos</h5>
-        </div>
-        <div class="card-body">
-          <div class="row text-center">
-            <div class="col-md-4">
-              <div class="border rounded p-3">
-                <h4 class="text-primary"><?=$stats->total_cargos?></h4>
-                <p class="mb-0">Total de Cargos</p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="border rounded p-3">
-                <h4 class="text-success"><?=$stats->cargos_utilizados?></h4>
-                <p class="mb-0">Cargos con Empleados</p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="border rounded p-3">
-                <h4 class="text-secondary"><?=$stats->cargos_sin_usar?></h4>
-                <p class="mb-0">Cargos sin Empleados</p>
-              </div>
-            </div>
+  <!-- Contador de registros -->
+  <div class="table-counter mt-3">
+    <div class="d-flex justify-content-end align-items-center">
+        <div class="pagination-controls d-flex align-items-center gap-3">
+          <div class="counter-pages">
+            <span class="text-muted">Página <span id="paginaActual">1</span> de <span id="totalPaginas"><?php echo ceil($total_registros / 7); ?></span></span>
           </div>
+          <nav aria-label="Navegación de páginas">
+            <ul class="pagination mb-0" id="paginationList">
+              <!-- Se llenará completamente con JavaScript -->
+            </ul>
+          </nav>
         </div>
-      </div>
     </div>
   </div>
 
@@ -362,6 +667,185 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 <script>
 // Variables globales
 let modalAbierto = false;
+
+// Variables globales para paginación
+let paginaActual = 1;
+let totalPaginas = 1;
+let totalRegistros = <?php echo $total_registros; ?>;
+
+// Funcionalidad de búsqueda y límite de registros
+$(document).ready(function() {
+  // Calcular total de páginas
+  totalPaginas = Math.ceil(totalRegistros / 7);
+  
+  // Limitar inicialmente a 7 registros
+  limitarRegistros();
+  
+  // Generar números de página
+  generarNumerosPagina();
+  
+  // Evento para búsqueda
+  $('#searchInput').on('keyup', handleSearch);
+});
+
+function limitarRegistros() {
+  const registrosPorPagina = 7;
+  let contador = 0;
+  
+  $('tbody tr').each(function() {
+    if (contador >= registrosPorPagina) {
+      $(this).hide();
+    } else {
+      $(this).show();
+    }
+    contador++;
+  });
+  
+  // Actualizar contador
+  actualizarContador(registrosPorPagina);
+}
+
+function handleSearch() {
+  const searchTerm = $('#searchInput').val().toLowerCase();
+  
+  if (searchTerm === '') {
+    // Si no hay búsqueda, volver al límite de 7
+    limitarRegistros();
+  } else {
+    // Si hay búsqueda, mostrar todos los resultados
+    let resultadosVisibles = 0;
+    $('tbody tr').each(function() {
+      const row = $(this);
+      const rowText = row.text().toLowerCase();
+      
+      if (rowText.indexOf(searchTerm) === -1) {
+        row.hide();
+      } else {
+        row.show();
+        resultadosVisibles++;
+      }
+    });
+    
+    // Actualizar contador con resultados de búsqueda
+    actualizarContador(resultadosVisibles, true);
+  }
+}
+
+function actualizarContador(registrosVisibles, esBusqueda = false) {
+  const registrosPorPagina = 7;
+  
+  if (esBusqueda) {
+    $('#paginaActual').text('1');
+    $('#totalPaginas').text(Math.ceil(registrosVisibles / registrosPorPagina));
+  } else {
+    $('#paginaActual').text(paginaActual);
+    $('#totalPaginas').text(totalPaginas);
+  }
+}
+
+function cambiarPagina(direccion) {
+  const nuevaPagina = paginaActual + direccion;
+  
+  if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+    paginaActual = nuevaPagina;
+    mostrarPagina(paginaActual);
+    generarNumerosPagina();
+    actualizarContador(7);
+  }
+}
+
+function mostrarPagina(pagina) {
+  const registrosPorPagina = 7;
+  const inicio = (pagina - 1) * registrosPorPagina;
+  const fin = inicio + registrosPorPagina;
+  let contador = 0;
+  
+  $('tbody tr').each(function() {
+    if (contador >= inicio && contador < fin) {
+      $(this).show();
+    } else {
+      $(this).hide();
+    }
+    contador++;
+  });
+}
+
+function generarNumerosPagina() {
+  const container = $('#paginationList');
+  container.empty();
+  
+  // Botón Anterior
+  const btnAnteriorDisabled = paginaActual <= 1 ? 'disabled' : '';
+  container.append(`
+    <li class="page-item ${btnAnteriorDisabled}">
+      <a class="page-link" href="#" onclick="cambiarPagina(-1)">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+  `);
+  
+  // Mostrar páginas cercanas (máximo 5 páginas visibles)
+  let inicio = Math.max(1, paginaActual - 2);
+  let fin = Math.min(totalPaginas, paginaActual + 2);
+  
+  // Ajustar el rango si estamos cerca del inicio o final
+  if (fin - inicio < 4) {
+    if (inicio === 1) {
+      fin = Math.min(totalPaginas, inicio + 4);
+    } else if (fin === totalPaginas) {
+      inicio = Math.max(1, fin - 4);
+    }
+  }
+  
+  // Mostrar primera página si no está en el rango
+  if (inicio > 1) {
+    container.append(crearBotonPagina(1));
+    if (inicio > 2) {
+      container.append('<li><span class="page-link" style="border:none;background:none;color:#6b7280;">...</span></li>');
+    }
+  }
+  
+  // Mostrar páginas del rango
+  for (let i = inicio; i <= fin; i++) {
+    container.append(crearBotonPagina(i));
+  }
+  
+  // Mostrar última página si no está en el rango
+  if (fin < totalPaginas) {
+    if (fin < totalPaginas - 1) {
+      container.append('<li><span class="page-link" style="border:none;background:none;color:#6b7280;">...</span></li>');
+    }
+    container.append(crearBotonPagina(totalPaginas));
+  }
+  
+  // Botón Siguiente
+  const btnSiguienteDisabled = paginaActual >= totalPaginas ? 'disabled' : '';
+  container.append(`
+    <li class="page-item ${btnSiguienteDisabled}">
+      <a class="page-link" href="#" onclick="cambiarPagina(1)">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  `);
+}
+
+function crearBotonPagina(numero) {
+  const activo = numero === paginaActual ? 'active' : '';
+  const estiloActivo = numero === paginaActual ? 'style="background-color: #1F2322 !important; border-color: #1F2322 !important; color: #ffffff !important;"' : '';
+  return `
+    <li class="page-item ${activo}">
+      <a class="page-link" href="#" onclick="irAPagina(${numero})" ${estiloActivo}>${numero}</a>
+    </li>
+  `;
+}
+
+function irAPagina(numero) {
+  paginaActual = numero;
+  mostrarPagina(paginaActual);
+  generarNumerosPagina();
+  actualizarContador(7);
+}
+
 
 // Función para abrir el modal - JAVASCRIPT PURO
 function abrirModalEditar(idCargo, nombreCargo) {
@@ -478,13 +962,12 @@ document.addEventListener('DOMContentLoaded', function() {
   console.log('Eventos inicializados correctamente');
 });
 
-// Función de prueba
 function testModal() {
   console.log('=== PROBANDO MODAL ===');
   abrirModalEditar(999, 'Cargo de Prueba');
 }
 
-// Debug - mostrar cuando la página esté lista
+// 
 console.log('Script del modal cargado. Usa testModal() para probar.');
 </script>
 
