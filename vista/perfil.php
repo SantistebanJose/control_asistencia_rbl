@@ -89,237 +89,354 @@ if (isset($_POST['btn-cambiar-password'])) {
 ?>
 
 <style>
-  ul li:nth-child(6).activo {
-    background: rgb(11, 150, 214) !important;
-  }
-  
-  .perfil-card {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-    padding: 30px;
-    margin-bottom: 25px;
-    position: relative;
-    overflow: hidden;
-  }
-  
-  .perfil-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: linear-gradient(45deg, #007bff, #0056b3);
-  }
-  
-  .perfil-header {
-    text-align: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #e9ecef;
-  }
-  
-  .avatar-container {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 20px;
-  }
-  
-  .perfil-avatar {
-    width: 120px;
-    height: 120px;
-    background: linear-gradient(45deg, #007bff, #28a745);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 36px;
-    font-weight: bold;
-    border: 5px solid white;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  }
-  
-  .rol-badge {
-    position: absolute;
-    bottom: 10px;
-    right: -5px;
-    background: #28a745;
-    color: white;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
-  }
-  
-  .info-section {
-    background: #f8f9fa;
+  .profile-card {
+    background: #ffffff;
     border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-left: 5px solid #007bff;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
   }
   
-  .info-section h5 {
-    color: #495057;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    font-weight: 600;
+  /* Presentacion superior inicial */
+  .profile-header {
+    text-align: center;
+    padding: 2rem 2rem 1rem 2rem;
+    background: #ffffff;
+    border-bottom: none;
   }
-  
-  .info-section h5 i {
-    margin-right: 10px;
-    color: #007bff;
-  }
-  
-  .info-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    padding: 15px;
-    background: white;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-  }
-  
-  .info-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  }
-  
-  .info-icon {
-    width: 45px;
-    height: 45px;
-    background: linear-gradient(45deg, #007bff, #0056b3);
-    border-radius: 10px;
+
+  .profile-avatar-large {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #1F2322;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 15px;
-    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 0.75rem;
   }
-  
-  .info-content h6 {
-    margin: 0;
-    color: #6c757d;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+
+  .profile-role-badge {
+    display: inline-block;
+    background: #1F2322;
+    color: #ffffff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
     font-weight: 600;
+    margin-bottom: 0.75rem;
   }
-  
-  .info-content p {
-    margin: 5px 0 0 0;
-    font-size: 16px;
-    font-weight: 500;
-    color: #495057;
+
+  .profile-date {
+    color: #6c757d;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
   }
-  
-  .edit-mode {
-    display: none;
-  }
-  
-  .edit-mode.active {
-    display: block;
-  }
-  
-  .view-mode.hidden {
-    display: none;
-  }
-  
-  .btn-edit {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 10;
-  }
-  
-  .password-section {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-left-color: #667eea;
-  }
-  
-  .password-section h5 {
-    color: white;
-  }
-  
-  .password-section .info-item {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  
-  .password-section .info-content h6 {
-    color: rgba(255, 255, 255, 0.8);
-  }
-  
-  .password-section .info-content p {
-    color: white;
-  }
-  
-  /* Estilos para notificaciones */
-  .notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px 25px;
-    border-radius: 8px;
-    color: white;
-    font-weight: 500;
-    z-index: 9999;
-    transform: translateX(400px);
-    transition: transform 0.3s ease-in-out;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  }
-  
-  .notification.show {
-    transform: translateX(0);
-  }
-  
-  .notification.success {
-    background: linear-gradient(45deg, #28a745, #20c997);
-  }
-  
-  .notification.error {
-    background: linear-gradient(45deg, #dc3545, #fd7e14);
-  }
-  
-  .tabs {
+
+  /* Seccion horitonzal con los tabs */
+  .profile-tabs {
     display: flex;
     background: #f8f9fa;
-    border-radius: 10px;
-    padding: 5px;
-    margin-bottom: 25px;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 0.25rem;
+    margin: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   }
-  
-  .tab {
+
+  .profile-tab {
     flex: 1;
+    padding: 1rem 1.5rem;
     text-align: center;
-    padding: 12px 20px;
-    border-radius: 8px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     font-weight: 500;
+    font-size: 0.9rem;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 8px;
+    margin: 0.25rem;
   }
-  
-  .tab.active {
-    background: #007bff;
-    color: white;
+
+  .profile-tab.active {
+    background: #343a40;
+    color: #ffffff;
   }
-  
+
+  .profile-tab:not(.active) {
+    background: #e9ecef;
+    color: #6c757d;
+  }
+
+  .profile-tab:hover:not(.active) {
+    background: #dee2e6;
+  }
+
+  /* Seccion de contenido principal */
+  .profile-content {
+    padding: 2rem;
+    background: #ffffff;
+  }
+
   .tab-content {
     display: none;
   }
-  
+
   .tab-content.active {
     display: block;
   }
+
+  /* Secciones de información */
+  .info-section {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: visible;
+  }
+
+  .info-section h5 {
+    color: #343a40;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  .info-section .section-subtitle {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+
+  /* Cajas de información */
+  .info-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .info-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-left: 4px solid #343a40;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+  }
+
+  .info-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+  }
+
+  .info-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #343a40;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    border: 1px solid #e9ecef;
+  }
+
+  .info-card-content {
+    flex: 1;
+  }
+
+  .info-card-label {
+    color: #6c757d;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .info-card-value {
+    color: #343a40;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1F2322;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .info-content h6 {
+    margin: 0 0 0.25rem 0;
+    color: #6c757d;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .info-content p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #343a40;
+  }
+
+  .info-item {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #343a40;
+  }
+
+  /* Modos de vista y edición */
+  .edit-mode {
+    display: none;
+  }
+
+  .edit-mode.active {
+    display: block;
+  }
+
+  .view-mode.hidden {
+    display: none;
+  }
+  /* Botone editar estilo principal */
+  .btn-edit {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: #1F2322;
+    border: 1px solid #1F2322;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: none;
+  }
+
+  .btn-edit:hover,
+  .btn-edit:focus,
+  .btn-edit:active {
+    background: #2a2e2d;
+    border-color: #2a2e2d;
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+  }
+
+
+  /* Botones del resto del formulario */
+  .btn-form-cancel,
+  .btn-form-save {
+    background: #1F2322;
+    border: 1px solid #1F2322;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: none;
+    margin-left: 0.5rem;
+  }
+
+  .btn-form-cancel:hover,
+  .btn-form-save:hover {
+    background: #2a2e2d;
+    border-color: #2a2e2d;
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Password - ver contraseña */
+  .password-input-wrapper {
+    position: relative;
+  }
+
+  .password-field {
+    padding-right: 2.5rem;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6c757d;
+    font-size: 0.875rem;
+    transition: color 0.2s ease;
+  }
+
+  .password-toggle:hover {
+    color: #343a40;
+  }
+
+  /* Responsive design para las tarjetas de información */
+  @media (max-width: 768px) {
+    .info-card-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    
+    .info-card {
+      padding: 1rem;
+    }
+    
+    .info-card-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+    }
+    
+    .info-card-value {
+      font-size: 0.9rem;
+    }
+  }
+
+
+
 </style>
 
 <script>
@@ -333,13 +450,13 @@ if (isset($_POST['btn-cambiar-password'])) {
       editMode.classList.remove('active');
       viewMode.classList.remove('hidden');
       btnEdit.innerHTML = '<i class="fas fa-edit"></i> Editar';
-      btnEdit.className = 'btn btn-primary btn-sm btn-edit';
+      btnEdit.className = 'btn-edit';
     } else {
       // Activar edición
       editMode.classList.add('active');
       viewMode.classList.add('hidden');
       btnEdit.innerHTML = '<i class="fas fa-times"></i> Cancelar';
-      btnEdit.className = 'btn btn-secondary btn-sm btn-edit';
+      btnEdit.className = 'btn-edit';
     }
   }
 
@@ -349,8 +466,8 @@ if (isset($_POST['btn-cambiar-password'])) {
       content.classList.remove('active');
     });
     
-    // Remover clase active de todos los tabs
-    document.querySelectorAll('.tab').forEach(tab => {
+    // Remover clase active de todos los profile-tabs
+    document.querySelectorAll('.profile-tab').forEach(tab => {
       tab.classList.remove('active');
     });
     
@@ -392,6 +509,39 @@ if (isset($_POST['btn-cambiar-password'])) {
     return true;
   }
 
+  function togglePassword(icon) {
+    const input = icon.parentElement.querySelector('.password-field');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.remove('fa-eye');
+      icon.classList.add('fa-eye-slash');
+    } else {
+      input.type = 'password';
+      icon.classList.remove('fa-eye-slash');
+      icon.classList.add('fa-eye');
+    }
+  }
+
+  function limpiarCamposPassword() {
+    // Limpiar todos los campos de contraseña
+    document.getElementById('password_actual').value = '';
+    document.getElementById('password_nueva').value = '';
+    document.getElementById('password_confirmar').value = '';
+    
+    // Asegurar que todos los campos estén en modo password
+    const passwordFields = document.querySelectorAll('.password-field');
+    passwordFields.forEach(field => {
+      field.type = 'password';
+    });
+    
+    // Asegurar que todos los iconos estén en modo ojo cerrado
+    const passwordIcons = document.querySelectorAll('.password-toggle');
+    passwordIcons.forEach(icon => {
+      icon.classList.remove('fa-eye-slash');
+      icon.classList.add('fa-eye');
+    });
+  }
+
   // Mostrar notificaciones
   <?php if (isset($mensaje_exito) || isset($mensaje_error)): ?>
   window.addEventListener('load', function() {
@@ -415,370 +565,310 @@ if (isset($_POST['btn-cambiar-password'])) {
 <?php require('./layout/sidebar.php'); ?>
 
 <!-- inicio del contenido principal -->
-<div class="page-content">
-
-  <!-- Header del perfil -->
-  <div class="perfil-card">
-    <div class="perfil-header">
-      <div class="avatar-container">
-        <div class="perfil-avatar">
+  <div class="page-content ">
+    <div class="profile-card">
+      <!-- Header del perfil -->
+      <div class="profile-header">
+        <div class="profile-avatar-large">
           <?php echo strtoupper(substr($datos_usuario['nombre'], 0, 1) . substr($datos_usuario['apellido'], 0, 1)); ?>
         </div>
-        <div class="rol-badge"><?php echo ucfirst($datos_usuario['rol']); ?></div>
+        <div class="profile-role-badge"><?php echo strtoupper($datos_usuario['rol']); ?></div>
+        <div class="profile-date">
+          <i class="fas fa-calendar"></i>
+          Miembro desde: <?php echo date('d/m/Y', strtotime($datos_usuario['fecha_creacion'])); ?>
+        </div>
       </div>
-      <h2 class="text-primary mb-0"><?php echo htmlspecialchars($datos_usuario['nombre'] . ' ' . $datos_usuario['apellido']); ?></h2>
-      <p class="text-muted mb-2"><?php echo htmlspecialchars($datos_usuario['nombre_cargo'] ?? 'Sin cargo asignado'); ?></p>
-      <small class="text-muted">
-        <i class="fas fa-calendar"></i> 
-        Miembro desde: <?php echo date('d/m/Y', strtotime($datos_usuario['fecha_creacion'])); ?>
-      </small>
-    </div>
 
-    <!-- Tabs de navegación -->
-    <div class="tabs">
-      <div class="tab active" onclick="switchTab('personal')">
-        <i class="fas fa-user"></i> Datos Personales
-      </div>
-      <div class="tab" onclick="switchTab('laboral')">
-        <i class="fas fa-briefcase"></i> Información Laboral
-      </div>
-      <div class="tab" onclick="switchTab('seguridad')">
-        <i class="fas fa-shield-alt"></i> Seguridad
-      </div>
-    </div>
-
-    <!-- Contenido Tab: Datos Personales -->
-    <div id="personal-content" class="tab-content active">
-      <div class="info-section" style="position: relative;">
-        <button id="personal-btn-edit" class="btn btn-primary btn-sm btn-edit" onclick="toggleEditMode('personal')">
-          <i class="fas fa-edit"></i> Editar
+      <!-- Tabs horizontales -->
+      <div class="profile-tabs">
+        <button class="profile-tab active" onclick="switchTab('personal')">
+          <i class="fas fa-user"></i> Datos Personales
         </button>
+        <button class="profile-tab" onclick="switchTab('laboral')">
+          <i class="fas fa-briefcase"></i> Información Laboral
+        </button>
+        <button class="profile-tab" onclick="switchTab('seguridad')">
+          <i class="fas fa-shield-alt"></i> Seguridad
+        </button>
+      </div>
 
-        <h5><i class="fas fa-user"></i> Información Personal</h5>
+      <!-- Contenido principal -->
+      <div class="profile-content">
+          <!-- Contenido Tab: Información Personal -->
+          <div id="personal-content" class="tab-content active">
+        <div class="info-section" style="position: relative;">
+          <button id="personal-btn-edit" class="btn-edit" onclick="toggleEditMode('personal')">
+            <i class="fas fa-edit"></i> Editar
+          </button>
 
-        <!-- MODO VISTA -->
-        <div id="personal-view-mode" class="view-mode">
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <div class="info-item">
-                <div class="info-icon">
+          <h5>Información Personal</h5>
+          <p class="section-subtitle">Actualiza tu información personal y de contacto</p>
+
+          <!-- MODO VISTA -->
+          <div id="personal-view-mode" class="view-mode">
+            <div class="info-card-grid">
+              <div class="info-card">
+                <div class="info-card-icon">
                   <i class="fas fa-user"></i>
                 </div>
-                <div class="info-content">
-                  <h6>Nombre Completo</h6>
-                  <p><?php echo htmlspecialchars($datos_usuario['nombre'] . ' ' . $datos_usuario['apellido']); ?></p>
+                <div class="info-card-content">
+                  <span class="info-card-label">Nombre Completo</span>
+                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['nombre'] . ' ' . $datos_usuario['apellido']); ?></p>
                 </div>
               </div>
-            </div>
 
-            <div class="col-md-6 mb-3">
-              <div class="info-item">
-                <div class="info-icon">
+              <div class="info-card">
+                <div class="info-card-icon">
                   <i class="fas fa-id-card"></i>
                 </div>
-                <div class="info-content">
-                  <h6>DNI</h6>
-                  <p><?php echo htmlspecialchars($datos_usuario['dni'] ?? 'No registrado'); ?></p>
+                <div class="info-card-content">
+                  <span class="info-card-label">DNI</span>
+                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['dni'] ?? 'No registrado'); ?></p>
                 </div>
               </div>
-            </div>
 
-            <div class="col-md-6 mb-3">
-              <div class="info-item">
-                <div class="info-icon">
+              <div class="info-card">
+                <div class="info-card-icon">
                   <i class="fas fa-envelope"></i>
                 </div>
-                <div class="info-content">
-                  <h6>Correo Electrónico</h6>
-                  <p><?php echo htmlspecialchars($datos_usuario['email'] ?? $datos_usuario['correo'] ?? 'No registrado'); ?></p>
+                <div class="info-card-content">
+                  <span class="info-card-label">Correo Electrónico</span>
+                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['email'] ?? $datos_usuario['correo'] ?? 'No registrado'); ?></p>
                 </div>
               </div>
-            </div>
 
-            <div class="col-md-6 mb-3">
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fas fa-phone"></i>
-                </div>
-                <div class="info-content">
-                  <h6>Teléfono</h6>
-                  <p><?php echo htmlspecialchars($datos_usuario['telefono'] ?? 'No registrado'); ?></p>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6 mb-3">
-              <div class="info-item">
-                <div class="info-icon">
+              <div class="info-card">
+                <div class="info-card-icon">
                   <i class="fas fa-map-marker-alt"></i>
                 </div>
-                <div class="info-content">
-                  <h6>Dirección</h6>
-                  <p><?php echo htmlspecialchars($datos_usuario['direccion'] ?? 'No registrada'); ?></p>
+                <div class="info-card-content">
+                  <span class="info-card-label">Dirección</span>
+                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['direccion'] ?? 'No registrada'); ?></p>
                 </div>
               </div>
-            </div>
 
-            <div class="col-md-6 mb-3">
-              <div class="info-item">
-                <div class="info-icon">
+              <div class="info-card">
+                <div class="info-card-icon">
                   <i class="fas fa-venus-mars"></i>
                 </div>
-                <div class="info-content">
-                  <h6>Género</h6>
-                  <p><?php echo htmlspecialchars(ucfirst($datos_usuario['genero'] ?? 'No especificado')); ?></p>
+                <div class="info-card-content">
+                  <span class="info-card-label">Género</span>
+                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['genero'] ?? 'No especificado'); ?></p>
                 </div>
               </div>
-            </div>
 
-            <?php if ($datos_usuario['fecha_nacimiento']): ?>
-            <div class="col-md-6 mb-3">
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fas fa-birthday-cake"></i>
+              <div class="info-card">
+                <div class="info-card-icon">
+                  <i class="fas fa-phone"></i>
                 </div>
-                <div class="info-content">
-                  <h6>Fecha de Nacimiento</h6>
-                  <p><?php echo date('d/m/Y', strtotime($datos_usuario['fecha_nacimiento'])); ?></p>
+                <div class="info-card-content">
+                  <span class="info-card-label">Teléfono</span>
+                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['telefono'] ?? 'No registrado'); ?></p>
                 </div>
               </div>
             </div>
-            <?php endif; ?>
+          </div>
+
+
+          <!-- MODO EDICIÓN -->
+          <div id="personal-edit-mode" class="edit-mode">
+            <form action="" method="POST" onsubmit="return validarFormulario()">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" 
+                          class="form-control" 
+                          name="txtnombre" 
+                          value="<?php echo htmlspecialchars($datos_usuario['nombre']); ?>" 
+                          required>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Apellido</label>
+                    <input type="text" 
+                          class="form-control" 
+                          name="txtapellido" 
+                          value="<?php echo htmlspecialchars($datos_usuario['apellido']); ?>" 
+                          required>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" 
+                          class="form-control" 
+                          name="txtemail" 
+                          value="<?php echo htmlspecialchars($datos_usuario['email'] ?? $datos_usuario['correo'] ?? ''); ?>">
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">DNI</label>
+                    <input type="text" 
+                          class="form-control" 
+                          name="txtdni" 
+                          value="<?php echo htmlspecialchars($datos_usuario['dni'] ?? ''); ?>"
+                          disabled>
+                    <small class="form-text">El DNI no se puede modificar</small>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Cargo</label>
+                    <input type="text" 
+                          class="form-control" 
+                          name="txtcargo" 
+                          value="<?php echo htmlspecialchars($datos_usuario['nombre_cargo'] ?? ''); ?>"
+                          disabled>
+                    <small class="form-text">El cargo es asignado por el administrador</small>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" 
+                          id="telefono"
+                          class="form-control" 
+                          name="txttelefono" 
+                          value="<?php echo htmlspecialchars($datos_usuario['telefono'] ?? ''); ?>"
+                          maxlength="9">
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-right mt-4">
+                 <button type="button" class="btn-form-cancel" onclick="toggleEditMode('personal')">
+                   <i class="fas fa-times"></i> Cancelar
+                 </button>
+                <button type="submit" name="btn-actualizar-personal" class="btn-form-save">
+                  <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+              </div>
+            </form>
           </div>
         </div>
+      </div>
 
-        <!-- MODO EDICIÓN -->
-        <div id="personal-edit-mode" class="edit-mode">
-          <form action="" method="POST" onsubmit="return validarFormulario()">
+      <!-- Contenido Tab: Información Laboral -->
+      <div id="laboral-content" class="tab-content">
+        <div class="info-section">
+          <h5><i class="fas fa-briefcase"></i> Información Laboral</h5>
+          
+          <div class="info-card-grid">
+            <div class="info-card">
+              <div class="info-card-icon">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <div class="info-card-content">
+                <span class="info-card-label">Cargo</span>
+                <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['nombre_cargo'] ?? 'Sin cargo asignado'); ?></p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="info-card-content">
+                <span class="info-card-label">Horario</span>
+                <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['descripcion_horario'] ?? 'Sin horario asignado'); ?></p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon">
+                <i class="fas fa-calendar-plus"></i>
+              </div>
+              <div class="info-card-content">
+                <span class="info-card-label">Fecha de Ingreso</span>
+                <p class="info-card-value"><?php echo $datos_usuario['fecha_ingreso'] ? date('d/m/Y', strtotime($datos_usuario['fecha_ingreso'])) : 'No registrada'; ?></p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon">
+                <i class="fas fa-file-contract"></i>
+              </div>
+              <div class="info-card-content">
+                <span class="info-card-label">Tipo de Contrato</span>
+                <p class="info-card-value"><?php echo htmlspecialchars(ucfirst($datos_usuario['tipo_contrato'] ?? 'No especificado')); ?></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenido Tab: Seguridad -->
+      <div id="seguridad-content" class="tab-content">
+        <div class="info-section">
+          <h5>Seguridad</h5>
+          <p class="section-subtitle">Cambia tu contraseña para mantener tu cuenta segura</p>
+          
+          <form action="" method="POST" onsubmit="return validarPassword()">
             <div class="row">
-              <div class="col-md-6 mb-4">
-                <div class="fl-flex-label">
-                  <input type="text" 
-                         placeholder="Nombre *" 
-                         class="input input__text" 
-                         name="txtnombre" 
-                         value="<?php echo htmlspecialchars($datos_usuario['nombre']); ?>" 
-                         required>
-                  <label>Nombre</label>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-label">Contraseña Actual</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" 
+                          class="form-control password-field" 
+                          name="password_actual" 
+                          required>
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                  </div>
                 </div>
               </div>
 
-              <div class="col-md-6 mb-4">
-                <div class="fl-flex-label">
-                  <input type="text" 
-                         placeholder="Apellido *" 
-                         class="input input__text" 
-                         name="txtapellido" 
-                         value="<?php echo htmlspecialchars($datos_usuario['apellido']); ?>" 
-                         required>
-                  <label>Apellido</label>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-label">Nueva Contraseña</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" 
+                          id="password_nueva"
+                          class="form-control password-field" 
+                          name="password_nueva" 
+                          required>
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                  </div>
+                  <small class="form-text">Mínimo 8 caracteres</small>
                 </div>
               </div>
 
-              <div class="col-md-6 mb-4">
-                <div class="fl-flex-label">
-                  <input type="text" 
-                         id="telefono"
-                         placeholder="Teléfono (9 dígitos)" 
-                         class="input input__text" 
-                         name="txttelefono" 
-                         value="<?php echo htmlspecialchars($datos_usuario['telefono'] ?? ''); ?>"
-                         maxlength="9">
-                  <label>Teléfono</label>
-                </div>
-              </div>
-
-              <div class="col-md-6 mb-4">
-                <div class="fl-flex-label">
-                  <input type="text" 
-                         placeholder="Dirección" 
-                         class="input input__text" 
-                         name="txtdireccion" 
-                         value="<?php echo htmlspecialchars($datos_usuario['direccion'] ?? ''); ?>">
-                  <label>Dirección</label>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-label">Confirmar Nueva Contraseña</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" 
+                          id="password_confirmar"
+                          class="form-control password-field" 
+                          name="password_confirmar" 
+                          required>
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="text-right mt-4">
-              <button type="button" class="btn btn-secondary btn-rounded" onclick="toggleEditMode('personal')">
+              <button type="button" class="btn-form-cancel" onclick="limpiarCamposPassword()">
                 <i class="fas fa-times"></i> Cancelar
               </button>
-              <button type="submit" name="btn-actualizar-personal" class="btn btn-success btn-rounded">
-                <i class="fas fa-save"></i> Guardar Cambios
+              <button type="submit" name="btn-cambiar-password" class="btn-form-save">
+                <i class="fas fa-key"></i> Cambiar Contraseña
               </button>
             </div>
           </form>
         </div>
       </div>
     </div>
-
-    <!-- Contenido Tab: Información Laboral -->
-    <div id="laboral-content" class="tab-content">
-      <div class="info-section">
-        <h5><i class="fas fa-briefcase"></i> Información Laboral</h5>
-        
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-user-tie"></i>
-              </div>
-              <div class="info-content">
-                <h6>Cargo</h6>
-                <p><?php echo htmlspecialchars($datos_usuario['nombre_cargo'] ?? 'Sin cargo asignado'); ?></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-clock"></i>
-              </div>
-              <div class="info-content">
-                <h6>Horario</h6>
-                <p><?php echo htmlspecialchars($datos_usuario['descripcion_horario'] ?? 'Sin horario asignado'); ?></p>
-              </div>
-            </div>
-          </div>
-
-          <?php if ($datos_usuario['hora_entrada'] && $datos_usuario['hora_salida']): ?>
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-sign-in-alt"></i>
-              </div>
-              <div class="info-content">
-                <h6>Hora de Entrada</h6>
-                <p><?php echo date('H:i', strtotime($datos_usuario['hora_entrada'])); ?></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-sign-out-alt"></i>
-              </div>
-              <div class="info-content">
-                <h6>Hora de Salida</h6>
-                <p><?php echo date('H:i', strtotime($datos_usuario['hora_salida'])); ?></p>
-              </div>
-            </div>
-          </div>
-          <?php endif; ?>
-
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-calendar-plus"></i>
-              </div>
-              <div class="info-content">
-                <h6>Fecha de Ingreso</h6>
-                <p><?php echo $datos_usuario['fecha_ingreso'] ? date('d/m/Y', strtotime($datos_usuario['fecha_ingreso'])) : 'No registrada'; ?></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-file-contract"></i>
-              </div>
-              <div class="info-content">
-                <h6>Tipo de Contrato</h6>
-                <p><?php echo htmlspecialchars(ucfirst($datos_usuario['tipo_contrato'] ?? 'No especificado')); ?></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Contenido Tab: Seguridad -->
-    <div id="seguridad-content" class="tab-content">
-      <div class="info-section password-section">
-        <h5><i class="fas fa-shield-alt"></i> Configuración de Seguridad</h5>
-        
-        <div class="row mb-4">
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-user"></i>
-              </div>
-              <div class="info-content">
-                <h6>Usuario</h6>
-                <p><?php echo htmlspecialchars($datos_usuario['usuario']); ?></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-clock"></i>
-              </div>
-              <div class="info-content">
-                <h6>Último Acceso</h6>
-                <p><?php echo $datos_usuario['ultimo_acceso'] ? date('d/m/Y H:i', strtotime($datos_usuario['ultimo_acceso'])) : 'Nunca'; ?></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <h6 class="mb-3" style="color: white;"><i class="fas fa-key"></i> Cambiar Contraseña</h6>
-        
-        <form action="" method="POST" onsubmit="return validarPassword()">
-          <div class="row">
-            <div class="col-md-4 mb-3">
-              <div class="fl-flex-label">
-                <input type="password" 
-                       placeholder="Contraseña actual" 
-                       class="input input__text" 
-                       name="password_actual" 
-                       required>
-                <label>Contraseña Actual</label>
-              </div>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <div class="fl-flex-label">
-                <input type="password" 
-                       id="password_nueva"
-                       placeholder="Nueva contraseña" 
-                       class="input input__text" 
-                       name="password_nueva" 
-                       required>
-                <label>Nueva Contraseña</label>
-              </div>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <div class="fl-flex-label">
-                <input type="password" 
-                       id="password_confirmar"
-                       placeholder="Confirmar contraseña" 
-                       class="input input__text" 
-                       name="password_confirmar" 
-                       required>
-                <label>Confirmar Contraseña</label>
-              </div>
-            </div>
-          </div>
-
-          <div class="text-right mt-3">
-            <button type="submit" name="btn-cambiar-password" class="btn btn-warning btn-rounded">
-              <i class="fas fa-key"></i> Cambiar Contraseña
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
   </div>
-
-</div>
 
 <!-- fin del contenido principal -->
 
