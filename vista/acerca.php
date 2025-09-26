@@ -41,107 +41,314 @@ if (isset($_POST['btn-actualizar'])) {
 ?>
 
 <style>
-  ul li:nth-child(5).activo {
-    background: rgb(11, 150, 214) !important;
+  /* Activo en sidebar específico para acerca */
+  ul li:nth-child(6).activo {
+    background: #1F2322 !important;
+    color: #ffffff !important;
+  }
+
+  /* Título de página minimalista */
+  .page-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #343a40;
+    margin-bottom: 1.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* Tarjetas de estadísticas */
+  .stats-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: left;
+    box-shadow: none;
+    transition: all 0.2s ease;
+  }
+
+  .stats-card:hover {
+    border-color:rgb(255, 255, 255);
+    transform: none;
+    box-shadow: none;
   }
   
+  .stats-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Contenedor principal */
   .empresa-card {
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    padding: 30px;
-    margin-bottom: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
   }
-  
+
+  /* Header de la empresa */
   .empresa-header {
     text-align: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #e9ecef;
+    padding: 2rem 0;
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 2rem;
   }
-  
+
   .empresa-logo {
+    background: #1F2322;
+    border-radius: 50%;
     width: 80px;
     height: 80px;
-    background: linear-gradient(45deg, #007bff, #0056b3);
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 20px;
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
+    margin: 0 auto 1rem;
   }
-  
-  .info-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    padding: 15px;
-    background: #f8f9fa;
-    border-radius: 8px;
-    border-left: 4px solid #007bff;
-  }
-  
-  .info-icon {
-    width: 40px;
-    height: 40px;
-    background: #007bff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 15px;
-    color: white;
-  }
-  
-  .info-content h6 {
-    margin: 0;
-    color: #6c757d;
-    font-size: 12px;
-    text-transform: uppercase;
+
+  .empresa-iniciales {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
     letter-spacing: 1px;
   }
-  
-  .info-content p {
-    margin: 5px 0 0 0;
-    font-size: 16px;
-    font-weight: 500;
-    color: #495057;
+
+  .empresa-nombre {
+    color: #343a40;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
   }
-  
-  .edit-mode {
-    display: none;
+
+  .empresa-subtitulo {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin: 0;
   }
-  
-  .edit-mode.active {
+
+  /* Cajas de información */
+  .info-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .info-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-left: 4px solid #343a40;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+  }
+
+  .info-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+  }
+
+  .info-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #343a40;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    border: 1px solid #e9ecef;
+  }
+
+  .info-card-content {
+    flex: 1;
+  }
+
+  .info-card-label {
+    color: #6c757d;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
     display: block;
   }
-  
-  .view-mode.hidden {
-    display: none;
+
+  .info-card-value {
+    color: #343a40;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
   }
-  
+
+  /* Responsive design para las tarjetas de información */
+  @media (max-width: 768px) {
+    .info-card-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    
+    .info-card {
+      padding: 1rem;
+    }
+    
+    .info-card-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+    }
+    
+    .info-card-value {
+      font-size: 0.9rem;
+    }
+  }
+
+  /* Botón Editar - Estilo principal */
   .btn-edit {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: #1F2322;
+    border: 1px solid #1F2322;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: none;
   }
-  
+
+  .btn-edit:hover,
+  .btn-edit:focus,
+  .btn-edit:active {
+    background: #2a2e2d;
+    border-color: #2a2e2d;
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Botones del formulario */
+  .btn-form-cancel,
+  .btn-form-save {
+    background: #1F2322;
+    border: 1px solid #1F2322;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: none;
+    margin-left: 0.5rem;
+  }
+
+  .btn-form-cancel:hover,
+  .btn-form-save:hover {
+    background: #2a2e2d;
+    border-color: #2a2e2d;
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Formularios minimalistas */
+  .form-control {
+    border: none;
+    border-bottom: 2px solid #ffc107;
+    border-radius: 0;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    background: transparent;
+    color: #343a40;
+    box-shadow: none;
+  }
+
+  .form-control:focus {
+    border-bottom-color: #ffc107;
+    box-shadow: none;
+    outline: none;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .form-text {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+
+  /* Contenedor de edición */
+  .edit-mode {
+    background: transparent;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+  }
+
+  /* Logo de edición - circular negro */
+  .edit-logo {
+    background: #000000;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .edit-logo i {
+    color: #ffffff;
+    font-size: 1.5rem;
+  }
+
+  /* Grupos de formulario */
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
   /* Estilos para notificaciones */
   .notification {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px 25px;
-    border-radius: 8px;
-    color: white;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    color: #ffffff;
     font-weight: 500;
-    z-index: 9999;
+    font-size: 0.875rem;
+    z-index: 1000;
+    border: none;
+    box-shadow: none;
     transform: translateX(400px);
     transition: transform 0.3s ease-in-out;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
   
   .notification.show {
@@ -149,15 +356,24 @@ if (isset($_POST['btn-actualizar'])) {
   }
   
   .notification.success {
-    background: linear-gradient(45deg, #28a745, #20c997);
+    background: #28a745;
   }
   
   .notification.error {
-    background: linear-gradient(45deg, #dc3545, #fd7e14);
+    background: #dc3545;
   }
-  
-  .notification i {
-    margin-right: 10px;
+
+  /* Modo edición oculto por defecto */
+  .edit-mode {
+    display: none;
+  }
+
+  .edit-mode.active {
+    display: block;
+  }
+
+  .view-mode.hidden {
+    display: none;
   }
 </style>
 
@@ -172,13 +388,13 @@ if (isset($_POST['btn-actualizar'])) {
       editMode.classList.remove('active');
       viewMode.classList.remove('hidden');
       btnEdit.innerHTML = '<i class="fas fa-edit"></i> Editar Datos';
-      btnEdit.className = 'btn btn-primary btn-sm btn-edit';
+      btnEdit.className = 'btn-edit';
     } else {
       // Activar edición
       editMode.classList.add('active');
       viewMode.classList.add('hidden');
       btnEdit.innerHTML = '<i class="fas fa-times"></i> Cancelar';
-      btnEdit.className = 'btn btn-secondary btn-sm btn-edit';
+      btnEdit.className = 'btn-edit';
     }
   }
 
@@ -221,7 +437,7 @@ if (isset($_POST['btn-actualizar'])) {
   <div class="empresa-card" style="position: relative;">
     
     <!-- Botón de editar -->
-    <button id="btn-edit" class="btn btn-primary btn-sm btn-edit" onclick="toggleEditMode()">
+    <button id="btn-edit" class="btn-edit" onclick="toggleEditMode()">
       <i class="fas fa-edit"></i> Editar Datos
     </button>
 
@@ -229,58 +445,50 @@ if (isset($_POST['btn-actualizar'])) {
     <div id="view-mode" class="view-mode">
       <div class="empresa-header">
         <div class="empresa-logo">
-          <?php echo strtoupper(substr($datos_empresa['nombre'], 0, 2)); ?>
+          <span class="empresa-iniciales">RB</span>
         </div>
-        <h2 class="text-primary mb-0"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></h2>
-        <p class="text-muted">Información de la Empresa</p>
+        <h2 class="empresa-nombre"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></h2>
+        <p class="empresa-subtitulo">Datos corporativos</p>
       </div>
-
-      <div class="row">
-        <div class="col-md-6 mb-3">
-          <div class="info-item">
-            <div class="info-icon">
-              <i class="fas fa-building"></i>
-            </div>
-            <div class="info-content">
-              <h6>Nombre de la Empresa</h6>
-              <p><?php echo htmlspecialchars($datos_empresa['nombre']); ?></p>
-            </div>
+      
+      <div class="info-card-grid">
+        <div class="info-card">
+          <div class="info-card-icon">
+            <i class="fas fa-building"></i>
+          </div>
+          <div class="info-card-content">
+            <span class="info-card-label">NOMBRE DE LA EMPRESA</span>
+            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></p>
           </div>
         </div>
 
-        <div class="col-md-6 mb-3">
-          <div class="info-item">
-            <div class="info-icon">
-              <i class="fas fa-id-card"></i>
-            </div>
-            <div class="info-content">
-              <h6>RUC</h6>
-              <p><?php echo htmlspecialchars($datos_empresa['ruc'] ?? 'No registrado'); ?></p>
-            </div>
+        <div class="info-card">
+          <div class="info-card-icon">
+            <i class="fas fa-id-card"></i>
+          </div>
+          <div class="info-card-content">
+            <span class="info-card-label">RUC</span>
+            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['ruc'] ?? 'No registrado'); ?></p>
           </div>
         </div>
 
-        <div class="col-md-6 mb-3">
-          <div class="info-item">
-            <div class="info-icon">
-              <i class="fas fa-phone"></i>
-            </div>
-            <div class="info-content">
-              <h6>Teléfono</h6>
-              <p><?php echo htmlspecialchars($datos_empresa['telefono'] ?? 'No registrado'); ?></p>
-            </div>
+        <div class="info-card">
+          <div class="info-card-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div class="info-card-content">
+            <span class="info-card-label">TELÉFONO</span>
+            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['telefono'] ?? 'No registrado'); ?></p>
           </div>
         </div>
 
-        <div class="col-md-6 mb-3">
-          <div class="info-item">
-            <div class="info-icon">
-              <i class="fas fa-map-marker-alt"></i>
-            </div>
-            <div class="info-content">
-              <h6>Ubicación</h6>
-              <p><?php echo htmlspecialchars($datos_empresa['ubicacion'] ?? 'No registrada'); ?></p>
-            </div>
+        <div class="info-card">
+          <div class="info-card-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="info-card-content">
+            <span class="info-card-label">UBICACIÓN</span>
+            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['ubicacion'] ?? 'No registrada'); ?></p>
           </div>
         </div>
       </div>
@@ -289,72 +497,70 @@ if (isset($_POST['btn-actualizar'])) {
     <!-- MODO EDICIÓN -->
     <div id="edit-mode" class="edit-mode">
       <div class="empresa-header">
-        <div class="empresa-logo">
+        <div class="empresa-logo edit-logo">
           <i class="fas fa-edit"></i>
         </div>
-        <h2 class="text-primary mb-0">Editar Datos de la Empresa</h2>
-        <p class="text-muted">Modifica la información de tu empresa</p>
+        <h2 style="color: #343a40; font-weight: 600; margin: 0;">Editar Datos de la Empresa</h2>
+        <p style="color: #6c757d; margin: 0.5rem 0 0 0; font-size: 0.875rem;">Modifica la información de tu empresa</p>
       </div>
 
       <form action="" method="POST" onsubmit="return validarFormulario()">
         <div class="row">
           <div class="col-md-6 mb-4">
-            <div class="fl-flex-label">
+            <div class="form-group">
+              <label class="form-label">Nombre de la Empresa</label>
               <input type="text" 
-                     placeholder="Nombre de la Empresa *" 
-                     class="input input__text" 
+                     class="form-control" 
                      name="txtnombre" 
                      value="<?php echo htmlspecialchars($datos_empresa['nombre']); ?>" 
                      required>
-              <label>Nombre de la Empresa</label>
+              <small class="form-text">Nombre de la Empresa</small>
             </div>
           </div>
 
           <div class="col-md-6 mb-4">
-            <div class="fl-flex-label">
+            <div class="form-group">
+              <label class="form-label">RUC</label>
               <input type="text" 
                      id="ruc"
-                     placeholder="RUC (11 dígitos)" 
-                     class="input input__text" 
+                     class="form-control" 
                      name="txtruc" 
                      value="<?php echo htmlspecialchars($datos_empresa['ruc'] ?? ''); ?>"
                      maxlength="11">
-              <label>RUC</label>
-              <small class="text-muted">Debe tener 11 dígitos</small>
+              <small class="form-text">Debe tener 11 dígitos</small>
             </div>
           </div>
 
           <div class="col-md-6 mb-4">
-            <div class="fl-flex-label">
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
               <input type="text" 
                      id="telefono"
-                     placeholder="Teléfono (9 dígitos)" 
-                     class="input input__text" 
+                     class="form-control" 
                      name="txttelefono" 
                      value="<?php echo htmlspecialchars($datos_empresa['telefono'] ?? ''); ?>"
                      maxlength="9">
-              <label>Teléfono</label>
-              <small class="text-muted">Debe tener 9 dígitos</small>
+              <small class="form-text">Debe tener 9 dígitos</small>
             </div>
           </div>
 
           <div class="col-md-6 mb-4">
-            <div class="fl-flex-label">
+            <div class="form-group">
+              <label class="form-label">Ubicación</label>
               <input type="text" 
-                     placeholder="Ubicación de la empresa" 
-                     class="input input__text" 
+                     class="form-control" 
                      name="txtubicacion" 
                      value="<?php echo htmlspecialchars($datos_empresa['ubicacion'] ?? ''); ?>">
-              <label>Ubicación</label>
+              <small class="form-text">Ubicación</small>
             </div>
           </div>
         </div>
 
         <div class="text-right mt-4">
-          <button type="button" class="btn btn-secondary btn-rounded" onclick="toggleEditMode()">
+          <button type="button" class="btn-form-cancel" onclick="toggleEditMode()">
             <i class="fas fa-times"></i> Cancelar
           </button>
-          <button type="submit" name="btn-actualizar" class="btn btn-success btn-rounded">
+          <button type="submit" class="btn-form-save" name="btn-actualizar">
             <i class="fas fa-save"></i> Guardar Cambios
           </button>
         </div>
@@ -363,78 +569,45 @@ if (isset($_POST['btn-actualizar'])) {
 
   </div>
 
-  <!-- Información adicional -->
-  <div class="row">
-    <div class="col-md-12">
-      <div class="empresa-card">
-        <h5 class="text-secondary border-bottom pb-2 mb-3">
-          <i class="fas fa-info-circle"></i> Información del Sistema
-        </h5>
-        <div class="row">
-          <div class="col-md-4">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-users"></i>
-              </div>
-              <div class="info-content">
-                <h6>Empleados Registrados</h6>
-                <p>
-                  <?php 
-                  $query_empleados = "SELECT COUNT(*) as total FROM empleado WHERE estado = 1";
-                  $resultado_empleados = mysqli_query($conexion, $query_empleados);
-                  $total_empleados = mysqli_fetch_assoc($resultado_empleados);
-                  echo $total_empleados['total'];
-                  ?>
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-project-diagram"></i>
-              </div>
-              <div class="info-content">
-                <h6>Proyectos Activos</h6>
-                <p>
-                  <?php 
-                  $query_proyectos = "SELECT COUNT(*) as total FROM proyecto WHERE estado = 'activo'";
-                  $resultado_proyectos = mysqli_query($conexion, $query_proyectos);
-                  $total_proyectos = mysqli_fetch_assoc($resultado_proyectos);
-                  echo $total_proyectos['total'];
-                  ?>
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="fas fa-user-shield"></i>
-              </div>
-              <div class="info-content">
-                <h6>Usuarios del Sistema</h6>
-                <p>
-                  <?php 
-                  $query_usuarios = "SELECT COUNT(*) as total FROM usuario WHERE estado = 1";
-                  $resultado_usuarios = mysqli_query($conexion, $query_usuarios);
-                  $total_usuarios = mysqli_fetch_assoc($resultado_usuarios);
-                  echo $total_usuarios['total'];
-                  ?>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
 </div>
 
 <!-- fin del contenido principal -->
 
 <!-- por ultimo se carga el footer -->
 <?php require('./layout/footer.php'); ?>
+
+<?php if (isset($mensaje_exito)): ?>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const notification = document.createElement('div');
+  notification.className = 'notification success show';
+  notification.textContent = '<?php echo $mensaje_exito; ?>';
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.classList.remove('show');
+    setTimeout(() => {
+      document.body.removeChild(notification);
+    }, 300);
+  }, 3000);
+});
+</script>
+<?php endif; ?>
+
+<?php if (isset($mensaje_error)): ?>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const notification = document.createElement('div');
+  notification.className = 'notification error show';
+  notification.textContent = '<?php echo $mensaje_error; ?>';
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.classList.remove('show');
+    setTimeout(() => {
+      document.body.removeChild(notification);
+    }, 300);
+  }, 5000);
+});
+</script>
+<?php endif; ?>
