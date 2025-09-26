@@ -130,6 +130,7 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     transition: all 0.2s ease !important;
   }
 
+
   /* Estilos para el modal personalizado */
   .modal-overlay {
     position: fixed;
@@ -298,6 +299,7 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     font-weight: 600;
   }
 
+
   .page-item.disabled .page-link {
     background: #f9fafb;
     color: rgb(0, 0, 0);
@@ -384,6 +386,7 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     color: #ffffff !important;
     background: #1F2322 !important;
   }
+
 </style>
 
 <!-- primero se carga el topbar -->
