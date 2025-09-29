@@ -17,6 +17,314 @@ $id_cargo = (int)$_GET['id'];
   ul li:nth-child(4).activo{
     background: rgb(11, 150, 214) !important;
   }
+
+  /* Tabla para empleados */
+  .table {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .table thead th {
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    padding: 0.75rem;
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+  }
+
+  .table thead th:last-child {
+    border-right: none;
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: #ffffff;
+  }
+
+  .table tbody tr:hover {
+    background: #f8f9fa;
+  }
+
+  .table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #e9ecef;
+    color: #343a40;
+    font-size: 0.875rem;
+  }
+
+  .table tbody td:last-child {
+    border-right: none;
+  }
+
+  /* Estilos para barra de herramientas */
+  .toolbar-section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Botón Exportar */
+  .btn-exportar {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #343a40 !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-exportar:hover {
+    background: #f8f9fa !important;
+    border-color: #343a40 !important;
+  }
+
+  /* Botón Agregar Empleado */
+  .btn-agregar {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .btn-agregar:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Campo de búsqueda */
+  .search-input-wrapper {
+    height: 36px !important;
+    width: auto !important;
+    position: relative;
+    margin-bottom: 10;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 0.875rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-left: 35px !important;
+    border: 1px solid #dee2e6 !important;
+    background: #ffffff !important;
+    color: #343a40 !important;
+    font-size: 0.875rem !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+  }
+
+
+  /* Badges modernos con íconos */
+  .badge-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .badge-horario {
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+  }
+
+  .badge-estado-activo {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+  }
+
+  .badge-estado-inactivo {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+
+  .badge-tipo-fijo {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border: 1px solid #e1bee7;
+  }
+
+  .badge-tipo-proyecto {
+    background: #fff3e0;
+    color: #f57c00;
+    border: 1px solid #ffcc02;
+  }
+
+  /* Estilos para contador de tabla */
+  .table-counter {
+    background: transparent;
+    border: none;
+    padding: 0.75rem 0;
+    width: 100%;
+  }
+
+  .counter-info,
+  .counter-pages {
+    font-size: 0.875rem;
+    color: #6c757d;
+  }
+
+  /* Estilos para paginación modernos */
+  .pagination {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .page-item {
+    display: inline-block;
+  }
+
+  .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    background: #ffffff !important;
+    color: rgb(0, 0, 0) !important;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .page-link:hover {
+    background: #f3f4f6 !important;
+    color: rgb(5, 5, 5) !important;
+    border-color: #d1d5db;
+  }
+
+  .page-item.active .page-link {
+    background: #1F2322 !important;
+    border-color: #1F2322 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+
+  .page-item.disabled .page-link {
+    background: #f9fafb;
+    color: rgb(0, 0, 0);
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+  }
+
+  .page-item.disabled .page-link:hover {
+    background: #f9fafb;
+    color: rgb(0, 0, 0);
+    border-color: #e5e7eb;
+  }
+
+  /* Estilos específicos para botones de navegación */
+  .page-item:first-child .page-link,
+  .page-item:nth-child(2) .page-link,
+  .page-item:nth-last-child(2) .page-link,
+  .page-item:last-child .page-link {
+    background: #f3f4f6 !important;
+    color: rgb(0, 0, 0) !important;
+    border-color: #e5e7eb;
+  }
+
+  .page-item:first-child .page-link:hover,
+  .page-item:nth-child(2) .page-link:hover,
+  .page-item:nth-last-child(2) .page-link:hover,
+  .page-item:last-child .page-link:hover {
+    background: #e5e7eb !important;
+    color: rgb(5, 5, 5) !important;
+    border-color: #d1d5db;
+  }
+
+  #numerosPagina {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin-left: auto;
+    gap: 1rem;
+  }
+
+  .pagination-controls .pagination {
+    margin: 0;
+  }
+
+  .pagination-controls .counter-pages {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6c757d;
+  }
+
+  /* Estilos para elipsis */
+  .page-link[style*="border:none"] {
+    border: 1px solid #e1e5e9 !important;
+    background: #ffffff !important;
+    color: #6b7280 !important;
+    font-weight: 400;
+    padding: 0 12px;
+    cursor: default;
+  }
+
+  .page-link[style*="border:none"]:hover {
+    background: #ffffff !important;
+    color: #6b7280 !important;
+    border-color: #e1e5e9 !important;
+  }
+
+  /* Forzar colores con máxima especificidad */
+  .pagination-controls .pagination .page-item .page-link {
+    color: rgb(0, 0, 0) !important;
+  }
+
+  .pagination-controls .pagination .page-item .page-link:hover {
+    color: rgb(5, 5, 5) !important;
+  }
+
+  .pagination-controls .pagination .page-item.active .page-link {
+    color: #ffffff !important;
+    background: #1F2322 !important;
+  }
 </style>
 
 <!-- primero se carga el topbar -->
@@ -45,33 +353,27 @@ $id_cargo = (int)$_GET['id'];
   $cargo = $cargo_info->fetch_object();
   ?>
 
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h4 class="text-secondary mb-0">EMPLEADOS DEL CARGO</h4>
-      <h5 class="text-primary"><?=htmlspecialchars($cargo->nombre)?></h5>
-    </div>
-    <div>
-      <a href="cargo.php" class="btn btn-outline-primary">
-        <i class="fa-solid fa-arrow-left"></i> Volver a Cargos
-      </a>
-    </div>
-  </div>
+  <h1 class="page-title">Empleados del Cargo: <?=htmlspecialchars($cargo->nombre)?></h1>
 
-  <div class="row mb-3">
-    <div class="col-md-6">
-      <div class="btn-group" role="group">
-        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="location.reload()">
-          <i class="fa-solid fa-refresh"></i> Actualizar
-        </button>
-        <button type="button" class="btn btn-outline-info btn-sm" onclick="exportarEmpleados()">
-          <i class="fa-solid fa-download"></i> Exportar Lista
-        </button>
+  <!-- Barra de herramientas superior -->
+  <div class="toolbar-section mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input type="text" id="buscarEmpleado" class="form-control search-input" placeholder="Buscar empleados...">
+          <i class="fa-solid fa-search search-icon"></i>
+        </div>
       </div>
-    </div>
-    <div class="col-md-6 text-end">
-      <div class="input-group" style="max-width: 300px; margin-left: auto;">
-        <span class="input-group-text"><i class="fa-solid fa-search"></i></span>
-        <input type="text" class="form-control" id="buscarEmpleado" placeholder="Buscar empleado...">
+      <div class="action-buttons d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-exportar" onclick="exportarEmpleados()">
+          <i class="fa-solid fa-download"></i> &nbsp; Exportar
+        </button>
+        <a href="registro_empleado.php" class="btn btn-agregar">
+          <i class="fa-solid fa-plus"></i> &nbsp; Agregar Empleado
+        </a>
+        <a href="cargo.php" class="btn btn-exportar">
+          <i class="fa-solid fa-arrow-left"></i> &nbsp; Volver a Cargos
+        </a>
       </div>
     </div>
   </div>
@@ -79,16 +381,16 @@ $id_cargo = (int)$_GET['id'];
   <!-- Contenedor responsivo para la tabla -->
   <div class="table-responsive">
     <table class="table table-bordered table-hover w-100" id="tablaEmpleados">
-      <thead class="table-dark">
+      <thead>
         <tr>
-          <th scope="col" class="text-center">ID</th>
-          <th scope="col">NOMBRE COMPLETO</th>
-          <th scope="col" class="text-center">DNI</th>
-          <th scope="col" class="text-center">TELÉFONO</th>
-          <th scope="col" class="text-center">HORARIO</th>
-          <th scope="col" class="text-center">TIPO CONTRATO</th>
-          <th scope="col" class="text-center">ESTADO</th>
-          <th scope="col" class="text-center">ACCIONES</th>
+          <th scope="col" class="text-center">Id</th>
+          <th scope="col">Nombre Completo</th>
+          <th scope="col">DNI</th>
+          <th scope="col">Teléfono</th>
+          <th scope="col">Horario</th>
+          <th scope="col">Tipo Contrato</th>
+          <th scope="col">Estado</th>
+          <th scope="col" class="text-center">Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -131,43 +433,50 @@ $id_cargo = (int)$_GET['id'];
             <td class="text-center"><?=htmlspecialchars($empleado->telefono ?: 'No registrado')?></td>
             <td class="text-center">
               <?php if ($empleado->horario): ?>
-                <span class="badge bg-info" title="<?=$empleado->hora_entrada?> - <?=$empleado->hora_salida?>">
+                <span class="badge-modern badge-horario" title="<?=$empleado->hora_entrada?> - <?=$empleado->hora_salida?>">
+                  <i class="fa-solid fa-clock"></i>
                   <?=htmlspecialchars($empleado->horario)?>
                 </span>
               <?php else: ?>
-                <span class="badge bg-secondary">Sin horario</span>
+                <span class="badge-modern badge-horario">
+                  <i class="fa-solid fa-clock"></i>
+                  Sin horario
+                </span>
               <?php endif; ?>
             </td>
             <td class="text-center">
-              <span class="badge bg-<?=$empleado->tipo_contrato == 'fijo' ? 'primary' : 'warning'?>">
+              <span class="badge-modern badge-tipo-<?=$empleado->tipo_contrato?>">
+                <i class="fa-solid fa-<?=$empleado->tipo_contrato == 'fijo' ? 'briefcase' : 'project-diagram'?>"></i>
                 <?=ucfirst($empleado->tipo_contrato)?>
               </span>
             </td>
             <td class="text-center">
-              <span class="badge bg-<?=$estado_class?>">
+              <span class="badge-modern badge-estado-<?=$empleado->estado == 1 ? 'activo' : 'inactivo'?>">
+                <i class="fa-solid fa-<?=$empleado->estado == 1 ? 'check' : 'times'?>"></i>
                 <?=$estado_texto?>
               </span>
             </td>
             <td class="text-center">
               <div class="btn-group" role="group">
-                <button type="button" 
-                        class="btn btn-info btn-sm" 
-                        title="Ver detalles"
-                        onclick="verDetallesEmpleado(<?=$empleado->id_empleado?>)">
-                  <i class="fa-solid fa-eye"></i>
-                </button>
-                
                 <a href="editar_empleado.php?id=<?=$empleado->id_empleado?>" 
-                   class="btn btn-warning btn-sm" 
+                   class="btn btn-outline-secondary btn-sm" 
                    title="Editar empleado">
                   <i class="fa-solid fa-pen-to-square"></i>
                 </a>
                 
-                <a href="asistencia_empleado.php?id=<?=$empleado->id_empleado?>" 
-                   class="btn btn-success btn-sm" 
-                   title="Ver asistencias">
-                  <i class="fa-solid fa-clock"></i>
-                </a>
+                <button type="button" 
+                        class="btn btn-outline-secondary btn-sm" 
+                        title="<?=$empleado->estado == 1 ? 'Desactivar' : 'Activar'?> empleado"
+                        onclick="toggleEmpleado(<?=$empleado->id_empleado?>, <?=$empleado->estado?>)">
+                  <i class="fa-solid fa-<?=$empleado->estado == 1 ? 'eye-slash' : 'eye'?>"></i>
+                </button>
+                
+                <button type="button" 
+                        class="btn btn-outline-secondary btn-sm" 
+                        title="Eliminar empleado"
+                        onclick="eliminarEmpleado(<?=$empleado->id_empleado?>, '<?=addslashes($nombre_completo)?>')">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
               </div>
             </td>
           </tr>
@@ -177,10 +486,9 @@ $id_cargo = (int)$_GET['id'];
           <tr>
             <td colspan="8" class="text-center py-4">
               <div class="text-muted">
-                <i class="fa-solid fa-users fa-3x mb-3"></i>
                 <h5>No hay empleados asignados a este cargo</h5>
                 <p>Puedes asignar empleados editando su información desde la sección de empleados.</p>
-                <a href="empleado.php" class="btn btn-primary">
+                <a href="empleado.php" class="btn btn-agregar">
                   <i class="fa-solid fa-users"></i> Ir a Empleados
                 </a>
               </div>
@@ -191,77 +499,22 @@ $id_cargo = (int)$_GET['id'];
     </table>
   </div>
 
-  <?php if ($contador > 0): ?>
-  <!-- Estadísticas del cargo -->
-  <div class="row mt-4">
-    <div class="col-md-12">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="card-title mb-0">
-            <i class="fa-solid fa-chart-bar"></i> Estadísticas del Cargo: <?=htmlspecialchars($cargo->nombre)?>
-          </h5>
-        </div>
-        <div class="card-body">
-          <?php
-          // Obtener estadísticas del cargo
-          $stats_query = $conexion->query("
-            SELECT 
-              COUNT(*) as total_empleados,
-              SUM(CASE WHEN estado = 1 THEN 1 ELSE 0 END) as activos,
-              SUM(CASE WHEN estado = 0 THEN 1 ELSE 0 END) as inactivos,
-              SUM(CASE WHEN tipo_contrato = 'fijo' THEN 1 ELSE 0 END) as contrato_fijo,
-              SUM(CASE WHEN tipo_contrato = 'proyecto' THEN 1 ELSE 0 END) as contrato_proyecto,
-              SUM(CASE WHEN genero = 'masculino' THEN 1 ELSE 0 END) as masculino,
-              SUM(CASE WHEN genero = 'femenino' THEN 1 ELSE 0 END) as femenino
-            FROM empleado 
-            WHERE cargo = $id_cargo
-          ");
-          $stats = $stats_query->fetch_object();
-          ?>
-          
-          <div class="row text-center">
-            <div class="col-md-2">
-              <div class="border rounded p-3">
-                <h4 class="text-primary"><?=$stats->total_empleados?></h4>
-                <p class="mb-0">Total</p>
-              </div>
-            </div>
-            <div class="col-md-2">
-              <div class="border rounded p-3">
-                <h4 class="text-success"><?=$stats->activos?></h4>
-                <p class="mb-0">Activos</p>
-              </div>
-            </div>
-            <div class="col-md-2">
-              <div class="border rounded p-3">
-                <h4 class="text-danger"><?=$stats->inactivos?></h4>
-                <p class="mb-0">Inactivos</p>
-              </div>
-            </div>
-            <div class="col-md-2">
-              <div class="border rounded p-3">
-                <h4 class="text-primary"><?=$stats->contrato_fijo?></h4>
-                <p class="mb-0">C. Fijo</p>
-              </div>
-            </div>
-            <div class="col-md-2">
-              <div class="border rounded p-3">
-                <h4 class="text-info"><?=$stats->masculino?></h4>
-                <p class="mb-0">Hombres</p>
-              </div>
-            </div>
-            <div class="col-md-2">
-              <div class="border rounded p-3">
-                <h4 class="text-warning"><?=$stats->femenino?></h4>
-                <p class="mb-0">Mujeres</p>
-              </div>
-            </div>
+  <!-- Contador de registros -->
+  <div class="table-counter mt-3">
+    <div class="d-flex justify-content-end align-items-center">
+        <div class="pagination-controls d-flex align-items-center gap-3">
+          <div class="counter-pages">
+            <span class="text-muted">Página <span id="paginaActual">1</span> de <span id="totalPaginas"><?php echo ceil($contador / 7); ?></span></span>
           </div>
+          <nav aria-label="Navegación de páginas">
+            <ul class="pagination mb-0" id="paginationList">
+              <!-- Se llenará completamente con JavaScript -->
+            </ul>
+          </nav>
         </div>
-      </div>
     </div>
   </div>
-  <?php endif; ?>
+
 
 </div>
 
@@ -298,20 +551,183 @@ $id_cargo = (int)$_GET['id'];
 <!-- fin del contenido principal -->
 
 <script>
-// Función de búsqueda en tiempo real
-document.getElementById('buscarEmpleado').addEventListener('keyup', function() {
-  var filtro = this.value.toLowerCase();
-  var filas = document.querySelectorAll('#tablaEmpleados tbody tr');
+// Variables globales para paginación
+let paginaActual = 1;
+let totalPaginas = 1;
+let totalRegistros = <?php echo $contador; ?>;
+
+// Funcionalidad de búsqueda y límite de registros
+$(document).ready(function() {
+  // Calcular total de páginas
+  totalPaginas = Math.ceil(totalRegistros / 7);
   
-  filas.forEach(function(fila) {
-    var texto = fila.textContent.toLowerCase();
-    if (texto.includes(filtro)) {
-      fila.style.display = '';
-    } else {
-      fila.style.display = 'none';
-    }
-  });
+  // Limitar inicialmente a 7 registros
+  limitarRegistros();
+  
+  // Generar números de página
+  generarNumerosPagina();
+  
+  // Evento para búsqueda
+  $('#buscarEmpleado').on('keyup', handleSearch);
 });
+
+function limitarRegistros() {
+  const registrosPorPagina = 7;
+  let contador = 0;
+  
+  $('tbody tr').each(function() {
+    if (contador >= registrosPorPagina) {
+      $(this).hide();
+    } else {
+      $(this).show();
+    }
+    contador++;
+  });
+  
+  // Actualizar contador
+  actualizarContador(registrosPorPagina);
+}
+
+function handleSearch() {
+  const searchTerm = $('#buscarEmpleado').val().toLowerCase();
+  
+  if (searchTerm === '') {
+    // Si no hay búsqueda, volver al límite de 7
+    limitarRegistros();
+  } else {
+    // Si hay búsqueda, mostrar todos los resultados
+    let resultadosVisibles = 0;
+    $('tbody tr').each(function() {
+      const row = $(this);
+      const rowText = row.text().toLowerCase();
+      
+      if (rowText.indexOf(searchTerm) === -1) {
+        row.hide();
+      } else {
+        row.show();
+        resultadosVisibles++;
+      }
+    });
+    
+    // Actualizar contador con resultados de búsqueda
+    actualizarContador(resultadosVisibles, true);
+  }
+}
+
+function actualizarContador(registrosVisibles, esBusqueda = false) {
+  const registrosPorPagina = 7;
+  
+  if (esBusqueda) {
+    $('#paginaActual').text('1');
+    $('#totalPaginas').text(Math.ceil(registrosVisibles / registrosPorPagina));
+  } else {
+    $('#paginaActual').text(paginaActual);
+    $('#totalPaginas').text(totalPaginas);
+  }
+}
+
+function cambiarPagina(direccion) {
+  const nuevaPagina = paginaActual + direccion;
+  
+  if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+    paginaActual = nuevaPagina;
+    mostrarPagina(paginaActual);
+    generarNumerosPagina();
+    actualizarContador(7);
+  }
+}
+
+function mostrarPagina(pagina) {
+  const registrosPorPagina = 7;
+  const inicio = (pagina - 1) * registrosPorPagina;
+  const fin = inicio + registrosPorPagina;
+  let contador = 0;
+  
+  $('tbody tr').each(function() {
+    if (contador >= inicio && contador < fin) {
+      $(this).show();
+    } else {
+      $(this).hide();
+    }
+    contador++;
+  });
+}
+
+function generarNumerosPagina() {
+  const container = $('#paginationList');
+  container.empty();
+  
+  // Botón Anterior
+  const btnAnteriorDisabled = paginaActual <= 1 ? 'disabled' : '';
+  container.append(`
+    <li class="page-item ${btnAnteriorDisabled}">
+      <a class="page-link" href="#" onclick="cambiarPagina(-1)">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+  `);
+  
+  // Mostrar páginas cercanas (máximo 5 páginas visibles)
+  let inicio = Math.max(1, paginaActual - 2);
+  let fin = Math.min(totalPaginas, paginaActual + 2);
+  
+  // Ajustar el rango si estamos cerca del inicio o final
+  if (fin - inicio < 4) {
+    if (inicio === 1) {
+      fin = Math.min(totalPaginas, inicio + 4);
+    } else if (fin === totalPaginas) {
+      inicio = Math.max(1, fin - 4);
+    }
+  }
+  
+  // Mostrar primera página si no está en el rango
+  if (inicio > 1) {
+    container.append(crearBotonPagina(1));
+    if (inicio > 2) {
+      container.append('<li><span class="page-link" style="border:none;background:none;color:#6b7280;">...</span></li>');
+    }
+  }
+  
+  // Mostrar páginas del rango
+  for (let i = inicio; i <= fin; i++) {
+    container.append(crearBotonPagina(i));
+  }
+  
+  // Mostrar última página si no está en el rango
+  if (fin < totalPaginas) {
+    if (fin < totalPaginas - 1) {
+      container.append('<li><span class="page-link" style="border:none;background:none;color:#6b7280;">...</span></li>');
+    }
+    container.append(crearBotonPagina(totalPaginas));
+  }
+  
+  // Botón Siguiente
+  const btnSiguienteDisabled = paginaActual >= totalPaginas ? 'disabled' : '';
+  container.append(`
+    <li class="page-item ${btnSiguienteDisabled}">
+      <a class="page-link" href="#" onclick="cambiarPagina(1)">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  `);
+}
+
+function crearBotonPagina(numero) {
+  const activo = numero === paginaActual ? 'active' : '';
+  const estiloActivo = numero === paginaActual ? 'style="background-color: #1F2322 !important; border-color: #1F2322 !important; color: #ffffff !important;"' : '';
+  return `
+    <li class="page-item ${activo}">
+      <a class="page-link" href="#" onclick="irAPagina(${numero})" ${estiloActivo}>${numero}</a>
+    </li>
+  `;
+}
+
+function irAPagina(numero) {
+  paginaActual = numero;
+  mostrarPagina(paginaActual);
+  generarNumerosPagina();
+  actualizarContador(7);
+}
 
 // Función para ver detalles del empleado
 function verDetallesEmpleado(idEmpleado) {
@@ -448,6 +864,59 @@ function exportarEmpleados() {
   document.body.appendChild(downloadLink);
   downloadLink.click();
   document.body.removeChild(downloadLink);
+}
+
+// Función para alternar estado del empleado
+function toggleEmpleado(idEmpleado, estadoActual) {
+  var nuevoEstado = estadoActual == 1 ? 0 : 1;
+  var accion = nuevoEstado == 1 ? 'activar' : 'desactivar';
+  
+  if (confirm('¿Estás seguro de que quieres ' + accion + ' este empleado?')) {
+    // Aquí puedes agregar la lógica AJAX para cambiar el estado
+    fetch('controlador/gestionar_usuario_estado.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: 'id_empleado=' + idEmpleado + '&nuevo_estado=' + nuevoEstado
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        location.reload();
+      } else {
+        alert('Error al cambiar el estado del empleado');
+      }
+    })
+    .catch(error => {
+      alert('Error de conexión');
+    });
+  }
+}
+
+// Función para eliminar empleado
+function eliminarEmpleado(idEmpleado, nombreEmpleado) {
+  if (confirm('¿Estás seguro de que quieres eliminar al empleado "' + nombreEmpleado + '"? Esta acción no se puede deshacer.')) {
+    // Aquí puedes agregar la lógica AJAX para eliminar
+    fetch('controlador/eliminar_empleado.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: 'id_empleado=' + idEmpleado
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        location.reload();
+      } else {
+        alert('Error al eliminar el empleado: ' + (data.message || 'Error desconocido'));
+      }
+    })
+    .catch(error => {
+      alert('Error de conexión');
+    });
+  }
 }
 
 // Tooltip para horarios

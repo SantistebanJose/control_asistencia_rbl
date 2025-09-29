@@ -14,45 +14,73 @@ $id_asistencia = $_GET['id'];
 ?>
 
 <style>
-    ul li:nth-child(1).activo {
-        background: rgb(11, 150, 214) !important;
+
+    .detalle-card .card-header {
+        background: #1F2322 !important;
+        border-bottom: none;
+        padding: 20px 24px;
+    }
+
+    .detalle-card .card-header h5 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .detalle-card .card-header i {
+        margin-right: 10px;
+        font-size: 16px;
+    }
+
+    .detalle-card .card-body {
+        padding: 16px 20px;
     }
     
-    .detalle-card {
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        border-radius: 10px;
-        margin-bottom: 20px;
-    }
-    
-    .estado-badge {
-        font-size: 1.1em;
-        padding: 0.5em 1em;
+    /* Badges modernos con íconos */
+    .badge-modern {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
         border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
     }
-    
-    .estado-completa {
-        background-color: #28a745;
-        color: white;
+
+    /* Badges de Estado */
+    .badge-estado-completa {
+        background: #e8f5e8;
+        color: #2e7d32;
+        border: 1px solid #c8e6c9;
     }
-    
-    .estado-curso {
-        background-color: #ffc107;
-        color: #212529;
+
+    .badge-estado-curso {
+        background: #fff3e0;
+        color: #f57c00;
+        border: 1px solid #ffcc02;
     }
-    
-    .estado-tardanza {
-        background-color: #dc3545;
-        color: white;
+
+    .badge-estado-tardanza {
+        background: #ffebee;
+        color: #c62828;
+        border: 1px solid #ffcdd2;
     }
-    
-    .estado-temprana {
-        background-color: #6c757d;
-        color: white;
+
+    .badge-estado-temprana {
+        background: #f3e5f5;
+        color: #7b1fa2;
+        border: 1px solid #e1bee7;
     }
     
     .info-item {
-        border-bottom: 1px solid #e9ecef;
+        border-bottom: 1px solid #f1f3f4;
         padding: 10px 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.3s ease;
     }
     
     .info-item:last-child {
@@ -62,42 +90,36 @@ $id_asistencia = $_GET['id'];
     .info-label {
         font-weight: 600;
         color: #495057;
-        min-width: 150px;
+        min-width: 140px;
         display: inline-block;
+        font-size: 14px;
     }
     
     .info-value {
-        color: #212529;
+        color:rgb(36, 41, 33);
+        font-weight: 500;
+        font-size: 15px;
+    }
+
+    .btn-volver {
+        background: #1F2322 !important;
+        border: 1px solid #1F2322 !important;
+        color: #ffffff !important;
+        padding: 0.5rem 1rem !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        height: 40px !important;
+        transition: all 0.2s ease !important;
+        margin-bottom: 15px !important;
     }
     
-    .highlight-box {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border-radius: 10px;
-        padding: 20px;
-        text-align: center;
-        margin-bottom: 20px;
+    .btn-volver:hover {
+        background: #333333 !important;
+        border-color: #333333 !important;
+        color: #ffffff !important;
     }
-    
-    .metric-card {
-        background: #f8f9fa;
-        border-left: 4px solid #007bff;
-        padding: 15px;
-        margin-bottom: 15px;
-        border-radius: 5px;
-    }
-    
-    .metric-value {
-        font-size: 1.5em;
-        font-weight: bold;
-        color: #007bff;
-    }
-    
-    .alert-custom {
-        border-radius: 10px;
-        border: none;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
+
+     
 </style>
 
 <!-- primero se carga el topbar -->
@@ -170,7 +192,7 @@ $id_asistencia = $_GET['id'];
     
     if ($sql->num_rows == 0) {
         echo '<div class="alert alert-danger">No se encontró el registro de asistencia.</div>';
-        echo '<a href="inicio.php" class="btn btn-primary">Volver al listado</a>';
+        echo '<a href="inicio.php" class="btn-volver">Volver al listado</a>';
         exit;
     }
     
@@ -181,33 +203,28 @@ $id_asistencia = $_GET['id'];
     $iconoEstado = '';
     switch($datos->estado) {
         case 'Completa':
-            $claseEstado = 'estado-completa';
-            $iconoEstado = '<i class="fa-solid fa-check-circle"></i>';
+            $claseEstado = 'badge-estado-completa';
+            $iconoEstado = '<i class="fa-solid fa-check"></i>';
             break;
         case 'En curso':
-            $claseEstado = 'estado-curso';
+            $claseEstado = 'badge-estado-curso';
             $iconoEstado = '<i class="fa-solid fa-clock"></i>';
             break;
         case 'Tardanza':
-            $claseEstado = 'estado-tardanza';
+            $claseEstado = 'badge-estado-tardanza';
             $iconoEstado = '<i class="fa-solid fa-exclamation-triangle"></i>';
             break;
         case 'Salida temprana':
-            $claseEstado = 'estado-temprana';
+            $claseEstado = 'badge-estado-temprana';
             $iconoEstado = '<i class="fa-solid fa-arrow-left"></i>';
             break;
     }
     ?>
-
-    <!-- Encabezado -->
-    <div class="highlight-box">
-        <h3><i class="fa-solid fa-user-clock"></i> Detalle de Asistencia</h3>
-        <p class="mb-0">Registro ID: <?= $datos->id_asistencia ?> | <?= date('d/m/Y', strtotime($datos->fecha_asistencia)) ?></p>
-    </div>
+    
 
     <!-- Botones de navegación -->
     <div class="mb-3">
-        <a href="inicio.php" class="btn btn-secondary">
+        <a href="inicio.php" class="btn btn-volver">
             <i class="fa-solid fa-arrow-left"></i> Volver al Listado
         </a>
         
@@ -223,6 +240,7 @@ $id_asistencia = $_GET['id'];
         </a>
         <?php endif; ?>
     </div>
+
 
     <div class="row">
         <!-- Información del Empleado -->
@@ -264,7 +282,7 @@ $id_asistencia = $_GET['id'];
         <div class="col-lg-6">
             <div class="card detalle-card">
                 <div class="card-header bg-info text-white">
-                    <h5 class="mb-0"><i class="fa-solid fa-calendar-clock"></i> Horario Asignado</h5>
+                    <h5 class="mb-0"><i class="fa-solid fa-clock"></i> Horario Asignado</h5>
                 </div>
                 <div class="card-body">
                     <?php if($datos->turno): ?>
@@ -297,103 +315,62 @@ $id_asistencia = $_GET['id'];
         </div>
     </div>
 
+    <!-- Segunda Fila: Registro de Asistencia y Historial Reciente -->
     <div class="row">
         <!-- Registro de Asistencia -->
-        <div class="col-lg-8">
+        <div class="col-lg-6">
             <div class="card detalle-card">
                 <div class="card-header bg-success text-white">
                     <h5 class="mb-0"><i class="fa-solid fa-clock"></i> Registro de Asistencia</h5>
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="info-item">
-                                <span class="info-label">Fecha:</span>
-                                <span class="info-value"><?= date('d/m/Y', strtotime($datos->fecha_asistencia)) ?></span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Hora de Entrada:</span>
-                                <span class="info-value">
-                                    <?= date('H:i:s', strtotime($datos->entrada)) ?>
-                                    <?php if($datos->minutos_tardanza > 0): ?>
-                                        <br><small class="text-danger">
-                                            <i class="fa-solid fa-clock"></i> Tardanza: <?= $datos->minutos_tardanza ?> minutos
-                                        </small>
-                                    <?php endif; ?>
-                                </span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Hora de Salida:</span>
-                                <span class="info-value">
-                                    <?= $datos->salida ? date('H:i:s', strtotime($datos->salida)) : '<span class="text-warning">Aún en turno</span>' ?>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="info-item">
-                                <span class="info-label">Estado:</span>
-                                <span class="estado-badge <?= $claseEstado ?>">
-                                    <?= $iconoEstado ?> <?= $datos->estado ?>
-                                </span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Tiempo Trabajado:</span>
-                                <span class="info-value">
-                                    <?php
-                                    $horas = floor($datos->minutos_trabajados / 60);
-                                    $minutos = $datos->minutos_trabajados % 60;
-                                    echo $horas . 'h ' . $minutos . 'm';
-                                    ?>
-                                    <?= $datos->salida ? '' : ' <small class="text-muted">(en curso)</small>' ?>
-                                </span>
-                            </div>
-                        </div>
+                    <div class="info-item">
+                        <span class="info-label">Fecha:</span>
+                        <span class="info-value"><?= date('d/m/Y', strtotime($datos->fecha_asistencia)) ?></span>
                     </div>
+                    <div class="info-item">
+                        <span class="info-label">Hora de Entrada:</span>
+                        <span class="info-value">
+                            <?= date('H:i:s', strtotime($datos->entrada)) ?>
+                            <?php if($datos->minutos_tardanza > 0): ?>
+                                <br><small class="text-danger">
+                                    <i class="fa-solid fa-clock"></i> Tardanza: <?= $datos->minutos_tardanza ?> minutos
+                                </small>
+                            <?php endif; ?>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Hora de Salida:</span>
+                        <span class="info-value">
+                            <?= $datos->salida ? date('H:i:s', strtotime($datos->salida)) : '<span class="text-warning">Aún en turno</span>' ?>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Estado:</span>
+                        <span class="badge-modern <?= $claseEstado ?>">
+                            <?= $iconoEstado ?> <?= $datos->estado ?>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tiempo Trabajado:</span>
+                        <span class="info-value">
+                            <?php
+                            $horas = floor($datos->minutos_trabajados / 60);
+                            $minutos = $datos->minutos_trabajados % 60;
+                            echo $horas . 'h ' . $minutos . 'm';
+                            ?>
+                            <?= $datos->salida ? '' : ' <small class="text-muted">(en curso)</small>' ?>
+                        </span>
+                    </div>
+
                 </div>
             </div>
         </div>
 
-        <!-- Métricas -->
-        <div class="col-lg-4">
+        <!-- Historial reciente (últimos 5 registros del empleado) -->
+        <div class="col-lg-6">
             <div class="card detalle-card">
-                <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0"><i class="fa-solid fa-chart-bar"></i> Métricas</h5>
-                </div>
-                <div class="card-body">
-                    <?php if($datos->minutos_programados): ?>
-                    <div class="metric-card">
-                        <div class="metric-value">
-                            <?= round(($datos->minutos_trabajados / $datos->minutos_programados) * 100, 1) ?>%
-                        </div>
-                        <small>Cumplimiento de Jornada</small>
-                    </div>
-                    <?php endif; ?>
-                    
-                    <?php if($datos->minutos_tardanza > 0): ?>
-                    <div class="metric-card" style="border-left-color: #dc3545;">
-                        <div class="metric-value" style="color: #dc3545;">
-                            <?= $datos->minutos_tardanza ?>
-                        </div>
-                        <small>Minutos de Tardanza</small>
-                    </div>
-                    <?php endif; ?>
-                    
-                    <div class="metric-card" style="border-left-color: #28a745;">
-                        <div class="metric-value" style="color: #28a745;">
-                            <?= floor($datos->minutos_trabajados / 60) ?>h <?= $datos->minutos_trabajados % 60 ?>m
-                        </div>
-                        <small>Tiempo Total Trabajado</small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Historial reciente (últimos 5 registros del empleado) -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="card detalle-card">
-                <div class="card-header bg-secondary text-white">
+                <div class="card-header bg-success text-white">
                     <h5 class="mb-0"><i class="fa-solid fa-history"></i> Historial Reciente (Últimos 5 registros)</h5>
                 </div>
                 <div class="card-body">
@@ -444,9 +421,17 @@ $id_asistencia = $_GET['id'];
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <small class="badge <?= $hist->estado_simple == 'Completa' ? 'badge-success' : 'badge-warning' ?>">
-                                            <?= $hist->estado_simple ?>
-                                        </small>
+                                        <?php if($hist->estado_simple == 'Completa'): ?>
+                                            <span class="badge-modern badge-estado-completa">
+                                                <i class="fa-solid fa-check"></i>
+                                                <?= $hist->estado_simple ?>
+                                            </span>
+                                        <?php else: ?>
+                                            <span class="badge-modern badge-estado-curso">
+                                                <i class="fa-solid fa-clock"></i>
+                                                <?= $hist->estado_simple ?>
+                                            </span>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                                 <?php endwhile; ?>
@@ -463,6 +448,7 @@ $id_asistencia = $_GET['id'];
             </div>
         </div>
     </div>
+
 
     <!-- Verificar si hay justificaciones -->
     <?php

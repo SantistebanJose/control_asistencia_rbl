@@ -31,22 +31,43 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     color: var(--gray-dark);
   }
   
-  /* Badges de estado */
-  .badge-estado {
-    font-size: 0.75em;
-    padding: 0.35em 0.65em;
-    border-radius: 12px;
-    font-weight: 500;
-    border: none;
+  /* Badges modernos con íconos */
+  .badge-modern {
     display: inline-flex;
     align-items: center;
-    gap: 0.25em;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
   }
 
-  .badge-completa { background: var(--green-success); color: var(--white); }
-  .badge-curso { background: var(--orange-warning); color: var(--white); }
-  .badge-tardanza { background: var(--red-danger); color: var(--white); }
-  .badge-temprana { background: var(--gray-medium); color: var(--white); }
+  /* Badges de Estado */
+  .badge-estado-completa {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+  }
+
+  .badge-estado-curso {
+    background: #fff3e0;
+    color: #f57c00;
+    border: 1px solid #ffcc02;
+  }
+
+  .badge-estado-tardanza {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+
+  .badge-estado-temprana {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border: 1px solid #e1bee7;
+  }
   
   /* Horas trabajadas */
   .horas-trabajadas {
@@ -350,22 +371,27 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
             <td class="text-center">
               <?php
               $badgeClass = '';
+              $iconoEstado = '';
               switch($datos->estado) {
                 case 'Completa':
-                  $badgeClass = 'badge-completa';
+                  $badgeClass = 'badge-estado-completa';
+                  $iconoEstado = '<i class="fa-solid fa-check"></i>';
                   break;
                 case 'En curso':
-                  $badgeClass = 'badge-curso';
+                  $badgeClass = 'badge-estado-curso';
+                  $iconoEstado = '<i class="fa-solid fa-clock"></i>';
                   break;
                 case 'Tardanza':
-                  $badgeClass = 'badge-tardanza';
+                  $badgeClass = 'badge-estado-tardanza';
+                  $iconoEstado = '<i class="fa-solid fa-exclamation-triangle"></i>';
                   break;
                 case 'Salida temprana':
-                  $badgeClass = 'badge-temprana';
+                  $badgeClass = 'badge-estado-temprana';
+                  $iconoEstado = '<i class="fa-solid fa-arrow-left"></i>';
                   break;
               }
               ?>
-              <span class="badge-estado <?= $badgeClass ?>">
+              <span class="badge-modern <?= $badgeClass ?>">
                 <?= $iconoEstado ?> <?= $datos->estado ?>
               </span>
             </td>

@@ -7,8 +7,129 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 ?>
 
 <style>
-  ul li:nth-child(2).activo {
-    background: rgb(11, 150, 214) !important;
+  .form-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+
+  .form-section {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px 14px;
+    margin: 0;
+  }
+
+  .form-section h5 {
+    color:rgb(31, 35, 34);
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lbl-titulo {
+    color: #1F2322;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .form-body {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 10px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 12px;
+  }
+
+  .form-control-modern {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+  }
+
+  .form-control-modern:focus {
+    outline: none;
+    border-color:rgb(194, 199, 204);
+    box-shadow: 0 0 0 3px rgba(31, 121, 216, 0.1);
+  }
+
+  .form-control-modern:invalid {
+    border-color:rgb(163, 163, 163);
+  }
+
+  .form-text {
+    color: #6c757d;
+    margin-top: 2px;
+  }
+
+  .btn-formulario {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    border-radius: 4px;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+  .btn-formulario:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  .form-actions {
+    background: #f8f9fa;
+    padding: 20px 24px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .form-actions .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .form-actions .btn-group {
+      justify-content: center;
+    }
   }
 </style>
 
@@ -97,101 +218,141 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 <!-- inicio del contenido principal -->
 <div class="page-content">
 
-  <h4 class="text-center text-secondary">REGISTRO DE USUARIOS</h4>
   <?php 
   include_once('../controlador/controlador_registrar_usuario.php');
   ?>
 
-  <div class="row">
+  <div class="form-container">
+    <div class="form-section">
+      <h4 class="lbl-titulo">
+        Registro de Usuarios
+      </h4>
+    </div>
+    
     <form action="" method="POST" onsubmit="return validarFormulario()">
       
-      <!-- Información Personal -->
-      <div class="col-12 mb-3">
-        <h5 class="text-secondary border-bottom pb-2">Información Personal</h5>
+      <!-- Formulario en 2 columnas principales -->
+      <div class="form-body">
+        <div class="row">
+          <!-- Columna Izquierda -->
+          <div class="col-lg-6">
+            <!-- Información Personal -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-user"></i> Información Personal</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="txtnombre">Nombre <span class="required-field">*</span></label>
+                <input type="text" id="txtnombre" class="form-control-modern" name="txtnombre" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="txtapellido">Apellido <span class="required-field">*</span></label>
+                <input type="text" id="txtapellido" class="form-control-modern" name="txtapellido" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" class="form-control-modern" name="txtemail">
+                <div class="form-text">Opcional - Para recuperar contraseña</div>
+              </div>
+              
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="text" id="telefono" class="form-control-modern" name="txttelefono" maxlength="9" placeholder="9 dígitos">
+                <div class="form-text">Opcional - Solo números</div>
+              </div>
+            </div>
+
+            <!-- Relación con Empleado -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-link"></i> Relación con Empleado</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="empleado_select">Empleado</label>
+                <select id="empleado_select" class="form-control-modern" name="txtid_empleado">
+                  <option value="">Cargando empleados...</option>
+                </select>
+                <div class="form-text">Opcional - Vincular este usuario con un empleado existente</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha -->
+          <div class="col-lg-6">
+            <!-- Información de Acceso -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-key"></i> Información de Acceso</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="txtusuario">Nombre de Usuario <span class="required-field">*</span></label>
+                <input type="text" id="txtusuario" class="form-control-modern" name="txtusuario" required minlength="3">
+                <div class="form-text">Mínimo 3 caracteres</div>
+              </div>
+              
+              <div class="form-group">
+                <label for="txtrol">Rol <span class="required-field">*</span></label>
+                <select id="txtrol" class="form-control-modern" name="txtrol" required>
+                  <option value="">Seleccionar Rol</option>
+                  <option value="usuario">Usuario</option>
+                  <?php if($_SESSION['rol'] == 'admin'): ?>
+                    <option value="supervisor">Supervisor</option>
+                    <option value="admin">Administrador</option>
+                  <?php endif; ?>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="password">Contraseña <span class="required-field">*</span></label>
+                <input type="password" id="password" class="form-control-modern" name="txtpassword" required minlength="6">
+                <div class="form-text">Mínimo 6 caracteres</div>
+              </div>
+              
+              <div class="form-group">
+                <label for="confirmar_password">Confirmar Contraseña <span class="required-field">*</span></label>
+                <input type="password" id="confirmar_password" class="form-control-modern" name="txtconfirmar_password" required minlength="6">
+              </div>
+            </div>
+
+            <!-- Estado del Usuario -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-toggle-on"></i> Estado del Usuario</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="txtestado">Estado</label>
+                <select id="txtestado" class="form-control-modern" name="txtestado">
+                  <option value="1" selected>Activo</option>
+                  <option value="0">Inactivo</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <input type="text" placeholder="Nombre *" class="input input__text" name="txtnombre" required>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <input type="text" placeholder="Apellido *" class="input input__text" name="txtapellido" required>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <input type="email" id="email" placeholder="Email" class="input input__text" name="txtemail">
-        <small class="text-muted">Opcional - Para recuperar contraseña</small>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <input type="text" id="telefono" placeholder="Teléfono (9 dígitos)" class="input input__text" name="txttelefono" maxlength="9">
-        <small class="text-muted">Opcional - Solo números</small>
-      </div>
-
-      <!-- Relación con Empleado -->
-      <div class="col-12 mb-3 mt-4">
-        <h5 class="text-secondary border-bottom pb-2">Relación con Empleado</h5>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12">
-        <select id="empleado_select" class="input input__text" name="txtid_empleado">
-          <option value="">Cargando empleados...</option>
-        </select>
-        <small class="text-muted">Opcional - Vincular este usuario con un empleado existente</small>
-      </div>
-
-      <!-- Información de Acceso -->
-      <div class="col-12 mb-3 mt-4">
-        <h5 class="text-secondary border-bottom pb-2">Información de Acceso</h5>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <input type="text" placeholder="Nombre de Usuario *" class="input input__text" name="txtusuario" required minlength="3">
-        <small class="text-muted">Mínimo 3 caracteres</small>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <select class="input input__text" name="txtrol" required>
-          <option value="">Seleccionar Rol *</option>
-          <option value="usuario">Usuario</option>
-          <?php if($_SESSION['rol'] == 'admin'): ?>
-            <option value="supervisor">Supervisor</option>
-            <option value="admin">Administrador</option>
-          <?php endif; ?>
-        </select>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <input type="password" id="password" placeholder="Contraseña *" class="input input__text" name="txtpassword" required minlength="6">
-        <small class="text-muted">Mínimo 6 caracteres</small>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <input type="password" id="confirmar_password" placeholder="Confirmar Contraseña *" class="input input__text" name="txtconfirmar_password" required minlength="6">
-      </div>
-
-      <!-- Estado del Usuario -->
-      <div class="col-12 mb-3 mt-4">
-        <h5 class="text-secondary border-bottom pb-2">Estado del Usuario</h5>
-      </div>
-
-      <div class="fl-flex-label mb-4 px-2 col-12 col-md-6">
-        <select class="input input__text" name="txtestado">
-          <option value="1" selected>Activo</option>
-          <option value="0">Inactivo</option>
-        </select>
-      </div>
-
-      <!-- Campos obligatorios -->
-      <div class="col-12 mb-3">
-        <small class="text-muted">* Campos obligatorios</small>
-      </div>
-
-      <!-- Botones -->
-      <div class="text-right p-2 col-12">
-        <a href="usuario.php" class="btn btn-secondary btn-rounded">Cancelar</a>
-        <button type="reset" class="btn btn-warning btn-rounded">Limpiar</button>
-        <button type="submit" value="ok" name="btn-registrar" class="btn btn-primary btn-rounded">Guardar Usuario</button>
+      <!-- Acciones del Formulario -->
+      <div class="form-actions">
+        <div>
+          <small class="text-muted"><span class="required-field">*</span> Campos obligatorios</small>
+        </div>
+        <div class="btn-group">
+          <a href="usuario.php" class="btn-formulario">
+            <i class="fa-solid fa-times"></i> Cancelar
+          </a>
+          <button type="reset" class="btn-formulario">
+            <i class="fa-solid fa-eraser"></i> Limpiar
+          </button>
+          <button type="submit" value="ok" name="btn-registrar" class="btn-formulario">
+            <i class="fa-solid fa-save"></i> Guardar Usuario
+          </button>
+        </div>
       </div>
 
     </form>

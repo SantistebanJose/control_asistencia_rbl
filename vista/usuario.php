@@ -101,8 +101,8 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 
   /* Botón Agregar Usuario */
   .btn-agregar {
-    background: #000000 !important;
-    border: 1px solid #000000 !important;
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
     color: #ffffff !important;
     padding: 0.5rem 1rem !important;
     font-size: 0.875rem !important;
@@ -162,6 +162,57 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     border-color: #343a40 !important;
     box-shadow: none !important;
     outline: none !important;
+  }
+
+  /* Badges modernos con íconos */
+  .badge-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  /* Badges de Rol */
+  .badge-rol-admin {
+    background: #fce7f3;
+    color: #be185d;
+    border: 1px solid #f9a8d4;
+  }
+
+  .badge-rol-supervisor {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+  }
+
+  .badge-rol-usuario {
+    background: #fef3c7;
+    color: #d97706;
+    border: 1px solid #fcd34d;
+  }
+
+  /* Badges de Estado */
+  .badge-estado-activo {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+  }
+
+  .badge-estado-inactivo {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+
+  .badge-estado-bloqueado {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border: 1px solid #e1bee7;
   }
 </style>
 
@@ -296,13 +347,13 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
               <?php
               switch($datos->rol) {
                 case 'admin':
-                  echo '<span class="badge-rol badge-admin"><i class="fa-solid fa-crown"></i> Administrador</span>';
+                  echo '<span class="badge-modern badge-rol-admin"><i class="fa-solid fa-crown"></i> Administrador</span>';
                   break;
                 case 'supervisor':
-                  echo '<span class="badge-rol badge-supervisor"><i class="fa-solid fa-user-shield"></i> Supervisor</span>';
+                  echo '<span class="badge-modern badge-rol-supervisor"><i class="fa-solid fa-user-shield"></i> Supervisor</span>';
                   break;
                 default:
-                  echo '<span class="badge-rol badge-usuario"><i class="fa-solid fa-user"></i> Usuario</span>';
+                  echo '<span class="badge-modern badge-rol-usuario"><i class="fa-solid fa-user"></i> Usuario</span>';
               }
               ?>
             </td>
@@ -319,11 +370,11 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
             <td class="text-center">
               <?php 
               if ($datos->bloqueado == 1) {
-                echo '<span class="badge-estado badge-bloqueado"><i class="fa-solid fa-lock"></i> Bloqueado</span>';
+                echo '<span class="badge-modern badge-estado-bloqueado"><i class="fa-solid fa-lock"></i> Bloqueado</span>';
               } else {
                 echo $datos->estado == 1 ? 
-                  '<span class="badge-estado badge-activo"><i class="fa-solid fa-check"></i> Activo</span>' : 
-                  '<span class="badge-estado badge-inactivo"><i class="fa-solid fa-times"></i> Inactivo</span>';
+                  '<span class="badge-modern badge-estado-activo"><i class="fa-solid fa-check"></i> Activo</span>' : 
+                  '<span class="badge-modern badge-estado-inactivo"><i class="fa-solid fa-times"></i> Inactivo</span>';
               }
               
               if ($datos->intentos_fallidos > 0) {

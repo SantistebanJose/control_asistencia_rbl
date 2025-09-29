@@ -28,12 +28,6 @@ if (isset($_GET['action'])) {
 ?>
 
 <style>
-  /* Activo en sidebar específico para empleados */
-  ul li:nth-child(4).activo {
-    background: #007bff !important;
-    color: #ffffff !important;
-  }
-
   /* Tabla minimalista específica para empleados */
   .table {
     border: none;
@@ -107,8 +101,8 @@ if (isset($_GET['action'])) {
 
   /* Botón Agregar Empleado */
   .btn-agregar {
-    background: #000000 !important;
-    border: 1px solid #000000 !important;
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
     color: #ffffff !important;
     padding: 0.5rem 1rem !important;
     font-size: 0.875rem !important;
@@ -170,26 +164,38 @@ if (isset($_GET['action'])) {
     outline: none !important;
   }
 
-  /* Badges minimalistas */
-  .badge-rol, .badge-estado {
-    font-size: 0.75rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-weight: 400;
-    gap: 0.5rem;
-    background: #f5f5f5 !important;
-    color: #343a40 !important;
-    border: none;
+  /* Badges modernos con íconos */
+  .badge-modern {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
   }
 
-  .badge-admin::before { content: '👑'; margin-right: 0.25rem; }
-  .badge-supervisor::before { content: '👥'; margin-right: 0.25rem; }
-  .badge-usuario::before { content: '👤'; margin-right: 0.25rem; }
+  /* Badges de Cargo */
+  .badge-cargo {
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+  }
 
-  .badge-activo::before { content: '✓'; margin-right: 0.25rem; color: #28a745; }
-  .badge-inactivo::before { content: '✗'; margin-right: 0.25rem; color: #dc3545; }
+  /* Badges de Estado */
+  .badge-estado-activo {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+  }
+
+  .badge-estado-inactivo {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
 
   /* Tabla minimalista - exactamente como usuario.php */
   .table {
@@ -473,7 +479,8 @@ if (isset($_GET['action'])) {
               <?=$datos->dni?>
             </td>
             <td>
-              <span class="badge-rol badge-usuario">
+              <span class="badge-modern badge-cargo">
+                <i class="fa-solid fa-briefcase"></i>
                 <?=ucwords($datos->cargo_nombre ?: 'Sin cargo')?>
               </span>
             </td>
@@ -520,9 +527,15 @@ if (isset($_GET['action'])) {
             </td>
             <td class="text-center">
               <?php if ($datos->estado == 1): ?>
-                <span class="badge-estado badge-activo">Activo</span>
+                <span class="badge-modern badge-estado-activo">
+                  <i class="fa-solid fa-check"></i>
+                  Activo
+                </span>
               <?php else: ?>
-                <span class="badge-estado badge-inactivo">Inactivo</span>
+                <span class="badge-modern badge-estado-inactivo">
+                  <i class="fa-solid fa-times"></i>
+                  Inactivo
+                </span>
               <?php endif; ?>
             </td>
             <td class="text-center">

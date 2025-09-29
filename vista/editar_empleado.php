@@ -70,165 +70,138 @@ $horarios = $conexion->query("SELECT * FROM horario ORDER BY descripcion")->fetc
 ?>
 
 <style>
-  :root {
-    --rbl-primary: #FFC107;
-    --rbl-secondary: #424242;
-    --rbl-accent: #FF9800;
-    --rbl-success: #4CAF50;
-    --rbl-danger: #F44336;
-    --rbl-info: #2196F3;
-    --rbl-dark: #212529;
+  ul li:nth-child(2).activo{
+    background: rgb(11, 150, 214) !important;
   }
 
-  .page-title {
-    color: var(--rbl-secondary);
-    font-weight: 700;
-    font-size: 1.8rem;
-    margin-bottom: 2rem;
-    position: relative;
-    padding-bottom: 15px;
-  }
-
-  .page-title::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 4px;
-    background: linear-gradient(135deg, var(--rbl-primary), var(--rbl-accent));
-    border-radius: 2px;
-  }
-
-  .card-rbl {
-    border: none;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    border-left: 5px solid var(--rbl-primary);
+  /* Estilos modernos para el formulario de editar empleado */
+  .form-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
     overflow: hidden;
+    margin-bottom: 30px;
   }
 
-  .card-header-rbl {
-    background: linear-gradient(135deg, var(--rbl-secondary), var(--rbl-dark));
-    color: white;
-    padding: 1.5rem;
-    border-bottom: none;
+  .form-section {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px 14px;
+    margin: 0;
   }
 
-  .btn-rbl-primary {
-    background: linear-gradient(135deg, var(--rbl-primary), var(--rbl-accent));
-    border: none;
-    color: var(--rbl-dark);
+  .form-section h5 {
+    color: rgb(31, 35, 34);
     font-weight: 600;
-    border-radius: 10px;
-    padding: 12px 25px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+    font-size: 15px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .btn-rbl-primary:hover {
-    background: linear-gradient(135deg, var(--rbl-accent), #F57C00);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
-  }
-
-  .btn-rbl-secondary {
-    background: linear-gradient(135deg, var(--rbl-secondary), var(--rbl-dark));
-    border: none;
-    color: white;
-    border-radius: 10px;
-    padding: 12px 25px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(66, 66, 66, 0.3);
-  }
-
-  .btn-rbl-secondary:hover {
-    background: linear-gradient(135deg, var(--rbl-dark), #000);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(33, 37, 41, 0.4);
-  }
-
-  .btn-outline-secondary {
-    border: 2px solid #6c757d;
-    color: #6c757d;
-    border-radius: 10px;
-    padding: 10px 20px;
-    transition: all 0.3s ease;
-  }
-
-  .btn-outline-secondary:hover {
-    background: #6c757d;
-    color: white;
-    transform: translateY(-2px);
-  }
-
-  .form-control, .form-select {
-    border: 2px solid #e9ecef;
-    border-radius: 10px;
-    padding: 12px 15px;
-    transition: all 0.3s ease;
-  }
-
-  .form-control:focus, .form-select:focus {
-    border-color: var(--rbl-primary);
-    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
-  }
-
-  .form-label {
-    color: var(--rbl-secondary);
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-
-  .avatar-preview {
-    width: 120px;
-    height: 120px;
-    background: linear-gradient(135deg, var(--rbl-primary), var(--rbl-accent));
-    color: var(--rbl-dark);
-    border-radius: 20px;
+  .lbl-titulo {
+    color: #1F2322;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+    padding: 4px 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin: 0 auto 20px;
-    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);
+    gap: 8px;
   }
 
-  .section-title {
-    color: var(--rbl-secondary);
-    font-weight: 700;
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f8f9fa;
+  .form-body {
+    padding: 14px;
+    font-size: 14px;
   }
 
-  .section-title i {
-    margin-right: 10px;
+  .form-group {
+    margin-bottom: 10px;
   }
 
-  .action-buttons {
+  .form-group label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 12px;
+  }
+
+  .form-control-modern {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+  }
+
+  .form-control-modern:focus {
+    outline: none;
+    border-color: rgb(194, 199, 204);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  }
+
+  .form-control-modern:invalid {
+    border-color: #495057;
+  }
+
+  .form-text {
+    color: #6c757d;
+    margin-top: 2px;
+  }
+
+  .btn-formulario {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    border-radius: 4px;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+  .btn-formulario:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  .required-field {
+    color: #dc3545;
+  }
+
+  .form-actions {
     background: #f8f9fa;
-    padding: 2rem;
-    border-radius: 15px;
-    margin-top: 2rem;
-  }
-
-  .btn-group-custom {
-    gap: 15px;
+    padding: 20px 24px;
+    border-top: 1px solid #e9ecef;
     display: flex;
+    justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
-  .employee-info-card {
-    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-    border-radius: 15px;
-    padding: 1.5rem;
-    margin-bottom: 2rem;
+  .form-actions .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .form-actions .btn-group {
+      justify-content: center;
+    }
   }
 </style>
 
@@ -239,11 +212,6 @@ $horarios = $conexion->query("SELECT * FROM horario ORDER BY descripcion")->fetc
 
 <!-- inicio del contenido principal -->
 <div class="page-content">
-
-  <h4 class="text-center page-title">
-    <i class="fa-solid fa-user-edit me-3"></i>
-    EDITAR EMPLEADO - RBL CONSTRUCTORA
-  </h4>
 
   <?php if (isset($success)): ?>
     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -261,240 +229,198 @@ $horarios = $conexion->query("SELECT * FROM horario ORDER BY descripcion")->fetc
     </div>
   <?php endif; ?>
 
-  <div class="row justify-content-center">
-    <div class="col-lg-11">
-      <div class="card card-rbl">
-        <div class="card-header-rbl">
-          <h5 class="mb-0">
-            <i class="fa-solid fa-user-gear me-2"></i>
-            Información del Empleado
-          </h5>
-        </div>
-        <div class="card-body p-4">
-          
-          <!-- Avatar e información básica del empleado -->
-          <div class="employee-info-card text-center">
-            <div class="avatar-preview">
-              <?= strtoupper(substr($empleado->nombre, 0, 1) . substr($empleado->apellido, 0, 1)) ?>
+  <div class="form-container">
+    <div class="form-section">
+      <h4 class="lbl-titulo">
+        Editar Empleado
+      </h4>
+    </div>
+    
+    <form method="POST" action="">
+      
+
+      <!-- Formulario en 2 columnas principales -->
+      <div class="form-body">
+        <div class="row">
+          <!-- Columna Izquierda -->
+          <div class="col-lg-6">
+            <!-- Información Personal -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-user"></i> Información Personal</h5>
             </div>
-            <h5 class="text-muted mb-0">ID: <?= $empleado->id_empleado ?></h5>
-            <p class="text-muted small">Empleado desde: <?= date('d/m/Y', strtotime($empleado->fecha_nacimiento ?? 'now')) ?></p>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="nombre">Nombre <span class="required-field">*</span></label>
+                <input type="text" id="nombre" name="nombre" class="form-control-modern" 
+                       value="<?= htmlspecialchars($empleado->nombre) ?>" required
+                       placeholder="Ingrese el nombre">
+              </div>
+              
+              <div class="form-group">
+                <label for="apellido">Apellido <span class="required-field">*</span></label>
+                <input type="text" id="apellido" name="apellido" class="form-control-modern" 
+                       value="<?= htmlspecialchars($empleado->apellido) ?>" required
+                       placeholder="Ingrese el apellido">
+              </div>
+              
+              <div class="form-group">
+                <label for="dni">DNI <span class="required-field">*</span></label>
+                <input type="text" id="dni" name="dni" class="form-control-modern" 
+                       value="<?= htmlspecialchars($empleado->dni) ?>" required maxlength="8"
+                       placeholder="12345678">
+              </div>
+              
+              <div class="form-group">
+                <label for="genero">Género</label>
+                <select id="genero" name="genero" class="form-control-modern">
+                  <option value="">Seleccionar género</option>
+                  <option value="masculino" <?= $empleado->genero == 'masculino' ? 'selected' : '' ?>>Masculino</option>
+                  <option value="femenino" <?= $empleado->genero == 'femenino' ? 'selected' : '' ?>>Femenino</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="fecha_nacimiento">Fecha de Nacimiento</label>
+                <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" class="form-control-modern" 
+                       value="<?= $empleado->fecha_nacimiento ?>">
+              </div>
+            </div>
+
+            <!-- Información de Contacto -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-address-book"></i> Información de Contacto</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" class="form-control-modern" 
+                       value="<?= htmlspecialchars($empleado->correo) ?>"
+                       placeholder="ejemplo@correo.com">
+              </div>
+              
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="text" id="telefono" name="telefono" class="form-control-modern" 
+                       value="<?= htmlspecialchars($empleado->telefono) ?>"
+                       placeholder="987654321">
+              </div>
+              
+              <div class="form-group">
+                <label for="direccion">Dirección</label>
+                <textarea id="direccion" name="direccion" class="form-control-modern" rows="2" 
+                          placeholder="Dirección completa"><?= htmlspecialchars($empleado->direccion) ?></textarea>
+              </div>
+            </div>
           </div>
 
-          <form method="POST" action="">
-            <div class="row">
+          <!-- Columna Derecha -->
+          <div class="col-lg-6">
+            <!-- Información Laboral -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-briefcase"></i> Información Laboral</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="cargo">Cargo <span class="required-field">*</span></label>
+                <select id="cargo" name="cargo" class="form-control-modern" required>
+                  <option value="">Seleccionar cargo</option>
+                  <?php foreach($cargos as $cargo): ?>
+                    <option value="<?= $cargo['id_cargo'] ?>" 
+                            <?= $empleado->cargo == $cargo['id_cargo'] ? 'selected' : '' ?>>
+                      <?= ucwords($cargo['nombre']) ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
               
-              <!-- Información Personal -->
-              <div class="col-lg-6">
-                <h6 class="section-title">
-                  <i class="fa-solid fa-user text-primary"></i>Información Personal
-                </h6>
-                
-                <div class="mb-3">
-                  <label class="form-label">Nombre *</label>
-                  <input type="text" name="nombre" class="form-control" 
-                         value="<?= htmlspecialchars($empleado->nombre) ?>" required
-                         placeholder="Ingrese el nombre">
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label">Apellido *</label>
-                  <input type="text" name="apellido" class="form-control" 
-                         value="<?= htmlspecialchars($empleado->apellido) ?>" required
-                         placeholder="Ingrese el apellido">
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label">DNI *</label>
-                  <input type="text" name="dni" class="form-control" 
-                         value="<?= htmlspecialchars($empleado->dni) ?>" required maxlength="8"
-                         placeholder="12345678">
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label">Género</label>
-                  <select name="genero" class="form-select">
-                    <option value="">Seleccionar género</option>
-                    <option value="masculino" <?= $empleado->genero == 'masculino' ? 'selected' : '' ?>>
-                      <i class="fa-solid fa-mars"></i> Masculino
+              <div class="form-group">
+                <label for="id_horario">Horario de Trabajo</label>
+                <select id="id_horario" name="id_horario" class="form-control-modern">
+                  <option value="">Sin horario asignado</option>
+                  <?php foreach($horarios as $horario): ?>
+                    <option value="<?= $horario['id_horario'] ?>" 
+                            <?= $empleado->id_horario == $horario['id_horario'] ? 'selected' : '' ?>>
+                      <?= $horario['descripcion'] ?> 
+                      (<?= date('H:i', strtotime($horario['hora_entrada'])) ?> - 
+                       <?= date('H:i', strtotime($horario['hora_salida'])) ?>)
                     </option>
-                    <option value="femenino" <?= $empleado->genero == 'femenino' ? 'selected' : '' ?>>
-                      <i class="fa-solid fa-venus"></i> Femenino
-                    </option>
-                  </select>
-                </div>
-
-                <div class="mb-4">
-                  <label class="form-label">Fecha de Nacimiento</label>
-                  <input type="date" name="fecha_nacimiento" class="form-control" 
-                         value="<?= $empleado->fecha_nacimiento ?>">
-                </div>
-              </div>
-
-              <!-- Información Laboral y Contacto -->
-              <div class="col-lg-6">
-                <h6 class="section-title">
-                  <i class="fa-solid fa-briefcase text-success"></i>Información Laboral
-                </h6>
-
-                <div class="mb-3">
-                  <label class="form-label">Cargo *</label>
-                  <select name="cargo" class="form-select" required>
-                    <option value="">Seleccionar cargo</option>
-                    <?php foreach($cargos as $cargo): ?>
-                      <option value="<?= $cargo['id_cargo'] ?>" 
-                              <?= $empleado->cargo == $cargo['id_cargo'] ? 'selected' : '' ?>>
-                        <?= ucwords($cargo['nombre']) ?>
-                      </option>
-                    <?php endforeach; ?>
-                  </select>
-                </div>
-
-                <div class="mb-4">
-                  <label class="form-label">Horario de Trabajo</label>
-                  <select name="id_horario" class="form-select">
-                    <option value="">Sin horario asignado</option>
-                    <?php foreach($horarios as $horario): ?>
-                      <option value="<?= $horario['id_horario'] ?>" 
-                              <?= $empleado->id_horario == $horario['id_horario'] ? 'selected' : '' ?>>
-                        <?= $horario['descripcion'] ?> 
-                        (<?= date('H:i', strtotime($horario['hora_entrada'])) ?> - 
-                         <?= date('H:i', strtotime($horario['hora_salida'])) ?>)
-                      </option>
-                    <?php endforeach; ?>
-                  </select>
-                </div>
-
-                <h6 class="section-title">
-                  <i class="fa-solid fa-address-book text-info"></i>Información de Contacto
-                </h6>
-
-                <div class="mb-3">
-                  <label class="form-label">Correo Electrónico</label>
-                  <div class="input-group">
-                    <span class="input-group-text">
-                      <i class="fa-solid fa-envelope"></i>
-                    </span>
-                    <input type="email" name="correo" class="form-control" 
-                           value="<?= htmlspecialchars($empleado->correo) ?>"
-                           placeholder="ejemplo@correo.com">
-                  </div>
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label">Teléfono</label>
-                  <div class="input-group">
-                    <span class="input-group-text">
-                      <i class="fa-solid fa-phone"></i>
-                    </span>
-                    <input type="text" name="telefono" class="form-control" 
-                           value="<?= htmlspecialchars($empleado->telefono) ?>"
-                           placeholder="987654321">
-                  </div>
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label">Dirección</label>
-                  <div class="input-group">
-                    <span class="input-group-text">
-                      <i class="fa-solid fa-map-marker-alt"></i>
-                    </span>
-                    <textarea name="direccion" class="form-control" rows="3" 
-                              placeholder="Dirección completa"><?= htmlspecialchars($empleado->direccion) ?></textarea>
-                  </div>
-                </div>
+                  <?php endforeach; ?>
+                </select>
               </div>
             </div>
-
-            <!-- Botones de acción -->
-            <div class="action-buttons">
-              <div class="d-flex justify-content-between align-items-center flex-wrap">
-                <div class="mb-2 mb-md-0">
-                  <a href="empleado.php" class="btn btn-rbl-secondary">
-                    <i class="fa-solid fa-arrow-left me-2"></i>Volver al Listado
-                  </a>
-                </div>
-                
-                <div class="btn-group-custom">
-                  <button type="reset" class="btn btn-outline-secondary">
-                    <i class="fa-solid fa-undo me-2"></i>Restablecer
-                  </button>
-                  <button type="submit" class="btn btn-rbl-primary">
-                    <i class="fa-solid fa-save me-2"></i>Actualizar Empleado
-                  </button>
-                </div>
-              </div>
-            </div>
-          </form>
+          </div>
         </div>
       </div>
-    </div>
+
+      <!-- Acciones del Formulario -->
+      <div class="form-actions">
+        <div>
+          <small class="text-muted"><span class="required-field">*</span> Campos obligatorios</small>
+        </div>
+        <div class="btn-group">
+          <button type="submit" name="btn-actualizar-empleado" class="btn-formulario">
+            <i class="fa-solid fa-save"></i> Actualizar Empleado
+          </button>
+          
+          <a href="empleado.php" class="btn-formulario">
+            <i class="fa-solid fa-arrow-left"></i> Volver al Listado
+          </a>
+        </div>
+      </div>
+    </form>
   </div>
 
 </div>
 <!-- fin del contenido principal -->
 
 <script>
-// Validación en tiempo real del DNI
-document.querySelector('input[name="dni"]').addEventListener('input', function() {
-  this.value = this.value.replace(/[^0-9]/g, '');
-  if (this.value.length > 8) {
-    this.value = this.value.substring(0, 8);
-  }
-  
-  // Validación visual
-  if (this.value.length === 8) {
-    this.classList.add('is-valid');
-    this.classList.remove('is-invalid');
-  } else {
-    this.classList.add('is-invalid');
-    this.classList.remove('is-valid');
-  }
+document.addEventListener('DOMContentLoaded', function() {
+    // Validación en tiempo real del DNI
+    const dniField = document.getElementById('dni');
+    if (dniField) {
+        dniField.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 8) {
+                this.value = this.value.slice(0, 8);
+            }
+        });
+    }
+
+    // Validación del teléfono
+    const telefonoField = document.getElementById('telefono');
+    if (telefonoField) {
+        telefonoField.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 9) {
+                this.value = this.value.slice(0, 9);
+            }
+        });
+    }
+
+    // Validación del formulario antes de enviar
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const nombre = document.getElementById('nombre').value.trim();
+        const apellido = document.getElementById('apellido').value.trim();
+        const dni = document.getElementById('dni').value.trim();
+        const cargo = document.getElementById('cargo').value.trim();
+        
+        if (!nombre || !apellido || !dni || !cargo) {
+            e.preventDefault();
+            alert('Por favor complete todos los campos obligatorios');
+            return false;
+        }
+        
+        if (dni.length !== 8) {
+            e.preventDefault();
+            alert('El DNI debe tener 8 dígitos');
+            return false;
+        }
+    });
 });
-
-// Validación del teléfono
-document.querySelector('input[name="telefono"]').addEventListener('input', function() {
-  this.value = this.value.replace(/[^0-9]/g, '');
-  if (this.value.length > 9) {
-    this.value = this.value.substring(0, 9);
-  }
-});
-
-// Validación del email
-document.querySelector('input[name="correo"]').addEventListener('input', function() {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (this.value && emailRegex.test(this.value)) {
-    this.classList.add('is-valid');
-    this.classList.remove('is-invalid');
-  } else if (this.value) {
-    this.classList.add('is-invalid');
-    this.classList.remove('is-valid');
-  } else {
-    this.classList.remove('is-valid', 'is-invalid');
-  }
-});
-
-// Confirmación antes de enviar
-document.querySelector('form').addEventListener('submit', function(e) {
-  const confirmUpdate = confirm('¿Estás seguro de actualizar la información de este empleado?');
-  if (!confirmUpdate) {
-    e.preventDefault();
-  }
-});
-
-// Actualizar avatar cuando cambie el nombre
-function updateAvatar() {
-  const nombre = document.querySelector('input[name="nombre"]').value;
-  const apellido = document.querySelector('input[name="apellido"]').value;
-  const avatar = document.querySelector('.avatar-preview');
-  
-  if (nombre && apellido) {
-    avatar.textContent = (nombre.charAt(0) + apellido.charAt(0)).toUpperCase();
-  }
-}
-
-document.querySelector('input[name="nombre"]').addEventListener('input', updateAvatar);
-document.querySelector('input[name="apellido"]').addEventListener('input', updateAvatar);
 </script>
 
 <!-- por último se carga el footer -->

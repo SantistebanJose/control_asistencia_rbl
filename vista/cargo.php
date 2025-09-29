@@ -6,13 +6,8 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 ?>
 
 <style>
-  /* Activo en sidebar específico para cargos */
-  ul li:nth-child(4).activo {
-    background: #1F2322 !important;
-    color: #ffffff !important;
-  }
 
-  /* Tabla minimalista específica para cargos */
+  /* Tabla para cargos */
   .table {
     border: none;
     border-radius: 0;
@@ -387,6 +382,57 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     background: #1F2322 !important;
   }
 
+  /* Estilos  para el modal de edición */
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-label-modern {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 14px;
+  }
+
+  .form-control-modern {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+  }
+
+  .form-control-modern:focus {
+    outline: none;
+    border-color: rgb(194, 199, 204);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  }
+
+  .form-control-modern:invalid {
+    border-color: #495057;
+  }
+
+  .btn-formulario {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    border-radius: 4px;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .btn-formulario:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
 </style>
 
 <!-- primero se carga el topbar -->
@@ -633,10 +679,10 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
       <div class="modal-body-custom">
         <input type="hidden" id="id_cargo_editar" name="id_cargo">
         
-        <div class="mb-3">
-          <label for="nombre_cargo_editar" class="form-label">Nombre del Cargo <span class="text-danger">*</span></label>
+        <div class="form-group">
+          <label for="nombre_cargo_editar" class="form-label-modern">Nombre del Cargo <span class="required-field">*</span></label>
           <input type="text" 
-                 class="form-control" 
+                 class="form-control-modern" 
                  id="nombre_cargo_editar" 
                  name="nombre_cargo" 
                  required 
@@ -651,10 +697,10 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
       </div>
       
       <div class="modal-footer-custom">
-        <button type="button" class="btn btn-secondary" onclick="cerrarModal()">
+        <button type="button" class="btn-formulario" onclick="cerrarModal()">
           <i class="fa-solid fa-times"></i> Cancelar
         </button>
-        <button type="submit" name="actualizar_cargo" class="btn btn-primary">
+        <button type="submit" name="actualizar_cargo" class="btn-formulario">
           <i class="fa-solid fa-save"></i> Guardar Cambios
         </button>
       </div>

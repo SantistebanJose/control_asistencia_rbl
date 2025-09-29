@@ -39,6 +39,135 @@ include '../controlador/controlador_editar_usuario.php';
   ul li:nth-child(2).activo{
     background: rgb(11, 150, 214) !important;
   }
+
+  .form-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+
+  .form-section {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px 14px;
+    margin: 0;
+  }
+
+  .form-section h5 {
+    color: rgb(37, 35, 34);
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lbl-titulo {
+    color: #1F2322;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .form-body {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 10px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 12px;
+  }
+
+  .form-control-modern {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+  }
+
+  .form-control-modern:focus {
+    outline: none;
+    border-color: rgb(194, 199, 204);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  }
+
+  .form-control-modern:invalid {
+    border-color: #495057;
+  }
+
+  .form-text {
+    color: #6c757d;
+    margin-top: 2px;
+  }
+
+  .btn-formulario {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    border-radius: 4px;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+  .btn-formulario:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  .required-field {
+    color: #dc3545;
+  }
+
+  .form-actions {
+    background: #f8f9fa;
+    padding: 20px 24px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .form-actions .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .form-actions .btn-group {
+      justify-content: center;
+    }
+  }
 </style>
 
 <!-- primero se carga el topbar -->
@@ -49,181 +178,171 @@ include '../controlador/controlador_editar_usuario.php';
 <!-- inicio del contenido principal -->
 <div class="page-content">
 
-  <div class="row justify-content-center">
-    <div class="col-md-10">
-      <div class="card">
-        <div class="card-header bg-warning text-dark">
-          <h5 class="mb-0">
-            <i class="fa-solid fa-user-edit"></i> 
-            Editar Usuario - ID: <?=$usuario_data->id_usuario?>
-          </h5>
-        </div>
-        <div class="card-body">
-          
-          <form method="POST" id="formEditarUsuario">
-            <input type="hidden" name="id_usuario" value="<?=$id_usuario?>">
+  <div class="form-container">
+    <div class="form-section">
+      <h4 class="lbl-titulo">
+        Editar Usuario
+      </h4>
+    </div>
+    
+    <form method="POST" id="formEditarUsuario">
+      <input type="hidden" name="id_usuario" value="<?=$id_usuario?>">
+      
+      <!-- Formulario en 2 columnas principales -->
+      <div class="form-body">
+        <div class="row">
+          <!-- Columna Izquierda -->
+          <div class="col-lg-6">
+            <!-- Información Personal -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-user"></i> Información Personal</h5>
+            </div>
             
-            <div class="row">
-              <!-- Información Personal -->
-              <div class="col-md-6">
-                <div class="card mb-3">
-                  <div class="card-header bg-light">
-                    <h6 class="mb-0"><i class="fa-solid fa-user"></i> Información Personal</h6>
-                  </div>
-                  <div class="card-body">
-                    
-                    <div class="mb-3">
-                      <label for="txtnombre" class="form-label">Nombre: <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="txtnombre" id="txtnombre" 
-                             value="<?=htmlspecialchars($usuario_data->nombre)?>" required>
-                    </div>
-
-                    <div class="mb-3">
-                      <label for="txtapellido" class="form-label">Apellido: <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="txtapellido" id="txtapellido" 
-                             value="<?=htmlspecialchars($usuario_data->apellido)?>" required>
-                    </div>
-
-                    <div class="mb-3">
-                      <label for="txtemail" class="form-label">Email:</label>
-                      <input type="email" class="form-control" name="txtemail" id="txtemail" 
-                             value="<?=htmlspecialchars($usuario_data->email)?>" 
-                             placeholder="usuario@ejemplo.com">
-                    </div>
-
-                    <div class="mb-3">
-                      <label for="txttelefono" class="form-label">Teléfono:</label>
-                      <input type="tel" class="form-control" name="txttelefono" id="txttelefono" 
-                             value="<?=htmlspecialchars($usuario_data->telefono)?>" 
-                             placeholder="987654321" maxlength="9">
-                    </div>
-
-                  </div>
-                </div>
+            <div class="form-body">
+              <div class="form-group">
+                <label for="txtnombre">Nombre <span class="required-field">*</span></label>
+                <input type="text" id="txtnombre" class="form-control-modern" name="txtnombre" 
+                       value="<?=htmlspecialchars($usuario_data->nombre)?>" required>
               </div>
+              
+              <div class="form-group">
+                <label for="txtapellido">Apellido <span class="required-field">*</span></label>
+                <input type="text" id="txtapellido" class="form-control-modern" name="txtapellido" 
+                       value="<?=htmlspecialchars($usuario_data->apellido)?>" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="txtemail">Email</label>
+                <input type="email" id="txtemail" class="form-control-modern" name="txtemail" 
+                       value="<?=htmlspecialchars($usuario_data->email)?>" 
+                       placeholder="usuario@ejemplo.com">
+              </div>
+              
+              <div class="form-group">
+                <label for="txttelefono">Teléfono</label>
+                <input type="tel" id="txttelefono" class="form-control-modern" name="txttelefono" 
+                       value="<?=htmlspecialchars($usuario_data->telefono)?>" 
+                       placeholder="987654321" maxlength="9">
+              </div>
+            </div>
 
-              <!-- Configuración de Cuenta -->
-              <div class="col-md-6">
-                <div class="card mb-3">
-                  <div class="card-header bg-light">
-                    <h6 class="mb-0"><i class="fa-solid fa-cog"></i> Configuración de Cuenta</h6>
-                  </div>
-                  <div class="card-body">
-                    
-                    <div class="mb-3">
-                      <label for="txtusuario" class="form-label">Usuario: <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="txtusuario" id="txtusuario" 
-                             value="<?=htmlspecialchars($usuario_data->usuario)?>" required>
-                      <div class="form-text">Solo letras, números y guiones bajos</div>
-                    </div>
+            <!-- Información de Seguridad -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-shield-alt"></i> Información de Seguridad</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label>Intentos Fallidos</label>
+                <input type="text" class="form-control-modern" 
+                       value="<?=$usuario_data->intentos_fallidos?>" readonly>
+              </div>
+              
+              <div class="form-group">
+                <label>Estado de Bloqueo</label>
+                <input type="text" class="form-control-modern" 
+                       value="<?=$usuario_data->bloqueado == 1 ? 'Bloqueado' : 'Normal'?>" readonly>
+              </div>
+            </div>
+          </div>
 
-                    <?php if ($rol_actual == 'admin' || ($rol_actual == 'supervisor' && $usuario_data->rol == 'usuario')): ?>
-                    <div class="mb-3">
-                      <label for="txtrol" class="form-label">Rol: <span class="text-danger">*</span></label>
-                      <select class="form-control" name="txtrol" id="txtrol" required>
-                        <option value="">Seleccionar rol</option>
-                        <option value="usuario" <?=$usuario_data->rol == 'usuario' ? 'selected' : ''?>>Usuario</option>
-                        <?php if ($rol_actual == 'admin'): ?>
-                          <option value="supervisor" <?=$usuario_data->rol == 'supervisor' ? 'selected' : ''?>>Supervisor</option>
-                          <option value="admin" <?=$usuario_data->rol == 'admin' ? 'selected' : ''?>>Administrador</option>
-                        <?php endif; ?>
-                      </select>
-                    </div>
-                    <?php else: ?>
-                      <input type="hidden" name="txtrol" value="<?=$usuario_data->rol?>">
-                      <div class="mb-3">
-                        <label class="form-label">Rol:</label>
-                        <input type="text" class="form-control" value="<?=ucfirst($usuario_data->rol)?>" readonly>
-                        <div class="form-text">No tienes permisos para cambiar este rol</div>
-                      </div>
-                    <?php endif; ?>
-
-                    <div class="mb-3">
-                      <label for="txtestado" class="form-label">Estado:</label>
-                      <select class="form-control" name="txtestado" id="txtestado">
-                        <option value="1" <?=$usuario_data->estado == 1 ? 'selected' : ''?>>Activo</option>
-                        <option value="0" <?=$usuario_data->estado == 0 ? 'selected' : ''?>>Inactivo</option>
-                      </select>
-                    </div>
-
-                    <!-- Información de seguridad (solo lectura) -->
-                    <div class="mb-3">
-                      <label class="form-label">Intentos Fallidos:</label>
-                      <input type="text" class="form-control" 
-                             value="<?=$usuario_data->intentos_fallidos?>" readonly>
-                    </div>
-
-                    <div class="mb-3">
-                      <label class="form-label">Estado de Bloqueo:</label>
-                      <input type="text" class="form-control" 
-                             value="<?=$usuario_data->bloqueado == 1 ? 'Bloqueado' : 'Normal'?>" readonly>
-                    </div>
-
-                  </div>
+          <!-- Columna Derecha -->
+          <div class="col-lg-6">
+            <!-- Configuración de Cuenta -->
+            <div class="form-section">
+              <h5><i class="fa-solid fa-cog"></i> Configuración de Cuenta</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label for="txtusuario">Usuario <span class="required-field">*</span></label>
+                <input type="text" id="txtusuario" class="form-control-modern" name="txtusuario" 
+                       value="<?=htmlspecialchars($usuario_data->usuario)?>" required>
+                <div class="form-text">Solo letras, números y guiones bajos</div>
+              </div>
+              
+              <?php if ($rol_actual == 'admin' || ($rol_actual == 'supervisor' && $usuario_data->rol == 'usuario')): ?>
+              <div class="form-group">
+                <label for="txtrol">Rol <span class="required-field">*</span></label>
+                <select id="txtrol" class="form-control-modern" name="txtrol" required>
+                  <option value="">Seleccionar rol</option>
+                  <option value="usuario" <?=$usuario_data->rol == 'usuario' ? 'selected' : ''?>>Usuario</option>
+                  <?php if ($rol_actual == 'admin'): ?>
+                    <option value="supervisor" <?=$usuario_data->rol == 'supervisor' ? 'selected' : ''?>>Supervisor</option>
+                    <option value="admin" <?=$usuario_data->rol == 'admin' ? 'selected' : ''?>>Administrador</option>
+                  <?php endif; ?>
+                </select>
+              </div>
+              <?php else: ?>
+                <input type="hidden" name="txtrol" value="<?=$usuario_data->rol?>">
+                <div class="form-group">
+                  <label>Rol</label>
+                  <input type="text" class="form-control-modern" value="<?=ucfirst($usuario_data->rol)?>" readonly>
+                  <div class="form-text">No tienes permisos para cambiar este rol</div>
                 </div>
+              <?php endif; ?>
+              
+              <div class="form-group">
+                <label for="txtestado">Estado</label>
+                <select id="txtestado" class="form-control-modern" name="txtestado">
+                  <option value="1" <?=$usuario_data->estado == 1 ? 'selected' : ''?>>Activo</option>
+                  <option value="0" <?=$usuario_data->estado == 0 ? 'selected' : ''?>>Inactivo</option>
+                </select>
               </div>
             </div>
 
             <!-- Información de Fechas -->
-            <div class="row">
-              <div class="col-md-12">
-                <div class="card mb-3">
-                  <div class="card-header bg-light">
-                    <h6 class="mb-0"><i class="fa-solid fa-clock"></i> Información de Fechas</h6>
-                  </div>
-                  <div class="card-body">
-                    <div class="row">
-                      <div class="col-md-4">
-                        <label class="form-label">Fecha de Creación:</label>
-                        <input type="text" class="form-control" 
-                               value="<?=date('d/m/Y H:i', strtotime($usuario_data->fecha_creacion))?>" readonly>
-                      </div>
-                      <div class="col-md-4">
-                        <label class="form-label">Última Actualización:</label>
-                        <input type="text" class="form-control" 
-                               value="<?=date('d/m/Y H:i', strtotime($usuario_data->fecha_actualizacion))?>" readonly>
-                      </div>
-                      <div class="col-md-4">
-                        <label class="form-label">Último Acceso:</label>
-                        <input type="text" class="form-control" 
-                               value="<?=$usuario_data->ultimo_acceso ? date('d/m/Y H:i', strtotime($usuario_data->ultimo_acceso)) : 'Nunca'?>" readonly>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            <div class="form-section">
+              <h5><i class="fa-solid fa-clock"></i> Información de Fechas</h5>
+            </div>
+            
+            <div class="form-body">
+              <div class="form-group">
+                <label>Fecha de Creación</label>
+                <input type="text" class="form-control-modern" 
+                       value="<?=date('d/m/Y H:i', strtotime($usuario_data->fecha_creacion))?>" readonly>
+              </div>
+              
+              <div class="form-group">
+                <label>Última Actualización</label>
+                <input type="text" class="form-control-modern" 
+                       value="<?=date('d/m/Y H:i', strtotime($usuario_data->fecha_actualizacion))?>" readonly>
+              </div>
+              
+              <div class="form-group">
+                <label>Último Acceso</label>
+                <input type="text" class="form-control-modern" 
+                       value="<?=$usuario_data->ultimo_acceso ? date('d/m/Y H:i', strtotime($usuario_data->ultimo_acceso)) : 'Nunca'?>" readonly>
               </div>
             </div>
-
-            <!-- Botones de acción -->
-            <div class="row">
-              <div class="col-md-12">
-                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
-                  <button type="submit" name="btn-actualizar-usuario" class="btn btn-success me-md-2">
-                    <i class="fa-solid fa-save"></i> Actualizar Usuario
-                  </button>
-                  
-                 <!-- <a href="cambiar_password.php?id=<?=$id_usuario?>" class="btn btn-primary me-md-2">
-                    <i class="fa-solid fa-key"></i> Cambiar Contraseña
-                  </a> -->
-
-                  <?php if ($usuario_data->bloqueado == 1): ?>
-                    <a href="usuario.php?action=unlock&id=<?=$id_usuario?>" class="btn btn-info me-md-2" 
-                       onclick="return confirm('¿Desbloquear este usuario?')">
-                      <i class="fa-solid fa-unlock"></i> Desbloquear
-                    </a>
-                  <?php endif; ?>
-                  <a href="usuario.php" class="btn btn-secondary">
-                    <i class="fa-solid fa-arrow-left"></i> Volver al Listado
-                  </a>
-                </div>
-              </div>
-            </div>
-
-          </form>
-
+          </div>
         </div>
       </div>
-    </div>
+
+      <!-- Acciones del Formulario -->
+      <div class="form-actions">
+        <div>
+          <small class="text-muted"><span class="required-field">*</span> Campos obligatorios</small>
+        </div>
+        <div class="btn-group">
+          <button type="submit" name="btn-actualizar-usuario" class="btn-formulario">
+            <i class="fa-solid fa-save"></i> Actualizar Usuario
+          </button>
+          
+          <?php if ($usuario_data->bloqueado == 1): ?>
+            <a href="usuario.php?action=unlock&id=<?=$id_usuario?>" class="btn-formulario" 
+               onclick="return confirm('¿Desbloquear este usuario?')">
+              <i class="fa-solid fa-unlock"></i> Desbloquear
+            </a>
+          <?php endif; ?>
+          
+          <a href="usuario.php" class="btn-formulario">
+            <i class="fa-solid fa-arrow-left"></i> Volver al Listado
+          </a>
+        </div>
+      </div>
+
+    </form>
   </div>
 
 </div>
