@@ -6,7 +6,63 @@ require_once('../controlador/controlador_registrar_empleado.php');
 <!-- Incluye este <link> fuera de cualquier bloque CSS, en la sección <head> de tu HTML -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
 <style>
+  /* Layout específico para registro_empleado.php */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+  }
+
   .form-container {
     background: #ffffff;
     border-radius: 12px;
@@ -87,21 +143,60 @@ require_once('../controlador/controlador_registrar_empleado.php');
     margin-top: 2px;
   }
 
-  .btn-formulario {
+  /* Botones modernos consistentes con otras páginas */
+  .btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 44px;
+    min-height: 44px;
+    line-height: 1;
+  }
+
+  .btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-modern:active {
+    transform: translateY(0);
+  }
+
+  .btn-modern .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Botón Registrar */
+  .btn-registrar {
     background: #1F2322 !important;
     border: 1px solid #1F2322 !important;
-    border-radius: 4px;
     color: #ffffff !important;
-    padding: 0.5rem 1rem !important;
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    height: 36px !important;
-    transition: all 0.2s ease !important;
   }
-  .btn-formulario:hover {
+
+  .btn-registrar:hover {
     background: #333333 !important;
     border-color: #333333 !important;
     color: #ffffff !important;
+  }
+
+  /* Botón Volver */
+  .btn-volver {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #1F2322 !important;
+  }
+
+  .btn-volver:hover {
+    background: #f8f9fa !important;
+    color: #1F2322 !important;
   }
 
   .form-actions {
@@ -121,14 +216,45 @@ require_once('../controlador/controlador_registrar_empleado.php');
     flex-wrap: wrap;
   }
 
+  /* Responsive para botones */
   @media (max-width: 768px) {
     .form-actions {
       flex-direction: column;
+      gap: 15px;
       align-items: stretch;
     }
-    
-    .form-actions .btn-group {
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-modern {
+      width: 100%;
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .form-actions {
+      padding: 15px 20px;
+    }
+
+    .btn-group {
+      gap: 8px;
+    }
+
+    .btn-modern {
+      height: 40px;
+      min-height: 40px;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+    }
+
+    .btn-modern .material-icons {
+      font-size: 1rem;
     }
   }
 </style>
@@ -140,7 +266,6 @@ require_once('../controlador/controlador_registrar_empleado.php');
 
 <!-- inicio del contenido principal -->
 <div class="page-content">
-
   <!-- Mensajes de alerta -->
   <?php if ($mensaje_success): ?>
     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -289,12 +414,12 @@ require_once('../controlador/controlador_registrar_empleado.php');
           <small class="text-muted"><span class="required-field">*</span> Campos obligatorios</small>
         </div>
         <div class="btn-group">
-          <button type="submit" class="btn-formulario">
-            <i class="fa-solid fa-save"></i> Registrar Empleado
-          </button>
-          <a href="empleado.php" class="btn-formulario">
-            <i class="fa-solid fa-arrow-left"></i> Volver al Listado
+          <a href="empleado.php" class="btn-modern btn-volver">
+            <span class="material-icons">arrow_back</span> Volver al Listado
           </a>
+          <button type="submit" class="btn-modern btn-registrar">
+            <span class="material-icons">save</span> Registrar Empleado
+          </button>
         </div>
       </div>
 
@@ -307,36 +432,59 @@ require_once('../controlador/controlador_registrar_empleado.php');
 <script>
 $(document).ready(function() {
 
+    // Variable para controlar el timeout
+    let dniTimeout;
+    
     // Validación en tiempo real del DNI
     $('#dni').on('input', function() {
         let dni = $(this).val();
-        $(this).removeClass('is-invalid animate-shake');
-        $(this).siblings('.invalid-feedback').remove();
+        
+        // Limpiar timeout anterior
+        clearTimeout(dniTimeout);
+        
+        // Limpiar clases y mensajes anteriores
+        $(this).removeClass('is-invalid is-valid animate-shake');
+        $(this).siblings('.invalid-feedback, .valid-feedback').remove();
         
         if (dni.length === 8 && /^\d+$/.test(dni)) {
-            // Verificar si el DNI ya existe
-            $.ajax({
-                url: 'verificar_dni.php',
-                method: 'POST',
-                data: { dni: dni },
-                success: function(response) {
-                    if (response === 'existe') {
-                        $('#dni').addClass('is-invalid animate-shake');
-                        $('#dni').after('<div class="invalid-feedback"><i class="fa-solid fa-exclamation-triangle me-1"></i>Este DNI ya está registrado en el sistema</div>');
-                    } else {
-                        $('#dni').removeClass('is-invalid');
-                        $('#dni').siblings('.invalid-feedback').remove();
-                        $('#dni').addClass('is-valid');
-                        $('#dni').after('<div class="valid-feedback"><i class="fa-solid fa-check-circle me-1"></i>DNI disponible</div>');
+            // Esperar 500ms antes de hacer la consulta para evitar múltiples requests
+            dniTimeout = setTimeout(function() {
+                $.ajax({
+                    url: 'verificar_dni.php',
+                    method: 'POST',
+                    data: { dni: dni },
+                    success: function(response) {
+                        console.log('Respuesta del servidor:', response);
+                        
+                        // Limpiar mensajes anteriores antes de agregar nuevos
+                        $('#dni').siblings('.invalid-feedback, .valid-feedback').remove();
+                        
+                        if (response.trim() === 'existe') {
+                            $('#dni').addClass('is-invalid animate-shake');
+                            $('#dni').after('<div class="invalid-feedback"><i class="fa-solid fa-exclamation-triangle me-1"></i>Este DNI ya está registrado en el sistema</div>');
+                        } else if (response.trim() === 'disponible') {
+                            $('#dni').addClass('is-valid');
+                            $('#dni').after('<div class="valid-feedback"><i class="fa-solid fa-check-circle me-1"></i>DNI disponible</div>');
+                        } else {
+                            console.log('Respuesta inesperada:', response);
+                            $('#dni').addClass('is-invalid');
+                            $('#dni').after('<div class="invalid-feedback">Error al verificar DNI</div>');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.log('Error AJAX:', error);
+                        $('#dni').addClass('is-invalid');
+                        $('#dni').after('<div class="invalid-feedback">Error al verificar DNI</div>');
                     }
-                }
-            });
+                });
+            }, 500);
         } else if (dni.length > 0) {
             $('#dni').addClass('is-invalid');
             $('#dni').after('<div class="invalid-feedback">El DNI debe tener exactamente 8 dígitos</div>');
         } else {
-            $('#dni').removeClass('is-valid');
-            $('#dni').siblings('.valid-feedback').remove();
+            // Campo vacío - limpiar todo
+            $('#dni').removeClass('is-valid is-invalid');
+            $('#dni').siblings('.valid-feedback, .invalid-feedback').remove();
         }
     });
 

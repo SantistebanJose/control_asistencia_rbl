@@ -6,7 +6,63 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 }
 ?>
 
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
 <style>
+  /* Layout específico para registro_usuario.php */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+  }
+
   .form-container {
     background: #ffffff;
     border-radius: 12px;
@@ -87,18 +143,70 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     margin-top: 2px;
   }
 
-  .btn-formulario {
+  /* Botones modernos consistentes con otras páginas */
+  .btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 44px;
+    min-height: 44px;
+    line-height: 1;
+  }
+
+  .btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-modern:active {
+    transform: translateY(0);
+  }
+
+  .btn-modern .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Botón Cancelar */
+  .btn-cancelar {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #1F2322 !important;
+  }
+
+  .btn-cancelar:hover {
+    background: #f8f9fa !important;
+    color: #1F2322 !important;
+  }
+
+  /* Botón Limpiar */
+  .btn-limpiar {
+    background: #6c757d !important;
+    border: 1px solid #6c757d !important;
+    color: #ffffff !important;
+  }
+
+  .btn-limpiar:hover {
+    background: #5a6268 !important;
+    border-color: #5a6268 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botón Guardar */
+  .btn-guardar {
     background: #1F2322 !important;
     border: 1px solid #1F2322 !important;
-    border-radius: 4px;
     color: #ffffff !important;
-    padding: 0.5rem 1rem !important;
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    height: 36px !important;
-    transition: all 0.2s ease !important;
   }
-  .btn-formulario:hover {
+
+  .btn-guardar:hover {
     background: #333333 !important;
     border-color: #333333 !important;
     color: #ffffff !important;
@@ -121,14 +229,45 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     flex-wrap: wrap;
   }
 
+  /* Responsive para botones */
   @media (max-width: 768px) {
     .form-actions {
       flex-direction: column;
+      gap: 15px;
       align-items: stretch;
     }
-    
-    .form-actions .btn-group {
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-modern {
+      width: 100%;
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .form-actions {
+      padding: 15px 20px;
+    }
+
+    .btn-group {
+      gap: 8px;
+    }
+
+    .btn-modern {
+      height: 40px;
+      min-height: 40px;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+    }
+
+    .btn-modern .material-icons {
+      font-size: 1rem;
     }
   }
 </style>
@@ -188,20 +327,68 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   // Función para cargar empleados via AJAX
   function cargarEmpleados() {
     const select = document.getElementById('empleado_select');
+    const loading = document.getElementById('empleado-loading');
+    
     if (select) {
+      // Mostrar indicador de carga
+      if (loading) {
+        loading.style.display = 'block';
+      }
+      
       fetch('../controlador/obtener_empleados.php')
-        .then(response => response.json())
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Error en la respuesta del servidor: ' + response.status);
+          }
+          return response.json();
+        })
         .then(data => {
+          console.log('Datos recibidos:', data);
+          
+          // Ocultar indicador de carga
+          if (loading) {
+            loading.style.display = 'none';
+          }
+          
           select.innerHTML = '<option value="">Seleccionar empleado (opcional)</option>';
+          
+          if (data.error) {
+            console.error('Error del servidor:', data.error);
+            select.innerHTML = '<option value="">Error al cargar empleados</option>';
+            return;
+          }
+          
+          if (data.length === 0) {
+            select.innerHTML = '<option value="">No hay empleados disponibles</option>';
+            return;
+          }
+          
           data.forEach(empleado => {
             const option = document.createElement('option');
             option.value = empleado.id_empleado;
-            option.textContent = `${empleado.nombre} ${empleado.apellido} - ${empleado.cargo}`;
+            
+            if (empleado.tiene_usuario == 1) {
+              // Empleado con usuario - mostrar pero deshabilitado
+              option.textContent = `${empleado.nombre} ${empleado.apellido} - ${empleado.cargo} (Ya tiene usuario)`;
+              option.disabled = true;
+              option.style.color = '#999';
+            } else {
+              // Empleado sin usuario - disponible para selección
+              option.textContent = `${empleado.nombre} ${empleado.apellido} - ${empleado.cargo}`;
+            }
+            
             select.appendChild(option);
           });
         })
         .catch(error => {
           console.error('Error cargando empleados:', error);
+          
+          // Ocultar indicador de carga
+          if (loading) {
+            loading.style.display = 'none';
+          }
+          
+          select.innerHTML = '<option value="">Error al cargar empleados</option>';
         });
     }
   }
@@ -217,7 +404,6 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 
 <!-- inicio del contenido principal -->
 <div class="page-content">
-
   <?php 
   include_once('../controlador/controlador_registrar_usuario.php');
   ?>
@@ -277,6 +463,12 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
                   <option value="">Cargando empleados...</option>
                 </select>
                 <div class="form-text">Opcional - Vincular este usuario con un empleado existente</div>
+                <div class="form-text" style="color: #6c757d; font-size: 11px; margin-top: 2px;">
+                  <i class="fas fa-info-circle"></i> Los empleados con usuario aparecen deshabilitados
+                </div>
+                <div id="empleado-loading" style="display: none; color: #6c757d; font-size: 12px; margin-top: 5px;">
+                  <i class="fas fa-spinner fa-spin"></i> Cargando empleados...
+                </div>
               </div>
             </div>
           </div>
@@ -343,14 +535,14 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
           <small class="text-muted"><span class="required-field">*</span> Campos obligatorios</small>
         </div>
         <div class="btn-group">
-          <a href="usuario.php" class="btn-formulario">
-            <i class="fa-solid fa-times"></i> Cancelar
+          <a href="usuario.php" class="btn-modern btn-cancelar">
+            <span class="material-icons">close</span> Cancelar
           </a>
-          <button type="reset" class="btn-formulario">
-            <i class="fa-solid fa-eraser"></i> Limpiar
+          <button type="reset" class="btn-modern btn-limpiar">
+            <span class="material-icons">clear</span> Limpiar
           </button>
-          <button type="submit" value="ok" name="btn-registrar" class="btn-formulario">
-            <i class="fa-solid fa-save"></i> Guardar Usuario
+          <button type="submit" value="ok" name="btn-registrar" class="btn-modern btn-guardar">
+            <span class="material-icons">save</span> Guardar Usuario
           </button>
         </div>
       </div>

@@ -1,157 +1,299 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencia - RBL</title>
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <head lang="es">
-        <meta charset="utf-8">
-        <meta content="width=device-width, initial-scale=1, user-scalable=no" name="viewport">
-        <meta content="ie=edge" http-equiv="x-ua-compatible">
-        <title></title>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 260px;
+            height: 81px;
+            background: #ffffff;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 30px;
+            z-index: 1000;
+            transition: left 0.3s ease;
+        }
+
+        .top-bar.sidebar-collapsed {
+            left: 60px;
+        }
 
 
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
 
-        <link href="https://tresplazas.com/web/img/big_punto_de_venta.png" rel="shortcut icon">
-        <link href="../public/app/publico/css/lib/font-awesome/font-awesome.min.css" rel="stylesheet">
-        <link href="../public/bootstrap5/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1F2322;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
 
-        <link rel="stylesheet" href="../public/app/publico/css/lib/lobipanel/lobipanel.min.css">
-        <link rel="stylesheet" href="../public/app/publico/css/separate/vendor/lobipanel.min.css">
-        <link rel="stylesheet" href="../public/app/publico/css/lib/jqueryui/jquery-ui.min.css">
-        <link rel="stylesheet" href="../public/app/publico/css/separate/pages/widgets.min.css">
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
 
-        <!-- font awesome -->
-        <link rel="stylesheet" href="../public/fontawesome/css/all.min.css">
-        <link rel="stylesheet" href="../public/fontawesome/css/fontawesome.min.css">
-        <script src="https://kit.fontawesome.com/2f65e57719.js" crossorigin="anonymous"></script>
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+            line-height: 1.1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-        <!-- datatables -->
-        <link rel="stylesheet" href="../public/app/publico/css/lib/datatables-net/datatables.min.css">
-        <link rel="stylesheet" href="../public/app/publico/css/separate/vendor/datatables-net.min.css">
+        .user-role {
+            font-size: 12px;
+            color: #6c757d;
+            margin: 0;
+            line-height: 1.1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-        <link href="../public/app/publico/css/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
-        <link href="../public/app/publico/css/main.css" rel="stylesheet">
-        <link href="../public/app/publico/css/mis_estilos/estilos.css" rel="stylesheet">
+        .user-dropdown {
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 4px;
+            transition: color 0.3s ease;
+        }
 
-        <!-- form -->
-        <link rel="stylesheet" type="text/css" href="../public/app/publico/css/lib/jquery-flex-label/jquery.flex.label.css"> <!-- Original -->
+        .user-dropdown:hover {
+            color: #1F2322;
+        }
 
-        <!-- mis estilos -->
-        <link href="../public/principal/css/estilos.css" rel="stylesheet">
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-width: 200px;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
 
-        <!-- pNotify -->
-        <link href="../public/pnotify/css/pnotify.css" rel="stylesheet" />
-        <link href="../public/pnotify/css/pnotify.buttons.css" rel="stylesheet" />
-        <link href="../public/pnotify/css/custom.min.css" rel="stylesheet" />
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
 
-        <!-- google fonts -->
-        <link href="https://fonts.gstatic.com" rel="preconnect">
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: #495057;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            border-bottom: 1px solid #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+        }
 
-        <!-- pnotify -->
-        <script src="../public/pnotify/js/jquery.min.js">
-        </script>
-        <script src="../public/pnotify/js/pnotify.js">
-        </script>
-        <script src="../public/pnotify/js/pnotify.buttons.js">
-        </script>
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
 
-        <!-- alpine js -->
-        <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
 
-        <!-- chart js -->
-        <script src="../public/chart/chart.js"></script>
+        .dropdown-item .material-icons {
+            margin-right: 12px;
+            width: 16px;
+            text-align: center;
+            font-size: 18px;
+        }
 
-        <style>
-            .site-header {
-                background: #ffffff;
-            }
+        .dropdown-item.logout {
+            color: #dc3545;
+        }
 
-            .site-header-content h6 {
-                color: #2c3e50 !important;
-                font-weight: 600;
-            }
+        .dropdown-item.logout:hover {
+            background-color: #f8d7da;
+        }
 
-            .dropdown-menu {
-                border-radius: 5px;
-            }
+        .dropdown-item.logout .material-icons {
+            color: #dc3545;
+        }
 
-            .dropdown-item:hover {
-                background-color: transparent !important;
-                color: #f1c40f !important;
-            }
 
-            .dropdown-item:hover .font-icon {
-                color: #f1c40f;
-            }
+         /* Responsive */
+         @media (max-width: 768px) {
+             .top-bar {
+                 left: 60px;
+                 right: 0;
+                 height: 70px;
+                 padding: 0 15px;
+             }
+             
+             
+             .user-profile {
+                 padding: 6px 12px;
+                 gap: 8px;
+             }
+             
+             .user-avatar {
+                 width: 35px;
+                 height: 35px;
+                 font-size: 11px;
+             }
+             
+             .user-name {
+                 font-size: 13px;
+             }
+             
+             .user-role {
+                 font-size: 11px;
+             }
+             
+             .dropdown-menu {
+                 min-width: 180px;
+                 right: -10px;
+             }
+         }
 
-            .page-content {
-                margin-top: 70px;
-            }
-
-            @media screen and (max-width:1056px) {
-                .page-content {
-                    padding: 15px !important;
-                }
-            }
-
+         @media (max-width: 576px) {
+             .top-bar {
+                 height: 60px;
+                 padding: 0 10px;
+             }
+             
+             .user-profile {
+                 gap: 6px;
+                 padding: 4px 8px;
+             }
+             
+             .user-avatar {
+                 width: 30px;
+                 height: 30px;
+                 font-size: 10px;
+             }
+             
+             .user-name {
+                 font-size: 12px;
+             }
+             
+             .user-role {
+                 font-size: 10px;
+             }
+             
+             .dropdown-menu {
+                 min-width: 160px;
+                 right: -15px;
+             }
+         }
         </style>
-    </head>
 </head>
-
-<body class="with-side-menu">
-    <div id="app">
-        <header class="site-header">
-            <div class="container-fluid" style="padding-left: 40px;">
-
-                <button id="show-hide-sidebar-toggle" class="show-hide-sidebar">
-                    <span>toggle menu</span>
-                </button>
-
-                <button class="hamburger hamburger--htla">
-                    <span>toggle menu</span>
-                </button>
-                <div class="site-header-content">
-                    <div class="site-header-content-in">
-                        <div class="site-header-shown">
-
-                            <div class="dropdown dropdown-notification">
-                                <h6 class="text-light mt-2">
-                                    <?php echo "Hola, " . ucfirst($_SESSION['nombre']); ?>
-                                </h6>
-                            </div>
-
-                            <div class="dropdown user-menu">
-                                <button class="dropdown-toggle" id="dd-user-menu" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <img src="../public/app/publico/img/user.svg" alt="">
-                                </button>
-                                <div class="dropdown-menu dropdown-menu-right pt-0" aria-labelledby="dd-user-menu">
-
-                                    <h5 class="p-2 text-center bg-primary">
-                                        <?php $_SESSION['nombre'] . " " . $_SESSION['apellido']  ?>
-                                    </h5> <a class="dropdown-item" href="perfil.php"><span class="font-icon glyphicon glyphicon-user"></span>Perfil</a>
-                                    <a class="dropdown-item" href=""><span class="font-icon glyphicon glyphicon-lock"></span>Cambiar contraseña</a>
-
-                                    <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="../controlador/controlador_cerrar_sesion.php">
-                                        <span class="font-icon glyphicon glyphicon-log-out"></span>salir
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <!--.site-header-shown-->
-                        <div class="mobile-menu-right-overlay"></div>
-                        <div class="site-header-collapsed">
-
-                        </div>
-                        <!--.site-header-collapsed-->
-                    </div>
-                    <!--site-header-content-in-->
-                </div>
-                <!--.site-header-content-->
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="user-profile">
+            <div class="user-avatar">
+                <?php 
+                $nombre = $_SESSION['nombre'] ?? 'U';
+                $apellido = $_SESSION['apellido'] ?? '';
+                echo strtoupper(substr($nombre, 0, 1) . substr($apellido, 0, 1));
+                ?>
             </div>
-            <!--.container-fluid-->
-        </header>
-
-        <div class="mobile-menu-left-overlay">
+            <div class="user-info">
+                <p class="user-name"><?php echo ($_SESSION['nombre'] ?? 'Usuario') . ' ' . ($_SESSION['apellido'] ?? ''); ?></p>
+                <p class="user-role"><?php echo $_SESSION['rol'] ?? 'Usuario'; ?></p>
+            </div>
+            <button class="user-dropdown" id="userDropdown">
+                <span class="material-icons">keyboard_arrow_down</span>
+            </button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a href="perfil.php" class="dropdown-item">
+                    <span class="material-icons">person</span>
+                    Mi Cuenta
+                </a>
+                <a href="../controlador/controlador_cerrar_sesion.php" class="dropdown-item logout">
+                    <span class="material-icons">logout</span>
+                    Cerrar Sesión
+                </a>
+            </div>
         </div>
+    </div>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Funcionalidad del dropdown del usuario
+            const userDropdown = document.getElementById('userDropdown');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            
+            if (userDropdown && dropdownMenu) {
+                // Toggle dropdown
+                userDropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    dropdownMenu.classList.toggle('show');
+                });
+                
+                // Cerrar dropdown al hacer clic fuera
+                document.addEventListener('click', function(e) {
+                    if (!userDropdown.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                        dropdownMenu.classList.remove('show');
+                    }
+                });
+                
+                // Cerrar dropdown al hacer clic en un item
+                const dropdownItems = dropdownMenu.querySelectorAll('.dropdown-item');
+                dropdownItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        dropdownMenu.classList.remove('show');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

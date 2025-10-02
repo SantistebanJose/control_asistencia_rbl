@@ -4,10 +4,12 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   header('location:login/login.php');
   exit;
 }
+?>
 
 <!-- Google Material Icons -->
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
+<?php
 include '../modelo/conexion.php';
 
 // Incluir funciones del controlador para obtener datos
@@ -29,111 +31,237 @@ $estadisticas = obtenerEstadisticas($conexion);
 ?>
 
 <style>
-  /* Activo en sidebar específico para proyectos */
-  ul li:nth-child(5).activo {
-    background: #1F2322 !important;
-    color: #ffffff !important;
+  /* Layout específico para proyectos.php */
+  .toolbar-section {
+    background: transparent;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
   }
 
-  /* Tabla minimalista específica para proyectos */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  /* Grid responsivo para estadísticas */
+  .stats-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 1.5rem !important;
+  }
+
+  .stats-card {
+    flex: 1 !important;
+    min-width: 0 !important;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+
+  .stats-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .stats-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .stats-number.primary {
+    color: #007bff;
+  }
+
+  .stats-number.success {
+    color: #28a745;
+  }
+
+  .stats-number.warning {
+    color: #ffc107;
+  }
+
+  .stats-number.danger {
+    color: #dc3545;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+    
+    .stats-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      gap: 1rem !important;
+    }
+    
+    .stats-card {
+      flex: 0 0 calc(50% - 0.5rem) !important;
+      padding: 1rem;
+      min-height: 100px;
+    }
+    
+    .stats-number {
+      font-size: 2rem;
+    }
+    
+    .stats-label {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+    
+    .stats-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      gap: 0.5rem !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    
+    .stats-card {
+      flex: 0 0 120px !important;
+      padding: 0.75rem;
+      min-height: 80px;
+      min-width: 120px;
+    }
+    
+    .stats-number {
+      font-size: 1.2rem;
+    }
+    
+    .stats-label {
+      font-size: 0.7rem;
+    }
+  }
+
+  /* Tablas Responsivas */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+  }
+
+  .table-responsive table {
+    margin-bottom: 0;
+    width: 100%;
+    min-width: 600px;
+  }
+
+  /* Tabla minimalista */
   .table {
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
+    border-collapse: collapse;
+    width: 100%;
+    background: #ffffff;
   }
 
   .table thead th {
     background: #ffffff;
     border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
     font-size: 0.875rem;
     letter-spacing: 0.5px;
-    text-align: left;
     padding: 0.75rem;
     color: rgb(0, 0, 0);
     font-weight: 600;
-    border-right: 1px solid #dee2e6;
   }
 
   .table thead th:last-child {
     border-right: none;
   }
 
-  .table thead th:not(.text-center):not(.text-right) {
-    text-align: left !important;
-  }
-
-  .table tbody td {
-    border-top: 1px solid #e9ecef;
-    padding: 0.75rem;
-    vertical-align: middle;
-    font-size: 0.875rem;
-    color: #343a40;
-    border-right: 1px solid #e9ecef;
-  }
-
-  .table tbody td:last-child {
-    border-right: none;
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: #ffffff;
   }
 
   .table tbody tr:hover {
     background-color: #f8f9fa;
   }
 
-  /* Título de página minimalista */
-  .page-title {
+  .table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #e9ecef;
     color: #343a40;
-    font-weight: 400;
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-
-  /* Estadísticas minimalistas */
-  .stats-card {
-    background: #ffffff;
-    border: 1px solid #e9ecef;
-    border-radius: 8px;
-    padding: 1.5rem;
-    text-align: left;
-    box-shadow: none;
-    transition: none;
-  }
-
-  .stats-number {
-    font-size: 2.5rem;
-    font-weight: 300;
-    margin-bottom: 0.5rem;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-
-  .stats-number.primary {
-    color: #1F2322 !important;
-    background: transparent !important;
-  }
-
-  .stats-number.success {
-    color: #28a745 !important;
-    background: transparent !important;
-  }
-
-  .stats-number.warning {
-    color: #ffc107 !important;
-    background: transparent !important;
-  }
-
-  .stats-number.danger {
-    color: #dc3545 !important;
-    background: transparent !important;
-  }
-
-  .stats-label {
-    color: #6c757d;
     font-size: 0.875rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin: 0;
+    font-weight: 400;
+    vertical-align: middle;
   }
+
+  .table tbody td:last-child {
+    border-right: none;
+  }
+
+
 
   /* Botones minimalistas */
   .btn-agregar {
@@ -268,31 +396,23 @@ $estadisticas = obtenerEstadisticas($conexion);
   }
   ?>
 
-  <!-- Estadísticas Rápidas -->
-  <div class="row mb-4">
-    <div class="col-lg-3 col-md-6 mb-3">
-      <div class="stats-card">
-        <div class="stats-number primary"><?= $estadisticas['proyectos_activos'] ?></div>
-        <div class="stats-label">Proyectos Activos</div>
-      </div>
+  <!-- Sección de Estadísticas -->
+  <div class="stats-grid">
+    <div class="stats-card">
+      <div class="stats-label">Proyectos Activos</div>
+      <div class="stats-number primary"><?= $estadisticas['proyectos_activos'] ?></div>
     </div>
-    <div class="col-lg-3 col-md-6 mb-3">
-      <div class="stats-card">
-        <div class="stats-number success"><?= $estadisticas['empleados_activos'] ?></div>
-        <div class="stats-label">Empleados Activos</div>
-      </div>
+    <div class="stats-card">
+      <div class="stats-label">Empleados Activos</div>
+      <div class="stats-number success"><?= $estadisticas['empleados_activos'] ?></div>
     </div>
-    <div class="col-lg-3 col-md-6 mb-3">
-      <div class="stats-card">
-        <div class="stats-number warning"><?= $estadisticas['contratos_activos'] ?></div>
-        <div class="stats-label">Asignaciones Activas</div>
-      </div>
+    <div class="stats-card">
+      <div class="stats-label">Asignaciones Activas</div>
+      <div class="stats-number warning"><?= $estadisticas['contratos_activos'] ?></div>
     </div>
-    <div class="col-lg-3 col-md-6 mb-3">
-      <div class="stats-card">
-        <div class="stats-number danger"><?= $estadisticas['empleados_disponibles'] ?></div>
-        <div class="stats-label">Personal Disponible</div>
-      </div>
+    <div class="stats-card">
+      <div class="stats-label">Personal Disponible</div>
+      <div class="stats-number danger"><?= $estadisticas['empleados_disponibles'] ?></div>
     </div>
   </div>
 

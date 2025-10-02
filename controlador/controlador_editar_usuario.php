@@ -46,6 +46,7 @@ if (isset($_POST['btn-actualizar-usuario'])) {
         $errores[] = "El rol es obligatorio";
     }
     
+    
     // Validar permisos para cambiar roles
     if (!empty($rol)) {
         if ($rol_actual == 'supervisor' && $rol != 'usuario') {

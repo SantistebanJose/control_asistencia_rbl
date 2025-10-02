@@ -41,6 +41,238 @@ if (isset($_POST['btn-actualizar'])) {
 ?>
 
 <style>
+  /* Layout específico para acerca.php */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  /* Mejoras en la distribución */
+  .page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+
+  .content-section {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 1.25rem 1.5rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-content {
+    padding: 1.5rem;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  /* Desktop - 4 columnas horizontales */
+  @media (min-width: 769px) {
+    .row {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 1rem !important;
+    }
+    
+    .row .col-md-3 {
+      flex: 0 0 25% !important;
+      max-width: 25% !important;
+      width: 25% !important;
+      padding: 0 0.5rem !important;
+    }
+    
+    .stats-card {
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      height: auto;
+    }
+    
+    .stats-number {
+      font-size: 3rem;
+    }
+    
+    .stats-label {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+
+    .section-header {
+      padding: 1rem 1.25rem;
+    }
+
+    .section-content {
+      padding: 1.25rem;
+    }
+    
+    /* Tarjetas responsivas - 2x2 en tablet */
+    .row .col-md-3 {
+      flex: 0 0 50%;
+      max-width: 50%;
+      margin-bottom: 1rem;
+    }
+    
+    .stats-card {
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      height: auto;
+      min-height: 80px;
+    }
+    
+    .stats-number {
+      font-size: 2rem;
+    }
+    
+    .stats-label {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+    .page-header {
+      margin-bottom: 1rem;
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+
+    .section-header {
+      padding: 0.875rem 1rem;
+    }
+
+    .section-content {
+      padding: 1rem;
+    }
+    
+    /* Tarjetas responsivas - 1x4 en móvil */
+    .row .col-md-3 {
+      flex: 0 0 100%;
+      max-width: 100%;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stats-card {
+      padding: 0.6rem;
+      margin-bottom: 0.5rem;
+      min-height: 70px;
+    }
+    
+    .stats-number {
+      font-size: 1.5rem;
+    }
+    
+    .stats-label {
+      font-size: 0.75rem;
+    }
+
+    .stats-card {
+      padding: 0.5rem;
+      min-height: 60px;
+    }
+  }
+
+  /* Tablas Responsivas */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+  }
+
+  .table-responsive table {
+    margin-bottom: 0;
+    width: 100%;
+    min-width: 500px;
+  }
+
+  /* Ocultar columnas menos importantes en móvil */
+  @media (max-width: 768px) {
+    .table th:nth-child(3),
+    .table td:nth-child(3),
+    .table th:nth-child(4),
+    .table td:nth-child(4) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .table th:nth-child(2),
+    .table td:nth-child(2),
+    .table th:nth-child(5),
+    .table td:nth-child(5) {
+      display: none;
+    }
+  }
+
   /* Activo en sidebar específico para acerca */
   ul li:nth-child(6).activo {
     background: #1F2322 !important;
@@ -375,27 +607,135 @@ if (isset($_POST['btn-actualizar'])) {
   .view-mode.hidden {
     display: none;
   }
+
+  /* Estilos para campos de entrada en tarjetas */
+  .info-card-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #ffffff;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    margin-top: 0.25rem;
+  }
+
+  .info-card-input:focus {
+    outline: none;
+    border-color: #1F2322;
+    box-shadow: 0 0 0 2px rgba(31, 35, 34, 0.1);
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e9ecef;
+  }
 </style>
 
 <script>
-  function toggleEditMode() {
-    const viewMode = document.getElementById('view-mode');
-    const editMode = document.getElementById('edit-mode');
-    const btnEdit = document.getElementById('btn-edit');
+  // Función para activar modo edición
+  function activarEdicion() {
+    // Ocultar textos y mostrar campos de entrada
+    document.getElementById('nombre-display').style.display = 'none';
+    document.getElementById('nombre-input').style.display = 'block';
     
-    if (editMode.classList.contains('active')) {
-      // Cancelar edición
-      editMode.classList.remove('active');
-      viewMode.classList.remove('hidden');
-      btnEdit.innerHTML = '<i class="fas fa-edit"></i> Editar Datos';
-      btnEdit.className = 'btn-edit';
-    } else {
-      // Activar edición
-      editMode.classList.add('active');
-      viewMode.classList.add('hidden');
-      btnEdit.innerHTML = '<i class="fas fa-times"></i> Cancelar';
-      btnEdit.className = 'btn-edit';
+    document.getElementById('ruc-display').style.display = 'none';
+    document.getElementById('ruc-input').style.display = 'block';
+    
+    document.getElementById('telefono-display').style.display = 'none';
+    document.getElementById('telefono-input').style.display = 'block';
+    
+    document.getElementById('ubicacion-display').style.display = 'none';
+    document.getElementById('ubicacion-input').style.display = 'block';
+    
+    // Mostrar botones de acción
+    document.getElementById('action-buttons').style.display = 'flex';
+    
+    // Cambiar texto del botón editar
+    const editButton = document.getElementById('btn-edit');
+    editButton.innerHTML = '<span class="material-icons">close</span>Cancelar';
+    editButton.onclick = cancelarEdicion;
+  }
+
+  // Función para cancelar edición
+  function cancelarEdicion() {
+    // Mostrar textos y ocultar campos de entrada
+    document.getElementById('nombre-display').style.display = 'block';
+    document.getElementById('nombre-input').style.display = 'none';
+    
+    document.getElementById('ruc-display').style.display = 'block';
+    document.getElementById('ruc-input').style.display = 'none';
+    
+    document.getElementById('telefono-display').style.display = 'block';
+    document.getElementById('telefono-input').style.display = 'none';
+    
+    document.getElementById('ubicacion-display').style.display = 'block';
+    document.getElementById('ubicacion-input').style.display = 'none';
+    
+    // Ocultar botones de acción
+    document.getElementById('action-buttons').style.display = 'none';
+    
+    // Restaurar botón editar
+    const editButton = document.getElementById('btn-edit');
+    editButton.innerHTML = '<span class="material-icons">edit</span>Editar Datos';
+    editButton.onclick = activarEdicion;
+  }
+
+  // Función para guardar cambios
+  function guardarCambios() {
+    // Validar campos obligatorios
+    const nombre = document.getElementById('nombre-input').value.trim();
+    const ruc = document.getElementById('ruc-input').value.trim();
+    const telefono = document.getElementById('telefono-input').value.trim();
+    const ubicacion = document.getElementById('ubicacion-input').value.trim();
+    
+    if (nombre === '') {
+      alert('El nombre de la empresa es obligatorio');
+      return;
     }
+    
+    // Validar RUC si se proporciona
+    if (ruc && !validarRUC(ruc)) {
+      alert('El RUC debe tener 11 dígitos');
+      return;
+    }
+    
+    // Validar teléfono si se proporciona
+    if (telefono && !validarTelefono(telefono)) {
+      alert('El teléfono debe tener 9 dígitos');
+      return;
+    }
+    
+    // Llenar el formulario oculto
+    document.getElementById('form-nombre').value = nombre;
+    document.getElementById('form-ruc').value = ruc;
+    document.getElementById('form-telefono').value = telefono;
+    document.getElementById('form-ubicacion').value = ubicacion;
+    
+    // Actualizar los valores mostrados inmediatamente
+    actualizarValoresMostrados();
+    
+    // Enviar formulario
+    document.getElementById('update-form').submit();
+  }
+
+  // Función para actualizar los valores mostrados después de guardar
+  function actualizarValoresMostrados() {
+    const nombre = document.getElementById('nombre-input').value.trim();
+    const ruc = document.getElementById('ruc-input').value.trim();
+    const telefono = document.getElementById('telefono-input').value.trim();
+    const ubicacion = document.getElementById('ubicacion-input').value.trim();
+    
+    // Actualizar los valores mostrados
+    document.getElementById('nombre-display').textContent = nombre || 'No registrado';
+    document.getElementById('ruc-display').textContent = ruc || 'No registrado';
+    document.getElementById('telefono-display').textContent = telefono || 'No registrado';
+    document.getElementById('ubicacion-display').textContent = ubicacion || 'No registrada';
   }
 
   function validarRUC(ruc) {
@@ -406,23 +746,6 @@ if (isset($_POST['btn-actualizar'])) {
   function validarTelefono(telefono) {
     const regex = /^[0-9]{9}$/;
     return regex.test(telefono);
-  }
-
-  function validarFormulario() {
-    const telefono = document.getElementById('telefono').value;
-    const ruc = document.getElementById('ruc').value;
-
-    if (telefono && !validarTelefono(telefono)) {
-      alert('El teléfono debe tener 9 dígitos');
-      return false;
-    }
-
-    if (ruc && !validarRUC(ruc)) {
-      alert('El RUC debe tener 11 dígitos');
-      return false;
-    }
-
-    return true;
   }
 </script>
 
@@ -437,135 +760,94 @@ if (isset($_POST['btn-actualizar'])) {
   <div class="empresa-card" style="position: relative;">
     
     <!-- Botón de editar -->
-    <button id="btn-edit" class="btn-edit" onclick="toggleEditMode()">
-      <i class="fas fa-edit"></i> Editar Datos
+    <button id="btn-edit" class="btn-edit" onclick="activarEdicion()">
+      <span class="material-icons">edit</span> Editar Datos
     </button>
 
-    <!-- MODO VISTA -->
-    <div id="view-mode" class="view-mode">
-      <div class="empresa-header">
-        <div class="empresa-logo">
-          <span class="empresa-iniciales">RB</span>
-        </div>
-        <h2 class="empresa-nombre"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></h2>
-        <p class="empresa-subtitulo">Datos corporativos</p>
+    <!-- MODO VISTA/EDICIÓN -->
+    <div class="empresa-header">
+      <div class="empresa-logo">
+        <span class="empresa-iniciales">RB</span>
       </div>
-      
-      <div class="info-card-grid">
-        <div class="info-card">
-          <div class="info-card-icon">
-            <i class="fas fa-building"></i>
-          </div>
-          <div class="info-card-content">
-            <span class="info-card-label">NOMBRE DE LA EMPRESA</span>
-            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></p>
+      <h2 class="empresa-nombre"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></h2>
+      <p class="empresa-subtitulo">Datos corporativos</p>
+    </div>
+    
+    <div class="info-card-grid">
+      <div class="info-card">
+        <div class="info-card-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <div class="info-card-content">
+          <span class="info-card-label">NOMBRE DE LA EMPRESA</span>
+          <div class="info-card-value">
+            <span id="nombre-display"><?php echo htmlspecialchars($datos_empresa['nombre']); ?></span>
+            <input type="text" id="nombre-input" class="info-card-input" value="<?php echo htmlspecialchars($datos_empresa['nombre']); ?>" style="display: none;">
           </div>
         </div>
+      </div>
 
-        <div class="info-card">
-          <div class="info-card-icon">
-            <i class="fas fa-id-card"></i>
-          </div>
-          <div class="info-card-content">
-            <span class="info-card-label">RUC</span>
-            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['ruc'] ?? 'No registrado'); ?></p>
+      <div class="info-card">
+        <div class="info-card-icon">
+          <i class="fas fa-id-card"></i>
+        </div>
+        <div class="info-card-content">
+          <span class="info-card-label">RUC</span>
+          <div class="info-card-value">
+            <span id="ruc-display"><?php echo htmlspecialchars($datos_empresa['ruc'] ?? 'No registrado'); ?></span>
+            <input type="text" id="ruc-input" class="info-card-input" value="<?php echo htmlspecialchars($datos_empresa['ruc'] ?? ''); ?>" maxlength="11" style="display: none;">
           </div>
         </div>
+      </div>
 
-        <div class="info-card">
-          <div class="info-card-icon">
-            <i class="fas fa-phone"></i>
-          </div>
-          <div class="info-card-content">
-            <span class="info-card-label">TELÉFONO</span>
-            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['telefono'] ?? 'No registrado'); ?></p>
+      <div class="info-card">
+        <div class="info-card-icon">
+          <i class="fas fa-phone"></i>
+        </div>
+        <div class="info-card-content">
+          <span class="info-card-label">TELÉFONO</span>
+          <div class="info-card-value">
+            <span id="telefono-display"><?php echo htmlspecialchars($datos_empresa['telefono'] ?? 'No registrado'); ?></span>
+            <input type="text" id="telefono-input" class="info-card-input" value="<?php echo htmlspecialchars($datos_empresa['telefono'] ?? ''); ?>" maxlength="9" style="display: none;">
           </div>
         </div>
+      </div>
 
-        <div class="info-card">
-          <div class="info-card-icon">
-            <i class="fas fa-map-marker-alt"></i>
-          </div>
-          <div class="info-card-content">
-            <span class="info-card-label">UBICACIÓN</span>
-            <p class="info-card-value"><?php echo htmlspecialchars($datos_empresa['ubicacion'] ?? 'No registrada'); ?></p>
+      <div class="info-card">
+        <div class="info-card-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="info-card-content">
+          <span class="info-card-label">UBICACIÓN</span>
+          <div class="info-card-value">
+            <span id="ubicacion-display"><?php echo htmlspecialchars($datos_empresa['ubicacion'] ?? 'No registrada'); ?></span>
+            <input type="text" id="ubicacion-input" class="info-card-input" value="<?php echo htmlspecialchars($datos_empresa['ubicacion'] ?? ''); ?>" style="display: none;">
           </div>
         </div>
       </div>
     </div>
-
-    <!-- MODO EDICIÓN -->
-    <div id="edit-mode" class="edit-mode">
-      <div class="empresa-header">
-        <div class="empresa-logo edit-logo">
-          <i class="fas fa-edit"></i>
-        </div>
-        <h2 style="color: #343a40; font-weight: 600; margin: 0;">Editar Datos de la Empresa</h2>
-        <p style="color: #6c757d; margin: 0.5rem 0 0 0; font-size: 0.875rem;">Modifica la información de tu empresa</p>
-      </div>
-
-      <form action="" method="POST" onsubmit="return validarFormulario()">
-        <div class="row">
-          <div class="col-md-6 mb-4">
-            <div class="form-group">
-              <label class="form-label">Nombre de la Empresa</label>
-              <input type="text" 
-                     class="form-control" 
-                     name="txtnombre" 
-                     value="<?php echo htmlspecialchars($datos_empresa['nombre']); ?>" 
-                     required>
-              <small class="form-text">Nombre de la Empresa</small>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-4">
-            <div class="form-group">
-              <label class="form-label">RUC</label>
-              <input type="text" 
-                     id="ruc"
-                     class="form-control" 
-                     name="txtruc" 
-                     value="<?php echo htmlspecialchars($datos_empresa['ruc'] ?? ''); ?>"
-                     maxlength="11">
-              <small class="form-text">Debe tener 11 dígitos</small>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-4">
-            <div class="form-group">
-              <label class="form-label">Teléfono</label>
-              <input type="text" 
-                     id="telefono"
-                     class="form-control" 
-                     name="txttelefono" 
-                     value="<?php echo htmlspecialchars($datos_empresa['telefono'] ?? ''); ?>"
-                     maxlength="9">
-              <small class="form-text">Debe tener 9 dígitos</small>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-4">
-            <div class="form-group">
-              <label class="form-label">Ubicación</label>
-              <input type="text" 
-                     class="form-control" 
-                     name="txtubicacion" 
-                     value="<?php echo htmlspecialchars($datos_empresa['ubicacion'] ?? ''); ?>">
-              <small class="form-text">Ubicación</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-right mt-4">
-          <button type="button" class="btn-form-cancel" onclick="toggleEditMode()">
-            <i class="fas fa-times"></i> Cancelar
-          </button>
-          <button type="submit" class="btn-form-save" name="btn-actualizar">
-            <i class="fas fa-save"></i> Guardar Cambios
-          </button>
-        </div>
-      </form>
+    
+    <!-- Botones de acción (ocultos por defecto) -->
+    <div id="action-buttons" class="form-actions" style="display: none;">
+      <button type="button" class="btn-form-cancel" onclick="cancelarEdicion()">
+        <span class="material-icons">close</span>
+        Cancelar
+      </button>
+      <button type="button" class="btn-form-save" onclick="guardarCambios()">
+        <span class="material-icons">save</span>
+        Guardar Cambios
+      </button>
     </div>
+    
+    <!-- Formulario oculto para enviar datos -->
+    <form id="update-form" action="" method="POST" style="display: none;">
+      <input type="hidden" name="txtnombre" id="form-nombre">
+      <input type="hidden" name="txtruc" id="form-ruc">
+      <input type="hidden" name="txttelefono" id="form-telefono">
+      <input type="hidden" name="txtubicacion" id="form-ubicacion">
+      <input type="hidden" name="btn-actualizar" value="1">
+    </form>
+
 
   </div>
 

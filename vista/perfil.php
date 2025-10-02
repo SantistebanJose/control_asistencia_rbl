@@ -11,48 +11,82 @@ include('../modelo/conexion.php');
 $id_usuario = $_SESSION['id'];
 
 // Obtener los datos del usuario y empleado
-$query_usuario = "SELECT u.*, e.*, c.nombre as nombre_cargo, h.descripcion as descripcion_horario, h.hora_entrada, h.hora_salida
-                  FROM usuario u 
-                  LEFT JOIN empleado e ON u.id_empleado = e.id_empleado 
-                  LEFT JOIN cargo c ON e.cargo = c.id_cargo
-                  LEFT JOIN horario h ON e.id_horario = h.id_horario
-                  WHERE u.id_usuario = $id_usuario";
+// Primero obtener datos del usuario
+$query_usuario = "SELECT * FROM usuario WHERE id_usuario = $id_usuario";
 $resultado_usuario = mysqli_query($conexion, $query_usuario);
 $datos_usuario = mysqli_fetch_assoc($resultado_usuario);
+
+// Si el usuario tiene empleado asociado, obtener datos del empleado
+if ($datos_usuario && $datos_usuario['id_empleado']) {
+    $id_empleado = $datos_usuario['id_empleado'];
+    
+    $query_empleado = "SELECT e.*, c.nombre as nombre_cargo, h.descripcion as descripcion_horario, h.hora_entrada, h.hora_salida
+                       FROM empleado e 
+                       LEFT JOIN cargo c ON e.cargo = c.id_cargo
+                       LEFT JOIN horario h ON e.id_horario = h.id_horario
+                       WHERE e.id_empleado = $id_empleado";
+    
+    $resultado_empleado = mysqli_query($conexion, $query_empleado);
+    $datos_empleado = mysqli_fetch_assoc($resultado_empleado);
+    
+    // Combinar datos del usuario y empleado
+    if ($datos_empleado) {
+        $datos_usuario = array_merge($datos_usuario, $datos_empleado);
+    }
+}
+
+
 
 // Procesar formulario de actualización de datos personales
 if (isset($_POST['btn-actualizar-personal'])) {
     $nombre = mysqli_real_escape_string($conexion, $_POST['txtnombre']);
     $apellido = mysqli_real_escape_string($conexion, $_POST['txtapellido']);
+    $email = mysqli_real_escape_string($conexion, $_POST['txtemail']);
     $telefono = mysqli_real_escape_string($conexion, $_POST['txttelefono']);
-    $direccion = mysqli_real_escape_string($conexion, $_POST['txtdireccion']);
     
-    // Actualizar datos del empleado
-    $query_update_empleado = "UPDATE empleado SET 
-                             nombre = '$nombre', 
-                             apellido = '$apellido',
-                             telefono = '$telefono', 
-                             direccion = '$direccion'
-                             WHERE id_empleado = {$datos_usuario['id_empleado']}";
-    
-    // Actualizar datos del usuario
-    $query_update_usuario = "UPDATE usuario SET 
-                            nombre = '$nombre', 
-                            apellido = '$apellido',
-                            telefono = '$telefono'
-                            WHERE id_usuario = $id_usuario";
-    
-    if (mysqli_query($conexion, $query_update_empleado) && mysqli_query($conexion, $query_update_usuario)) {
-        $_SESSION['nombre'] = $nombre;
-        $_SESSION['apellido'] = $apellido;
-        $mensaje_exito = "Datos personales actualizados correctamente";
-        $tipo_mensaje = "success";
-        // Recargar los datos actualizados
-        $resultado_usuario = mysqli_query($conexion, $query_usuario);
-        $datos_usuario = mysqli_fetch_assoc($resultado_usuario);
-    } else {
-        $mensaje_error = "Error al actualizar los datos: " . mysqli_error($conexion);
+    // Validar datos
+    if (empty($nombre) || empty($apellido) || empty($email)) {
+        $mensaje_error = "Los campos nombre, apellido y email son obligatorios";
         $tipo_mensaje = "error";
+    } else {
+        // Validar formato de email
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $mensaje_error = "El formato del email no es válido";
+            $tipo_mensaje = "error";
+        } else {
+            // Actualizar datos del usuario
+            $query_update_usuario = "UPDATE usuario SET 
+                                    nombre = '$nombre', 
+                                    apellido = '$apellido',
+                                    email = '$email',
+                                    telefono = '$telefono'
+                                    WHERE id_usuario = $id_usuario";
+            
+            if (mysqli_query($conexion, $query_update_usuario)) {
+                // Si el usuario tiene empleado asociado, actualizar también
+                if ($datos_usuario['id_empleado']) {
+                    $query_update_empleado = "UPDATE empleado SET 
+                                             nombre = '$nombre', 
+                                             apellido = '$apellido',
+                                             telefono = '$telefono'
+                                             WHERE id_empleado = {$datos_usuario['id_empleado']}";
+                    mysqli_query($conexion, $query_update_empleado);
+                }
+                
+                // Actualizar sesión
+                $_SESSION['nombre'] = $nombre;
+                $_SESSION['apellido'] = $apellido;
+                $mensaje_exito = "Datos personales actualizados correctamente";
+                $tipo_mensaje = "success";
+                
+                // Recargar los datos actualizados
+                $resultado_usuario = mysqli_query($conexion, $query_usuario);
+                $datos_usuario = mysqli_fetch_assoc($resultado_usuario);
+            } else {
+                $mensaje_error = "Error al actualizar los datos: " . mysqli_error($conexion);
+                $tipo_mensaje = "error";
+            }
+        }
     }
 }
 
@@ -89,6 +123,208 @@ if (isset($_POST['btn-cambiar-password'])) {
 ?>
 
 <style>
+  /* Layout específico para perfil.php */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  /* Asegurar que el contenido se adapte al sidebar colapsado */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      width: calc(100% - 60px);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      width: calc(100% - 50px);
+    }
+  }
+
+  /* Estilos para secciones del perfil */
+  .toolbar-section {
+    background: #ffffff;
+    border-radius: 12px !important;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Centrar el header del perfil */
+  .profile-header-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+
+  /* Mejoras en la distribución */
+  .page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+
+  .content-section {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 1.25rem 1.5rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-content {
+    padding: 1.5rem;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  /* Responsive - Coincide con sidebar.php */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+
+    .section-header {
+      padding: 1rem 1.25rem;
+    }
+
+    .section-content {
+      padding: 1.25rem;
+    }
+    
+    .profile-card {
+      padding: 1.5rem;
+    }
+    
+    .info-card-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.75rem;
+    }
+    
+    .profile-tabs {
+      flex-direction: row;
+      gap: 0.25rem;
+    }
+    
+    .profile-tab {
+      min-width: 100px;
+      height: 44px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+
+    .page-header {
+      margin-bottom: 1rem;
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+
+    .section-header {
+      padding: 0.875rem 1rem;
+    }
+
+    .section-content {
+      padding: 1rem;
+    }
+
+    .info-card {
+      padding: 0.6rem;
+      min-height: 50px;
+    }
+
+    .info-card-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 0.9rem;
+    }
+
+    .info-card-value {
+      font-size: 0.85rem;
+    }
+
+    .info-card-label {
+      font-size: 0.7rem;
+    }
+  }
+
   .profile-card {
     background: #ffffff;
     border-radius: 12px;
@@ -142,20 +378,23 @@ if (isset($_POST['btn-cambiar-password'])) {
   /* Seccion horitonzal con los tabs */
   .profile-tabs {
     display: flex;
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    flex-direction: row;
+    background:rgb(255, 255, 255);
     border-radius: 12px;
     padding: 0.25rem;
     margin: 0;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    justify-content: center;
+    align-items: center;
   }
 
   .profile-tab {
     flex: 1;
-    padding: 1rem 1.5rem;
+    min-width: 120px;
+    height: 48px;
+    padding: 0.75rem 1rem;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     font-weight: 500;
     font-size: 0.9rem;
     border: none;
@@ -166,10 +405,23 @@ if (isset($_POST['btn-cambiar-password'])) {
     gap: 0.5rem;
     border-radius: 8px;
     margin: 0.25rem;
+    color: #6c757d;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .profile-tab.active {
     background: #343a40;
+    color: #ffffff;
+  }
+
+  .profile-tab:hover {
+    background: #e9ecef;
+    color: #495057;
+  }
+
+  .profile-tab.active:hover {
+    background: #2c3034;
     color: #ffffff;
   }
 
@@ -198,11 +450,14 @@ if (isset($_POST['btn-cambiar-password'])) {
 
   /* Secciones de información */
   .info-section {
-    background: transparent;
-    padding: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
     margin-bottom: 2rem;
     position: relative;
     overflow: visible;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
 
   .info-section h5 {
@@ -219,30 +474,273 @@ if (isset($_POST['btn-cambiar-password'])) {
     font-weight: 400;
   }
 
+  /* Nuevo diseño de formulario para modo editar */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .field-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+  }
+
+  .field-input {
+    position: relative;
+  }
+
+  .field-input input {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #ffffff;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+  }
+
+  .field-input input:focus {
+    outline: none;
+    border-color: #1F2322;
+    box-shadow: 0 0 0 3px rgba(31, 35, 34, 0.1);
+  }
+
+  .field-input input:readonly {
+    background: #f8f9fa;
+    color: #6c757d;
+    cursor: not-allowed;
+  }
+
+  .field-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 1.1rem;
+    pointer-events: none;
+  }
+
+  .field-note {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e9ecef;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .section-header h5 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .section-header .section-subtitle {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .section-header .btn-edit {
+    background: #1F2322;
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(31, 35, 34, 0.2);
+  }
+
+  .section-header .btn-edit:hover {
+    background: #2c3e50;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(31, 35, 34, 0.3);
+  }
+
+  .section-header .btn-edit:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(31, 35, 34, 0.2);
+  }
+
+  .section-header .btn-edit .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Responsive para section-header */
+  @media (max-width: 768px) {
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .section-header .btn-edit {
+      align-self: flex-end;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .section-header h5 {
+      font-size: 1.25rem;
+    }
+
+    .section-header .section-subtitle {
+      font-size: 0.8rem;
+    }
+
+    .section-header .btn-edit {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  /* Estilos para campos de entrada en tarjetas */
+  .info-card-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #ffffff;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    margin-top: 0.25rem;
+  }
+
+  .info-card-input:focus {
+    outline: none;
+    border-color: #1F2322;
+    box-shadow: 0 0 0 2px rgba(31, 35, 34, 0.1);
+  }
+
+  .info-card-input:readonly {
+    background: #f8f9fa;
+    color: #6c757d;
+    cursor: not-allowed;
+  }
+
+  /* Estilos específicos para el campo de rol no editable */
+  #rol-input {
+    background: #f8f9fa !important;
+    color: #6c757d !important;
+    cursor: not-allowed !important;
+    border: 1px solid #e9ecef !important;
+    padding: 0.5rem !important;
+    border-radius: 6px !important;
+    font-size: 0.9rem !important;
+    margin-top: 0.25rem !important;
+  }
+
+  #rol-input small {
+    display: block;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+
+  /* Estilos para campos de contraseña en tarjetas */
+  .password-input-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .password-input-wrapper .info-card-input {
+    padding-right: 2.5rem;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  .password-toggle:hover {
+    color: #1F2322;
+  }
+
   /* Cajas de información */
   .info-card-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1rem;
     margin-top: 1rem;
   }
 
   .info-card {
     background: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
     padding: 1.5rem;
     display: flex;
     align-items: center;
     gap: 1rem;
-    border-left: 4px solid #343a40;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    transition: all 0.2s ease;
+    border-left: 4px solid #1F2322;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
   }
 
   .info-card:hover {
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+    border-left-color: #333333;
   }
 
   .info-card-icon {
@@ -321,6 +819,12 @@ if (isset($_POST['btn-cambiar-password'])) {
   /* Modos de vista y edición */
   .edit-mode {
     display: none;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 1rem;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
 
   .edit-mode.active {
@@ -335,58 +839,91 @@ if (isset($_POST['btn-cambiar-password'])) {
     position: absolute;
     top: 1.5rem;
     right: 1.5rem;
-    background: #1F2322;
-    border: 1px solid #1F2322;
-    color: #ffffff;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    font-size: 0.875rem;
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+    padding: 12px 20px !important;
+    border-radius: 8px;
+    font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    transition: all 0.2s ease;
-    box-shadow: none;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    cursor: pointer;
   }
 
-  .btn-edit:hover,
-  .btn-edit:focus,
+  .btn-edit:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
   .btn-edit:active {
-    background: #2a2e2d;
-    border-color: #2a2e2d;
-    color: #ffffff;
-    transform: none;
-    box-shadow: none;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .btn-edit .material-icons {
+    font-size: 1.1rem;
   }
 
 
   /* Botones del resto del formulario */
   .btn-form-cancel,
   .btn-form-save {
-    background: #1F2322;
-    border: 1px solid #1F2322;
-    color: #ffffff;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    font-size: 0.875rem;
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+    padding: 12px 20px !important;
+    border-radius: 8px;
+    font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    transition: all 0.2s ease;
-    box-shadow: none;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     margin-left: 0.5rem;
+    cursor: pointer;
   }
 
   .btn-form-cancel:hover,
   .btn-form-save:hover {
-    background: #2a2e2d;
-    border-color: #2a2e2d;
-    color: #ffffff;
-    transform: none;
-    box-shadow: none;
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-form-cancel:active,
+  .btn-form-save:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .btn-form-cancel .material-icons,
+  .btn-form-save .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Estilo específico para botón cancelar */
+  .btn-form-cancel {
+    background: #6c757d !important;
+    border: 1px solid #6c757d !important;
+    color: #ffffff !important;
+  }
+
+  .btn-form-cancel:hover {
+    background: #5a6268 !important;
+    border-color: #5a6268 !important;
+    color: #ffffff !important;
   }
 
   /* Password - ver contraseña */
@@ -421,19 +958,259 @@ if (isset($_POST['btn-cambiar-password'])) {
     }
     
     .info-card {
-      padding: 1rem;
+      padding: 0.75rem;
+      min-height: 60px;
     }
     
     .info-card-icon {
-      width: 36px;
-      height: 36px;
       font-size: 1rem;
     }
     
     .info-card-value {
       font-size: 0.9rem;
     }
+    
+    .profile-tabs {
+      flex-direction: row;
+      gap: 0.25rem;
+    }
+    
+    .profile-tab {
+      min-width: 100px;
+      height: 44px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.85rem;
+    }
+    
+    .profile-header {
+      padding: 1.5rem 1rem 1rem 1rem;
+    }
+    
+    .profile-avatar-large {
+      width: 50px;
+      height: 50px;
+      font-size: 1.25rem;
+    }
+    
+    .profile-content {
+      padding: 1.5rem;
+    }
+    
+    .btn-edit {
+      position: static;
+      margin-bottom: 1rem;
+      width: 100%;
+      justify-content: center;
+    }
   }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+    
+    .profile-card {
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .profile-header {
+      padding: 1rem 0.5rem;
+    }
+    
+    .profile-avatar-large {
+      width: 45px;
+      height: 45px;
+      font-size: 1.1rem;
+    }
+    
+    .profile-role-badge {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+    }
+    
+    .profile-date {
+      font-size: 0.8rem;
+    }
+    
+    .profile-tabs {
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      width: 100%;
+      margin: 0;
+    }
+    
+    .profile-tab {
+      min-width: 0;
+      flex: 1;
+      height: 44px;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      justify-content: center;
+      margin: 0;
+      width: 100%;
+    }
+    
+    .profile-content {
+      padding: 1rem;
+    }
+    
+    .info-section h5 {
+      font-size: 1.25rem;
+    }
+    
+    .section-subtitle {
+      font-size: 0.8rem;
+    }
+    
+    .info-card {
+      padding: 0.6rem;
+      min-height: 50px;
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+    
+    .info-card-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 0.9rem;
+    }
+    
+    .info-card-value {
+      font-size: 0.85rem;
+    }
+    
+    .info-card-label {
+      font-size: 0.7rem;
+    }
+    
+    .btn-edit {
+      position: static;
+      margin-bottom: 1rem;
+      width: 100%;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.8rem;
+    }
+    
+    .btn-form-cancel,
+    .btn-form-save {
+      width: 100%;
+      margin: 0.25rem 0;
+      padding: 0.6rem 1rem;
+      font-size: 0.8rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e1e5e9;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      background: #ffffff;
+    }
+
+    .form-control:focus {
+      border-color: #1F2322;
+      box-shadow: 0 0 0 3px rgba(31, 35, 34, 0.1);
+      outline: none;
+    }
+
+    .form-control:disabled {
+      background: #f8f9fa;
+      color: #6c757d;
+      cursor: not-allowed;
+    }
+      font-weight: 600;
+    }
+    
+    .form-control {
+      font-size: 0.85rem;
+      padding: 0.6rem 0.75rem;
+    }
+    
+  .form-text {
+    font-size: 0.75rem;
+  }
+  
+  .row {
+    margin: 0;
+  }
+  
+  .col-md-6,
+  .col-md-4 {
+    padding: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .text-right {
+    text-align: center !important;
+  }
+  
+  .text-right .btn-form-cancel,
+  .text-right .btn-form-save {
+    margin-left: 0;
+    margin-right: 0.25rem;
+  }
+}
+
+/* Estilos adicionales para formularios responsivos */
+@media (max-width: 768px) {
+  .row {
+    margin: 0;
+  }
+  
+  .col-md-6,
+  .col-md-4 {
+    width: 100%;
+    padding: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .text-right {
+    text-align: center !important;
+  }
+  
+  .btn-form-cancel,
+  .btn-form-save {
+    width: 48%;
+    margin: 0.25rem 1%;
+    display: inline-block;
+  }
+}
+
+/* Mejoras para el grid de información */
+@media (max-width: 992px) {
+  .info-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .info-card-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
 
 
 
@@ -564,48 +1341,57 @@ if (isset($_POST['btn-cambiar-password'])) {
 <!-- luego se carga el sidebar -->
 <?php require('./layout/sidebar.php'); ?>
 
-<!-- inicio del contenido principal -->
-  <div class="page-content ">
-    <div class="profile-card">
-      <!-- Header del perfil -->
-      <div class="profile-header">
-        <div class="profile-avatar-large">
-          <?php echo strtoupper(substr($datos_usuario['nombre'], 0, 1) . substr($datos_usuario['apellido'], 0, 1)); ?>
-        </div>
-        <div class="profile-role-badge"><?php echo strtoupper($datos_usuario['rol']); ?></div>
+  <!-- inicio del contenido principal -->
+  <div class="page-content">
+    <!-- Sección de Herramientas -->
+    <div class="toolbar-section profile-header-section">
+      <div class="profile-avatar-large">
+        <?php 
+        $nombre = $datos_usuario['nombre'] ?? '';
+        $apellido = $datos_usuario['apellido'] ?? '';
+        echo strtoupper(substr($nombre, 0, 1) . substr($apellido, 0, 1)); 
+        ?>
+      </div>
+      <div class="profile-role-badge"><?php echo strtoupper($datos_usuario['rol']); ?></div>
         <div class="profile-date">
-          <i class="fas fa-calendar"></i>
+          <span class="material-icons">calendar_today</span>
           Miembro desde: <?php echo date('d/m/Y', strtotime($datos_usuario['fecha_creacion'])); ?>
         </div>
-      </div>
+    </div>
 
-      <!-- Tabs horizontales -->
-      <div class="profile-tabs">
-        <button class="profile-tab active" onclick="switchTab('personal')">
-          <i class="fas fa-user"></i> Datos Personales
-        </button>
-        <button class="profile-tab" onclick="switchTab('laboral')">
-          <i class="fas fa-briefcase"></i> Información Laboral
-        </button>
-        <button class="profile-tab" onclick="switchTab('seguridad')">
-          <i class="fas fa-shield-alt"></i> Seguridad
-        </button>
-      </div>
-
-      <!-- Contenido principal -->
-      <div class="profile-content">
-          <!-- Contenido Tab: Información Personal -->
-          <div id="personal-content" class="tab-content active">
-        <div class="info-section" style="position: relative;">
-          <button id="personal-btn-edit" class="btn-edit" onclick="toggleEditMode('personal')">
-            <i class="fas fa-edit"></i> Editar
+    <div class="toolbar-section">
+        <div class="profile-tabs">
+          <button class="profile-tab active" onclick="switchTab('personal')">
+            <span class="material-icons">person</span> Datos Personales
           </button>
+          <button class="profile-tab" onclick="switchTab('laboral')">
+            <span class="material-icons">work</span> Información Laboral
+          </button>
+          <button class="profile-tab" onclick="switchTab('seguridad')">
+            <span class="material-icons">security</span> Seguridad
+          </button>
+        </div>
+    </div>
 
-          <h5>Información Personal</h5>
-          <p class="section-subtitle">Actualiza tu información personal y de contacto</p>
+
+    <!-- Sección de Contenido Principal -->
+    <div class="toolbar-section">
+      <!-- Contenido Tab: Información Personal -->
+      <div id="personal-content" class="tab-content active">
+        <div class="info-section">
+          <div class="section-header">
+            <div>
+              <h5>Información Personal</h5>
+              <p class="section-subtitle">Actualiza tu información personal y de contacto</p>
+            </div>
+            <button type="button" class="btn-edit" onclick="activarEdicion()">
+              <span class="material-icons">edit</span>
+              Editar
+            </button>
+          </div>
 
           <!-- MODO VISTA -->
-          <div id="personal-view-mode" class="view-mode">
+          <div id="personal-view-mode" class="view-mode" style="display: block;">
             <div class="info-card-grid">
               <div class="info-card">
                 <div class="info-card-icon">
@@ -613,19 +1399,17 @@ if (isset($_POST['btn-cambiar-password'])) {
                 </div>
                 <div class="info-card-content">
                   <span class="info-card-label">Nombre Completo</span>
-                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['nombre'] . ' ' . $datos_usuario['apellido']); ?></p>
+                  <div class="info-card-value">
+                    <span id="nombre-display"><?php 
+                      $nombre = $datos_usuario['nombre'] ?? '';
+                      $apellido = $datos_usuario['apellido'] ?? '';
+                      echo htmlspecialchars(trim($nombre . ' ' . $apellido) ?: 'No registrado'); 
+                    ?></span>
+                    <input type="text" id="nombre-input" class="info-card-input" value="<?php echo htmlspecialchars(trim($nombre . ' ' . $apellido)); ?>" style="display: none;">
+                  </div>
                 </div>
               </div>
 
-              <div class="info-card">
-                <div class="info-card-icon">
-                  <i class="fas fa-id-card"></i>
-                </div>
-                <div class="info-card-content">
-                  <span class="info-card-label">DNI</span>
-                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['dni'] ?? 'No registrado'); ?></p>
-                </div>
-              </div>
 
               <div class="info-card">
                 <div class="info-card-icon">
@@ -633,29 +1417,14 @@ if (isset($_POST['btn-cambiar-password'])) {
                 </div>
                 <div class="info-card-content">
                   <span class="info-card-label">Correo Electrónico</span>
-                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['email'] ?? $datos_usuario['correo'] ?? 'No registrado'); ?></p>
+                  <div class="info-card-value">
+                    <span id="email-display"><?php echo htmlspecialchars($datos_usuario['email'] ?: $datos_usuario['correo'] ?: 'No registrado'); ?></span>
+                    <input type="email" id="email-input" class="info-card-input" value="<?php echo htmlspecialchars($datos_usuario['email'] ?: $datos_usuario['correo'] ?: ''); ?>" style="display: none;">
+                  </div>
                 </div>
               </div>
 
-              <div class="info-card">
-                <div class="info-card-icon">
-                  <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="info-card-content">
-                  <span class="info-card-label">Dirección</span>
-                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['direccion'] ?? 'No registrada'); ?></p>
-                </div>
-              </div>
 
-              <div class="info-card">
-                <div class="info-card-icon">
-                  <i class="fas fa-venus-mars"></i>
-                </div>
-                <div class="info-card-content">
-                  <span class="info-card-label">Género</span>
-                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['genero'] ?? 'No especificado'); ?></p>
-                </div>
-              </div>
 
               <div class="info-card">
                 <div class="info-card-icon">
@@ -663,94 +1432,67 @@ if (isset($_POST['btn-cambiar-password'])) {
                 </div>
                 <div class="info-card-content">
                   <span class="info-card-label">Teléfono</span>
-                  <p class="info-card-value"><?php echo htmlspecialchars($datos_usuario['telefono'] ?? 'No registrado'); ?></p>
+                  <div class="info-card-value">
+                    <span id="telefono-display"><?php echo htmlspecialchars($datos_usuario['telefono'] ?: 'No registrado'); ?></span>
+                    <input type="tel" id="telefono-input" class="info-card-input" value="<?php echo htmlspecialchars($datos_usuario['telefono'] ?: ''); ?>" style="display: none;">
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-card-icon">
+                  <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="info-card-content">
+                  <span class="info-card-label">Rol</span>
+                  <div class="info-card-value">
+                    <span id="rol-display"><?php 
+                      $rol = $datos_usuario['rol'] ?? 'usuario';
+                      $rol_espanol = [
+                        'admin' => 'Administrador',
+                        'supervisor' => 'Supervisor', 
+                        'usuario' => 'Usuario'
+                      ];
+                      echo htmlspecialchars($rol_espanol[$rol] ?? ucfirst($rol)); 
+                    ?></span>
+                    <div id="rol-input" class="info-card-input" style="display: none; background: #f8f9fa; color: #6c757d; cursor: not-allowed;">
+                      <?php 
+                        $rol = $datos_usuario['rol'] ?? 'usuario';
+                        $rol_espanol = [
+                          'admin' => 'Administrador',
+                          'supervisor' => 'Supervisor', 
+                          'usuario' => 'Usuario'
+                        ];
+                        echo htmlspecialchars($rol_espanol[$rol] ?? ucfirst($rol)); 
+                      ?>
+                      <small style="display: block; font-size: 0.75rem; color: #6c757d; margin-top: 0.25rem; font-style: italic;">
+                        El rol es asignado por el administrador
+                      </small>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-
-
-          <!-- MODO EDICIÓN -->
-          <div id="personal-edit-mode" class="edit-mode">
-            <form action="" method="POST" onsubmit="return validarFormulario()">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="form-label">Nombre</label>
-                    <input type="text" 
-                          class="form-control" 
-                          name="txtnombre" 
-                          value="<?php echo htmlspecialchars($datos_usuario['nombre']); ?>" 
-                          required>
-                  </div>
-                </div>
-
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="form-label">Apellido</label>
-                    <input type="text" 
-                          class="form-control" 
-                          name="txtapellido" 
-                          value="<?php echo htmlspecialchars($datos_usuario['apellido']); ?>" 
-                          required>
-                  </div>
-                </div>
-
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="form-label">Email</label>
-                    <input type="email" 
-                          class="form-control" 
-                          name="txtemail" 
-                          value="<?php echo htmlspecialchars($datos_usuario['email'] ?? $datos_usuario['correo'] ?? ''); ?>">
-                  </div>
-                </div>
-
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="form-label">DNI</label>
-                    <input type="text" 
-                          class="form-control" 
-                          name="txtdni" 
-                          value="<?php echo htmlspecialchars($datos_usuario['dni'] ?? ''); ?>"
-                          disabled>
-                    <small class="form-text">El DNI no se puede modificar</small>
-                  </div>
-                </div>
-
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="form-label">Cargo</label>
-                    <input type="text" 
-                          class="form-control" 
-                          name="txtcargo" 
-                          value="<?php echo htmlspecialchars($datos_usuario['nombre_cargo'] ?? ''); ?>"
-                          disabled>
-                    <small class="form-text">El cargo es asignado por el administrador</small>
-                  </div>
-                </div>
-
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="form-label">Teléfono</label>
-                    <input type="text" 
-                          id="telefono"
-                          class="form-control" 
-                          name="txttelefono" 
-                          value="<?php echo htmlspecialchars($datos_usuario['telefono'] ?? ''); ?>"
-                          maxlength="9">
-                  </div>
-                </div>
-              </div>
-
-              <div class="text-right mt-4">
-                 <button type="button" class="btn-form-cancel" onclick="toggleEditMode('personal')">
-                   <i class="fas fa-times"></i> Cancelar
-                 </button>
-                <button type="submit" name="btn-actualizar-personal" class="btn-form-save">
-                  <i class="fas fa-save"></i> Guardar Cambios
-                </button>
-              </div>
+            
+            <!-- Botones de acción (ocultos por defecto) -->
+            <div id="action-buttons" class="form-actions" style="display: none;">
+              <button type="button" class="btn-form-cancel" onclick="cancelarEdicion()">
+                <span class="material-icons">close</span>
+                Cancelar
+              </button>
+              <button type="button" class="btn-form-save" onclick="guardarCambios()">
+                <span class="material-icons">save</span>
+                Guardar Cambios
+              </button>
+            </div>
+            
+            <!-- Formulario oculto para enviar datos -->
+            <form id="update-form" action="" method="POST" style="display: none;">
+              <input type="hidden" name="txtnombre" id="form-nombre">
+              <input type="hidden" name="txtapellido" id="form-apellido">
+              <input type="hidden" name="txtemail" id="form-email">
+              <input type="hidden" name="txttelefono" id="form-telefono">
+              <input type="hidden" name="btn-actualizar-personal" value="1">
             </form>
           </div>
         </div>
@@ -759,7 +1501,7 @@ if (isset($_POST['btn-cambiar-password'])) {
       <!-- Contenido Tab: Información Laboral -->
       <div id="laboral-content" class="tab-content">
         <div class="info-section">
-          <h5><i class="fas fa-briefcase"></i> Información Laboral</h5>
+          <h5></i> Información Laboral</h5>
           
           <div class="info-card-grid">
             <div class="info-card">
@@ -806,71 +1548,232 @@ if (isset($_POST['btn-cambiar-password'])) {
       </div>
 
       <!-- Contenido Tab: Seguridad -->
-      <div id="seguridad-content" class="tab-content">
-        <div class="info-section">
-          <h5>Seguridad</h5>
-          <p class="section-subtitle">Cambia tu contraseña para mantener tu cuenta segura</p>
-          
-          <form action="" method="POST" onsubmit="return validarPassword()">
-            <div class="row">
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label class="form-label">Contraseña Actual</label>
-                  <div class="password-input-wrapper">
-                    <input type="password" 
-                          class="form-control password-field" 
-                          name="password_actual" 
-                          required>
-                    <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label class="form-label">Nueva Contraseña</label>
-                  <div class="password-input-wrapper">
-                    <input type="password" 
-                          id="password_nueva"
-                          class="form-control password-field" 
-                          name="password_nueva" 
-                          required>
-                    <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
-                  </div>
-                  <small class="form-text">Mínimo 8 caracteres</small>
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label class="form-label">Confirmar Nueva Contraseña</label>
-                  <div class="password-input-wrapper">
-                    <input type="password" 
-                          id="password_confirmar"
-                          class="form-control password-field" 
-                          name="password_confirmar" 
-                          required>
-                    <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
-                  </div>
-                </div>
+        <div id="seguridad-content" class="tab-content">
+          <div class="info-section">
+            <div class="section-header">
+              <div>
+                <h5>Seguridad</h5>
+                <p class="section-subtitle">Cambia tu contraseña para mantener tu cuenta segura</p>
               </div>
             </div>
+            
+            <form action="" method="POST" onsubmit="return validarPassword()">
+              <div class="info-card-grid">
+                <div class="info-card">
+                  <div class="info-card-icon">
+                    <i class="fas fa-key"></i>
+                  </div>
+                  <div class="info-card-content">
+                    <span class="info-card-label">Contraseña Actual</span>
+                    <div class="info-card-value">
+                      <div class="password-input-wrapper">
+                        <input type="password" 
+                              class="info-card-input password-field" 
+                              name="password_actual" 
+                              required>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-            <div class="text-right mt-4">
-              <button type="button" class="btn-form-cancel" onclick="limpiarCamposPassword()">
-                <i class="fas fa-times"></i> Cancelar
-              </button>
-              <button type="submit" name="btn-cambiar-password" class="btn-form-save">
-                <i class="fas fa-key"></i> Cambiar Contraseña
-              </button>
-            </div>
-          </form>
+                <div class="info-card">
+                  <div class="info-card-icon">
+                    <i class="fas fa-lock"></i>
+                  </div>
+                  <div class="info-card-content">
+                    <span class="info-card-label">Nueva Contraseña</span>
+                    <div class="info-card-value">
+                      <div class="password-input-wrapper">
+                        <input type="password" 
+                              id="password_nueva"
+                              class="info-card-input password-field" 
+                              name="password_nueva" 
+                              required>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                      </div>
+                      <small class="field-note">Mínimo 8 caracteres</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="info-card">
+                  <div class="info-card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                  </div>
+                  <div class="info-card-content">
+                    <span class="info-card-label">Confirmar Nueva Contraseña</span>
+                    <div class="info-card-value">
+                      <div class="password-input-wrapper">
+                        <input type="password" 
+                              id="password_confirmar"
+                              class="info-card-input password-field" 
+                              name="password_confirmar" 
+                              required>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn-form-cancel" onclick="limpiarCamposPassword()">
+                  <span class="material-icons">close</span>
+                  Cancelar
+                </button>
+                <button type="submit" name="btn-cambiar-password" class="btn-form-save">
+                  <span class="material-icons">key</span>
+                  Cambiar Contraseña
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-      </div>
     </div>
   </div>
-
 <!-- fin del contenido principal -->
 
 <!-- por ultimo se carga el footer -->
 <?php require('./layout/footer.php'); ?>
+
+<script>
+  // Inicializar estado al cargar la página
+  document.addEventListener('DOMContentLoaded', function() {
+    // Asegurar que el modo vista esté visible y el modo edición oculto
+    const viewMode = document.getElementById('personal-view-mode');
+    const editMode = document.getElementById('personal-edit-mode');
+    
+    if (viewMode) {
+      viewMode.style.display = 'block';
+    }
+    if (editMode) {
+      editMode.style.display = 'none';
+    }
+  });
+
+  // Función para activar modo edición
+  function activarEdicion() {
+    // Ocultar textos y mostrar campos de entrada
+    document.getElementById('nombre-display').style.display = 'none';
+    document.getElementById('nombre-input').style.display = 'block';
+    
+    document.getElementById('email-display').style.display = 'none';
+    document.getElementById('email-input').style.display = 'block';
+    
+    document.getElementById('telefono-display').style.display = 'none';
+    document.getElementById('telefono-input').style.display = 'block';
+    
+    // El rol se mantiene como solo lectura
+    document.getElementById('rol-display').style.display = 'none';
+    document.getElementById('rol-input').style.display = 'block';
+    
+    // Mostrar botones de acción
+    document.getElementById('action-buttons').style.display = 'flex';
+    
+    // Cambiar texto del botón editar
+    const editButton = document.querySelector('.btn-edit');
+    editButton.innerHTML = '<span class="material-icons">close</span>Cancelar';
+    editButton.onclick = cancelarEdicion;
+  }
+
+  // Función para cancelar edición
+  function cancelarEdicion() {
+    // Mostrar textos y ocultar campos de entrada
+    document.getElementById('nombre-display').style.display = 'block';
+    document.getElementById('nombre-input').style.display = 'none';
+    
+    document.getElementById('email-display').style.display = 'block';
+    document.getElementById('email-input').style.display = 'none';
+    
+    document.getElementById('telefono-display').style.display = 'block';
+    document.getElementById('telefono-input').style.display = 'none';
+    
+    // El rol vuelve a su estado de solo lectura
+    document.getElementById('rol-display').style.display = 'block';
+    document.getElementById('rol-input').style.display = 'none';
+    
+    // Ocultar botones de acción
+    document.getElementById('action-buttons').style.display = 'none';
+    
+    // Restaurar botón editar
+    const editButton = document.querySelector('.btn-edit');
+    editButton.innerHTML = '<span class="material-icons">edit</span>Editar';
+    editButton.onclick = activarEdicion;
+  }
+
+  // Función para guardar cambios
+  function guardarCambios() {
+    // Validar campos obligatorios
+    const nombre = document.getElementById('nombre-input').value.trim();
+    const email = document.getElementById('email-input').value.trim();
+    const telefono = document.getElementById('telefono-input').value.trim();
+    
+    if (nombre === '') {
+      alert('El nombre es obligatorio');
+      return;
+    }
+    
+    if (email === '') {
+      alert('El email es obligatorio');
+      return;
+    }
+    
+    // Validar formato de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Por favor, ingrese un email válido');
+      return;
+    }
+    
+    // Separar nombre y apellido
+    const nombreCompleto = nombre.split(' ');
+    const primerNombre = nombreCompleto[0];
+    const apellido = nombreCompleto.slice(1).join(' ');
+    
+    // Llenar el formulario oculto
+    document.getElementById('form-nombre').value = primerNombre;
+    document.getElementById('form-apellido').value = apellido;
+    document.getElementById('form-email').value = email;
+    document.getElementById('form-telefono').value = telefono;
+    
+    // Actualizar los valores mostrados inmediatamente
+    actualizarValoresMostrados();
+    
+    // Enviar formulario
+    document.getElementById('update-form').submit();
+  }
+
+  // Función para actualizar los valores mostrados después de guardar
+  function actualizarValoresMostrados() {
+    const nombre = document.getElementById('nombre-input').value.trim();
+    const email = document.getElementById('email-input').value.trim();
+    const telefono = document.getElementById('telefono-input').value.trim();
+    
+    // Actualizar los valores mostrados
+    document.getElementById('nombre-display').textContent = nombre || 'No registrado';
+    document.getElementById('email-display').textContent = email || 'No registrado';
+    document.getElementById('telefono-display').textContent = telefono || 'No registrado';
+  }
+
+  // Función para validar formulario
+  function validarFormulario() {
+    const nombre = document.querySelector('input[name="txtnombre"]').value.trim();
+    const apellido = document.querySelector('input[name="txtapellido"]').value.trim();
+    const email = document.querySelector('input[name="txtemail"]').value.trim();
+    
+    if (nombre === '' || apellido === '' || email === '') {
+      alert('Por favor, complete todos los campos obligatorios.');
+      return false;
+    }
+    
+    // Validar formato de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Por favor, ingrese un email válido.');
+      return false;
+    }
+    
+    return true;
+  }
+</script>

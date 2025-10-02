@@ -35,7 +35,7 @@
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="div">
-                        <h5>Usuario</h5>
+                        <h5></h5>
                         <input id="usuario" type="text"
                             class="input" name="usuario"
                             title="Ingrese su nombre de usuario" 
@@ -51,7 +51,7 @@
                         <i class="fas fa-lock"></i>
                     </div>
                     <div class="div">
-                        <h5>Contraseña</h5>
+                        <h5></h5>
                         <input type="password" id="input" class="input"
                             name="password" title="Ingrese su contraseña" 
                             placeholder="Contraseña"

@@ -12,6 +12,15 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 
 $id_empleado = intval($_GET['id']);
 
+// Inicializar variables de estadísticas
+$total_dias = 0;
+$dias_completos = 0;
+$llegadas_tarde = 0;
+$salidas_temprano = 0;
+$total_horas = 0;
+$dias_sin_salida = 0;
+$promedio_horas = 0;
+
 include '../modelo/conexion.php';
 
 // Obtener información del empleado
@@ -44,7 +53,63 @@ if ($mes_actual !== date('Y-m')) {
 }
 ?>
 
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
 <style>
+  /* Layout específico para ver_asistencia.php */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+  }
+
   :root {
     --rbl-primary: #FFC107;
     --rbl-secondary: #424242;
@@ -58,6 +123,100 @@ if ($mes_actual !== date('Y-m')) {
   ul li:nth-child(3).activo{
     background: var(--rbl-primary) !important;
     color: var(--rbl-secondary) !important;
+  }
+
+  /* Botones modernos consistentes con otras páginas */
+  .btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 44px;
+    min-height: 44px;
+    line-height: 1;
+  }
+
+  .btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-modern:active {
+    transform: translateY(0);
+  }
+
+  .btn-modern .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Botón Buscar */
+  .btn-buscar {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+  }
+
+  .btn-buscar:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botón Limpiar */
+  .btn-limpiar {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #1F2322 !important;
+  }
+
+  .btn-limpiar:hover {
+    background: #f8f9fa !important;
+    color: #1F2322 !important;
+  }
+
+  /* Botón Volver */
+  .btn-volver {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #1F2322 !important;
+  }
+
+  .btn-volver:hover {
+    background: #f8f9fa !important;
+    color: #1F2322 !important;
+  }
+
+  /* Botón Exportar */
+  .btn-exportar {
+    background: #28a745 !important;
+    border: 1px solid #28a745 !important;
+    color: #ffffff !important;
+  }
+
+  .btn-exportar:hover {
+    background: #218838 !important;
+    border-color: #218838 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botón PDF */
+  .btn-pdf {
+    background: #dc3545 !important;
+    border: 1px solid #dc3545 !important;
+    color: #ffffff !important;
+  }
+
+  .btn-pdf:hover {
+    background: #c82333 !important;
+    border-color: #c82333 !important;
+    color: #ffffff !important;
   }
 
   .btn-rbl-primary {
@@ -80,7 +239,6 @@ if ($mes_actual !== date('Y-m')) {
 
   .page-title {
     color: var(--rbl-secondary);
-    border-bottom: 3px solid var(--rbl-primary);
     padding-bottom: 10px;
     margin-bottom: 30px;
   }
@@ -131,6 +289,555 @@ if ($mes_actual !== date('Y-m')) {
     background-color: var(--rbl-secondary) !important;
     color: white !important;
   }
+
+  /* Barra de herramientas moderna */
+  .toolbar-section {
+    background: transparent !important;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+
+  /* Estilos para estadísticas (copiados de inicio.php) */
+  .stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .stats-card {
+    flex: 1 !important;
+    min-width: 0 !important;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+
+  .stats-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .stats-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .stats-number.primary {
+    color: #007bff;
+  }
+
+  .stats-number.success {
+    color: #28a745;
+  }
+
+  .stats-number.warning {
+    color: #ffc107;
+  }
+
+  .stats-number.danger {
+    color: #dc3545;
+  }
+
+  .search-container {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* Estilos para botones de controles */
+  .btn-modern {
+    background: #1F2322;
+    color: #ffffff;
+    border: 1px solid #1F2322;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(31, 35, 34, 0.2);
+    cursor: pointer;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-modern:hover {
+    background: #2c3e50;
+    border-color: #2c3e50;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(31, 35, 34, 0.3);
+    text-decoration: none;
+  }
+
+  .btn-modern:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(31, 35, 34, 0.2);
+  }
+
+  .btn-modern .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Estilos específicos para botones de controles */
+  .btn-volver {
+    background: #6c757d;
+    border-color: #6c757d;
+    color: #ffffff;
+  }
+
+  .btn-volver:hover {
+    background: #5a6268;
+    border-color: #5a6268;
+    color: #ffffff;
+  }
+
+  .btn-exportar {
+    background: #28a745;
+    border-color: #28a745;
+    color: #ffffff;
+  }
+
+  .btn-exportar:hover {
+    background: #218838;
+    border-color: #218838;
+    color: #ffffff;
+  }
+
+  .btn-pdf {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+  }
+
+  .btn-pdf:hover {
+    background: #c82333;
+    border-color: #c82333;
+    color: #ffffff;
+  }
+
+  /* Tablas Responsivas */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+  }
+
+  .table-responsive table {
+    margin-bottom: 0;
+    width: 100%;
+    min-width: 600px;
+  }
+
+  /* Tabla minimalista */
+  .table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #ffffff;
+  }
+
+  .table thead th {
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    padding: 0.75rem;
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+  }
+
+  .table thead th:last-child {
+    border-right: none;
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: #ffffff;
+  }
+
+  .table tbody tr:hover {
+    background: #f8f9fa;
+  }
+
+  .table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #e9ecef;
+    color: #343a40;
+    font-size: 0.875rem;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+
+  .table tbody td:last-child {
+    border-right: none;
+  }
+
+  /* Formulario de filtros */
+  .filter-form {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  /* Grupo de filtros */
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+    flex: 1;
+  }
+
+  .filter-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #2c3e50;
+    margin: 0;
+  }
+
+
+
+  /* Filtro de fecha moderno */
+  .date-filter-wrapper {
+    position: relative;
+    min-width: 200px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .date-filter-wrapper:hover {
+    transform: translateY(-1px);
+  }
+
+  .date-filter-wrapper:hover .filter-select {
+    border-color: #1F2322;
+    box-shadow: 0 2px 8px rgba(31, 35, 34, 0.15);
+  }
+
+  .filter-select {
+    width: 100%;
+    height: 44px;
+    padding: 12px 40px 12px 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: pointer;
+  }
+
+  /* Ocultar el icono de calendario nativo del navegador */
+  .filter-select::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  /* Icono de calendario Google Material Icons */
+  .date-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.2s ease;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .date-icon:hover {
+    color: #1F2322;
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  }
+
+
+  .filter-select:focus {
+    border-color: #1F2322;
+    box-shadow: 0 0 0 3px rgba(31, 35, 34, 0.1);
+    outline: none;
+  }
+
+
+  /* Acciones de filtros */
+  .filter-actions {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  /* Botones de controles horizontales */
+  .filter-actions .btn-modern {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Contenedor de botones de acción */
+  .search-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+
+  /* Responsive para filtros */
+  @media (max-width: 1200px) {
+    .stats-card {
+      flex: 0 0 calc(33.333% - 1rem) !important;
+      min-width: 200px;
+    }
+
+    /* Botones en pantallas grandes */
+    .filter-actions {
+      gap: 10px;
+    }
+
+    .btn-modern {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.85rem;
+      flex: 1;
+      min-width: 120px;
+      max-width: 200px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .stats-card {
+      flex: 0 0 calc(50% - 1rem) !important;
+      min-width: 180px;
+    }
+
+    /* Botones en pantallas medianas */
+    .filter-actions {
+      gap: 8px;
+    }
+
+    .btn-modern {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      flex: 1;
+      min-width: 100px;
+      max-width: 180px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .search-container {
+      padding: 15px;
+      gap: 15px;
+    }
+    
+    .filter-form {
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .filter-group {
+      min-width: 100%;
+      flex: none;
+    }
+    
+    .filter-actions {
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Botones de controles responsivos */
+    .filter-actions {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .filter-actions .btn-modern {
+      width: 100%;
+      justify-content: center;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+
+    .stats-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stats-card {
+      flex: 1 !important;
+      width: 100% !important;
+      min-width: auto !important;
+      padding: 1.25rem;
+      min-height: 120px;
+    }
+    
+    .stats-label {
+      font-size: 0.9rem;
+    }
+    
+    .stats-number {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .search-container {
+      padding: 12px;
+      gap: 12px;
+    }
+    
+    .filter-form {
+      gap: 12px;
+    }
+    
+    .filter-group {
+      min-width: 100%;
+    }
+    
+    .filter-select {
+      height: 40px;
+      font-size: 0.85rem;
+    }
+    
+    .filter-actions {
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .btn-modern {
+      width: 100%;
+      justify-content: center;
+      padding: 0.75rem 0.5rem;
+      font-size: 0.8rem;
+      max-width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    /* Botones de controles en móvil pequeño */
+    .filter-actions {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .filter-actions .btn-modern {
+      width: 100%;
+      padding: 0.625rem 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    /* Tabla responsiva */
+    .table-responsive {
+      font-size: 0.8rem;
+    }
+
+    .table th,
+    .table td {
+      padding: 0.5rem 0.25rem;
+    }
+
+
+    .stats-grid {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .stats-card {
+      flex: 1 !important;
+      width: 100% !important;
+      min-width: auto !important;
+      padding: 1rem;
+      min-height: 100px;
+    }
+    
+    .stats-label {
+      font-size: 0.8rem;
+    }
+    
+    .stats-number {
+      font-size: 2rem;
+    }
+  }
+
+  /* Pantallas muy pequeñas - asegurar que botones nunca se salgan */
+  @media (max-width: 480px) {
+    .filter-actions {
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .filter-actions .btn-modern {
+      width: 100%;
+      padding: 0.5rem 0.375rem;
+      font-size: 0.75rem;
+      max-width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  /* Móviles extra pequeños */
+  @media (max-width: 360px) {
+    .filter-actions .btn-modern {
+      padding: 0.375rem 0.25rem;
+      font-size: 0.7rem;
+    }
+  }
 </style>
 
 <!-- primero se carga el topbar -->
@@ -140,96 +847,92 @@ if ($mes_actual !== date('Y-m')) {
 
 <!-- inicio del contenido principal -->
 <div class="page-content">
+  <h1 class="page-title">
+    Historial de Asistencia
+  </h1>
 
-  <h4 class="text-center page-title">
-    <i class="fa-solid fa-calendar-check me-2"></i>
-    HISTORIAL DE ASISTENCIA - RBL CONSTRUCTORA
-  </h4>
-
-  <!-- Información del Empleado -->
-  <div class="empleado-info">
-    <div class="row align-items-center">
-      <div class="col-md-2 text-center">
-        <div class="avatar-initial rounded-circle bg-white" 
-             style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: var(--rbl-secondary);">
-          <?=strtoupper(substr($empleado->nombre, 0, 1) . substr($empleado->apellido, 0, 1))?>
-        </div>
+  <!-- Estadísticas -->
+  <div class="toolbar-section">
+    <div class="stats-grid">
+      <div class="stats-card">
+        <div class="stats-label">Total Días</div>
+        <div class="stats-number primary"><?=$total_dias?></div>
       </div>
-      <div class="col-md-10">
-        <h3 class="mb-1"><?=ucwords(strtolower($empleado->nombre . ' ' . $empleado->apellido))?></h3>
-        <div class="row">
-          <div class="col-md-6">
-            <p class="mb-1"><strong>DNI:</strong> <?=$empleado->dni?></p>
-            <p class="mb-1"><strong>Cargo:</strong> <?=ucwords($empleado->cargo_nombre)?></p>
-          </div>
-          <div class="col-md-6">
-            <?php if ($empleado->horario_desc): ?>
-              <p class="mb-1"><strong>Horario:</strong> <?=$empleado->horario_desc?></p>
-              <p class="mb-1"><strong>Entrada:</strong> <?=date('H:i', strtotime($empleado->hora_entrada))?> - <strong>Salida:</strong> <?=date('H:i', strtotime($empleado->hora_salida))?></p>
-            <?php else: ?>
-              <p class="mb-1 text-warning"><strong>Sin horario asignado</strong></p>
-            <?php endif; ?>
-          </div>
-        </div>
+      <div class="stats-card">
+        <div class="stats-label">Días Completos</div>
+        <div class="stats-number success"><?=$dias_completos?></div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-label">Llegadas Tarde</div>
+        <div class="stats-number danger"><?=$llegadas_tarde?></div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-label">Salidas Tempranas</div>
+        <div class="stats-number warning"><?=$salidas_temprano?></div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-label">Sin Registro Salida</div>
+        <div class="stats-number warning"><?=$dias_sin_salida?></div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-label">Promedio Horas/Día</div>
+        <div class="stats-number primary"><?=number_format($promedio_horas, 1)?></div>
       </div>
     </div>
   </div>
 
-  <!-- Filtros -->
-  <div class="card card-rbl mb-4">
-    <div class="card-header" style="background-color: var(--rbl-secondary); color: white;">
-      <h6 class="mb-0"><i class="fa-solid fa-filter me-2"></i>Filtros de Búsqueda</h6>
-    </div>
-    <div class="card-body">
-      <form method="GET" action="">
+  <!-- Barra de herramientas superior -->
+  <div class="toolbar-section">
+
+      <form method="GET" action="" class="filter-form">
         <input type="hidden" name="id" value="<?=$id_empleado?>">
-        <div class="row">
-          <div class="col-md-3">
-            <label class="form-label">Mes</label>
-            <select class="form-select" name="mes" onchange="this.form.submit()">
-              <?php
-              // Generar opciones de los últimos 12 meses
-              for ($i = 11; $i >= 0; $i--) {
-                $fecha_option = date('Y-m', strtotime("-$i months"));
-                $fecha_texto = date('F Y', strtotime("-$i months"));
-                $selected = ($mes_actual == $fecha_option) ? 'selected' : '';
-                
-                // Traducir nombres de meses
-                $meses_es = [
-                  'January' => 'Enero', 'February' => 'Febrero', 'March' => 'Marzo',
-                  'April' => 'Abril', 'May' => 'Mayo', 'June' => 'Junio',
-                  'July' => 'Julio', 'August' => 'Agosto', 'September' => 'Septiembre',
-                  'October' => 'Octubre', 'November' => 'Noviembre', 'December' => 'Diciembre'
-                ];
-                
-                foreach ($meses_es as $en => $es) {
-                  $fecha_texto = str_replace($en, $es, $fecha_texto);
-                }
-                
-                echo "<option value='$fecha_option' $selected>$fecha_texto</option>";
+        <!-- Filtro por Mes -->
+        <div class="filter-group">
+          <label class="filter-label">Mes</label>
+          <select class="filter-select" name="mes" onchange="this.form.submit()">
+            <?php
+            // Generar opciones de los últimos 12 meses
+            for ($i = 11; $i >= 0; $i--) {
+              $fecha_option = date('Y-m', strtotime("-$i months"));
+              $fecha_texto = date('F Y', strtotime("-$i months"));
+              $selected = ($mes_actual == $fecha_option) ? 'selected' : '';
+              
+              // Traducir nombres de meses
+              $meses_es = [
+                'January' => 'Enero', 'February' => 'Febrero', 'March' => 'Marzo',
+                'April' => 'Abril', 'May' => 'Mayo', 'June' => 'Junio',
+                'July' => 'Julio', 'August' => 'Agosto', 'September' => 'Septiembre',
+                'October' => 'Octubre', 'November' => 'Noviembre', 'December' => 'Diciembre'
+              ];
+              
+              foreach ($meses_es as $en => $es) {
+                $fecha_texto = str_replace($en, $es, $fecha_texto);
               }
-              ?>
-            </select>
+              
+              echo "<option value='$fecha_option' $selected>$fecha_texto</option>";
+            }
+            ?>
+          </select>
+        </div>
+
+        <!-- Filtro Fecha Inicio -->
+        <div class="filter-group">
+          <label class="filter-label">Fecha Inicio</label>
+          <div class="date-filter-wrapper">
+            <input type="date" id="fechaInicioFilter" class="filter-select" name="fecha_inicio" value="<?=$fecha_inicio?>">
+            <span class="material-symbols-outlined date-icon">calendar_month</span>
           </div>
-          <div class="col-md-3">
-            <label class="form-label">Fecha Inicio</label>
-            <input type="date" class="form-control" name="fecha_inicio" value="<?=$fecha_inicio?>">
-          </div>
-          <div class="col-md-3">
-            <label class="form-label">Fecha Fin</label>
-            <input type="date" class="form-control" name="fecha_fin" value="<?=$fecha_fin?>">
-          </div>
-          <div class="col-md-3 d-flex align-items-end">
-            <button type="submit" class="btn btn-rbl-primary me-2">
-              <i class="fa-solid fa-search"></i> Buscar
-            </button>
-            <a href="ver_asistencia.php?id=<?=$id_empleado?>" class="btn btn-outline-secondary">
-              <i class="fa-solid fa-refresh"></i> Limpiar
-            </a>
+        </div>
+
+        <!-- Filtro Fecha Fin -->
+        <div class="filter-group">
+          <label class="filter-label">Fecha Fin</label>
+          <div class="date-filter-wrapper">
+            <input type="date" id="fechaFinFilter" class="filter-select" name="fecha_fin" value="<?=$fecha_fin?>">
+            <span class="material-symbols-outlined date-icon">calendar_month</span>
           </div>
         </div>
       </form>
-    </div>
   </div>
 
   <?php
@@ -244,13 +947,7 @@ if ($mes_actual !== date('Y-m')) {
   $asistencia_query->execute();
   $asistencias = $asistencia_query->get_result();
 
-  // Calcular estadísticas
-  $total_dias = 0;
-  $dias_completos = 0;
-  $llegadas_tarde = 0;
-  $salidas_temprano = 0;
-  $total_horas = 0;
-  $dias_sin_salida = 0;
+  // Calcular estadísticas (las variables ya están inicializadas arriba)
 
   $registros_array = [];
   while ($registro = $asistencias->fetch_object()) {
@@ -287,205 +984,159 @@ if ($mes_actual !== date('Y-m')) {
   $promedio_horas = $dias_completos > 0 ? $total_horas / $dias_completos : 0;
   ?>
 
-  <!-- Estadísticas -->
-  <div class="row mb-4">
-    <div class="col-md-2">
-      <div class="stat-card">
-        <i class="fa-solid fa-calendar-days fa-2x text-primary mb-2"></i>
-        <h4 style="color: var(--rbl-secondary);"><?=$total_dias?></h4>
-        <small class="text-muted">Total Días</small>
-      </div>
-    </div>
-    <div class="col-md-2">
-      <div class="stat-card">
-        <i class="fa-solid fa-check-circle fa-2x text-success mb-2"></i>
-        <h4 style="color: var(--rbl-secondary);"><?=$dias_completos?></h4>
-        <small class="text-muted">Días Completos</small>
-      </div>
-    </div>
-    <div class="col-md-2">
-      <div class="stat-card">
-        <i class="fa-solid fa-clock fa-2x text-warning mb-2"></i>
-        <h4 style="color: var(--rbl-secondary);"><?=$llegadas_tarde?></h4>
-        <small class="text-muted">Llegadas Tarde</small>
-      </div>
-    </div>
-    <div class="col-md-2">
-      <div class="stat-card">
-        <i class="fa-solid fa-door-open fa-2x text-danger mb-2"></i>
-        <h4 style="color: var(--rbl-secondary);"><?=$salidas_temprano?></h4>
-        <small class="text-muted">Salidas Tempranas</small>
-      </div>
-    </div>
-    <div class="col-md-2">
-      <div class="stat-card">
-        <i class="fa-solid fa-exclamation-triangle fa-2x text-warning mb-2"></i>
-        <h4 style="color: var(--rbl-secondary);"><?=$dias_sin_salida?></h4>
-        <small class="text-muted">Sin Registro Salida</small>
-      </div>
-    </div>
-    <div class="col-md-2">
-      <div class="stat-card">
-        <i class="fa-solid fa-business-time fa-2x text-info mb-2"></i>
-        <h4 style="color: var(--rbl-secondary);"><?=number_format($promedio_horas, 1)?></h4>
-        <small class="text-muted">Promedio Horas/Día</small>
-      </div>
-    </div>
-  </div>
-
   <!-- Controles -->
-  <div class="row mb-3">
-    <div class="col-md-6">
-      <a href="empleado.php" class="btn btn-outline-secondary">
-        <i class="fa-solid fa-arrow-left"></i> Volver al Listado
-      </a>
-    </div>
-    <div class="col-md-6 text-end">
-      <div class="btn-group" role="group">
-        <button type="button" class="btn btn-outline-success btn-sm" onclick="exportarAsistencia()">
-          <i class="fa-solid fa-file-excel"></i> Exportar Excel
+  <div class="toolbar-section">
+      <div class="filter-actions">
+        <a href="empleado.php" class="btn-modern btn-volver">
+          <span class="material-icons">arrow_back</span> Volver al Listado
+        </a>
+        <button type="button" class="btn-modern btn-exportar" onclick="exportarAsistencia()">
+          <span class="material-icons">file_download</span> Exportar Excel
         </button>
-        <button type="button" class="btn btn-outline-danger btn-sm" onclick="generarReporte()">
-          <i class="fa-solid fa-file-pdf"></i> Generar PDF
+        <button type="button" class="btn-modern btn-pdf" onclick="generarReporte()">
+          <span class="material-icons">picture_as_pdf</span> Generar PDF
         </button>
       </div>
-    </div>
   </div>
 
   <!-- Tabla de Asistencias -->
-  <div class="table-responsive">
-    <table class="table table-bordered table-hover w-100" id="tablaAsistencia">
-      <thead class="table-rbl">
-        <tr>
-          <th scope="col" class="text-center">FECHA</th>
-          <th scope="col" class="text-center">DÍA</th>
-          <th scope="col" class="text-center">ENTRADA</th>
-          <th scope="col" class="text-center">SALIDA</th>
-          <th scope="col" class="text-center">HORAS TRABAJADAS</th>
-          <th scope="col" class="text-center">ESTADO</th>
-          <th scope="col" class="text-center">OBSERVACIONES</th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php 
-        if (empty($registros_array)) {
-          echo "<tr><td colspan='7' class='text-center text-muted py-4'>No hay registros de asistencia en el período seleccionado</td></tr>";
-        } else {
-          foreach ($registros_array as $registro) {
-            $fecha_registro = date('Y-m-d', strtotime($registro->entrada));
-            $dia_semana = date('l', strtotime($registro->entrada));
-            
-            // Traducir día de la semana
-            $dias_es = [
-              'Monday' => 'Lunes', 'Tuesday' => 'Martes', 'Wednesday' => 'Miércoles',
-              'Thursday' => 'Jueves', 'Friday' => 'Viernes', 'Saturday' => 'Sábado', 'Sunday' => 'Domingo'
-            ];
-            $dia_semana_es = $dias_es[$dia_semana] ?? $dia_semana;
-            
-            // Calcular estado del registro
-            $estado_clase = '';
-            $estado_texto = '';
-            $observaciones = [];
-            
-            // Verificar llegada tarde
-            $llegada_tarde = false;
-            if ($empleado->hora_entrada && $registro->entrada) {
-              $hora_entrada_esperada = strtotime($empleado->hora_entrada);
-              $hora_entrada_real = strtotime(date('H:i:s', strtotime($registro->entrada)));
-              $diferencia_entrada = ($hora_entrada_real - $hora_entrada_esperada) / 60; // en minutos
+  <div class="toolbar-section">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover w-100" id="tablaAsistencia">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col" class="text-center">Fecha</th>
+            <th scope="col" class="text-center">Día</th>
+            <th scope="col" class="text-center">Entrada</th>
+            <th scope="col" class="text-center">Salida</th>
+            <th scope="col" class="text-center">Horas Trabajadas</th>
+            <th scope="col" class="text-center">Estado</th>
+            <th scope="col" class="text-center">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php 
+          if (empty($registros_array)) {
+            echo "<tr><td colspan='7' class='text-center text-muted py-4'>No hay registros de asistencia en el período seleccionado</td></tr>";
+          } else {
+            foreach ($registros_array as $registro) {
+              $fecha_registro = date('Y-m-d', strtotime($registro->entrada));
+              $dia_semana = date('l', strtotime($registro->entrada));
               
-              if ($diferencia_entrada > 5) {
-                $llegada_tarde = true;
-                $observaciones[] = "Llegada tarde (" . number_format($diferencia_entrada, 0) . " min)";
-              }
-            }
-            
-            // Verificar salida temprana
-            $salida_temprana = false;
-            if ($empleado->hora_salida && $registro->salida) {
-              $hora_salida_esperada = strtotime($empleado->hora_salida);
-              $hora_salida_real = strtotime(date('H:i:s', strtotime($registro->salida)));
-              $diferencia_salida = ($hora_salida_esperada - $hora_salida_real) / 60; // en minutos
+              // Traducir día de la semana
+              $dias_es = [
+                'Monday' => 'Lunes', 'Tuesday' => 'Martes', 'Wednesday' => 'Miércoles',
+                'Thursday' => 'Jueves', 'Friday' => 'Viernes', 'Saturday' => 'Sábado', 'Sunday' => 'Domingo'
+              ];
+              $dia_semana_es = $dias_es[$dia_semana] ?? $dia_semana;
               
-              if ($diferencia_salida > 5) {
-                $salida_temprana = true;
-                $observaciones[] = "Salida temprana (" . number_format($diferencia_salida, 0) . " min)";
+              // Calcular estado del registro
+              $estado_clase = '';
+              $estado_texto = '';
+              $observaciones = [];
+              
+              // Verificar llegada tarde
+              $llegada_tarde = false;
+              if ($empleado->hora_entrada && $registro->entrada) {
+                $hora_entrada_esperada = strtotime($empleado->hora_entrada);
+                $hora_entrada_real = strtotime(date('H:i:s', strtotime($registro->entrada)));
+                $diferencia_entrada = ($hora_entrada_real - $hora_entrada_esperada) / 60; // en minutos
+                
+                if ($diferencia_entrada > 5) {
+                  $llegada_tarde = true;
+                  $observaciones[] = "Llegada tarde (" . number_format($diferencia_entrada, 0) . " min)";
+                }
               }
+              
+              // Verificar salida temprana
+              $salida_temprana = false;
+              if ($empleado->hora_salida && $registro->salida) {
+                $hora_salida_esperada = strtotime($empleado->hora_salida);
+                $hora_salida_real = strtotime(date('H:i:s', strtotime($registro->salida)));
+                $diferencia_salida = ($hora_salida_esperada - $hora_salida_real) / 60; // en minutos
+                
+                if ($diferencia_salida > 5) {
+                  $salida_temprana = true;
+                  $observaciones[] = "Salida temprana (" . number_format($diferencia_salida, 0) . " min)";
+                }
+              }
+              
+              // Determinar clase CSS y estado
+              if (!$registro->salida) {
+                $estado_clase = 'table-warning';
+                $estado_texto = '<span class="badge bg-warning">Sin Salida</span>';
+                $observaciones[] = "Falta registro de salida";
+              } elseif ($llegada_tarde || $salida_temprana) {
+                $estado_clase = $llegada_tarde ? 'late-entry' : 'early-exit';
+                $estado_texto = '<span class="badge bg-warning">Irregular</span>';
+              } else {
+                $estado_clase = 'perfect-attendance';
+                $estado_texto = '<span class="badge bg-success">Completo</span>';
+              }
+              
+              // Calcular horas trabajadas
+              $horas_trabajadas = '';
+              if ($registro->salida) {
+                $segundos_trabajados = strtotime($registro->salida) - strtotime($registro->entrada);
+                $horas = floor($segundos_trabajados / 3600);
+                $minutos = floor(($segundos_trabajados % 3600) / 60);
+                $horas_trabajadas = "{$horas}h {$minutos}m";
+              } else {
+                $horas_trabajadas = '<span class="text-muted">--</span>';
+              }
+              
+              echo "<tr class='{$estado_clase}'>";
+              echo "<td class='text-center'><strong>" . date('d/m/Y', strtotime($registro->entrada)) . "</strong></td>";
+              echo "<td class='text-center'>{$dia_semana_es}</td>";
+              echo "<td class='text-center time-display'>" . date('H:i:s', strtotime($registro->entrada)) . "</td>";
+              echo "<td class='text-center time-display'>" . ($registro->salida ? date('H:i:s', strtotime($registro->salida)) : '<span class="text-muted">--</span>') . "</td>";
+              echo "<td class='text-center'><strong>{$horas_trabajadas}</strong></td>";
+              echo "<td class='text-center'>{$estado_texto}</td>";
+              echo "<td class='text-center'>";
+              if (empty($observaciones)) {
+                echo '<span class="text-muted">Normal</span>';
+              } else {
+                echo '<small>' . implode('<br>', $observaciones) . '</small>';
+              }
+              echo "</td>";
+              echo "</tr>";
             }
-            
-            // Determinar clase CSS y estado
-            if (!$registro->salida) {
-              $estado_clase = 'table-warning';
-              $estado_texto = '<span class="badge bg-warning">Sin Salida</span>';
-              $observaciones[] = "Falta registro de salida";
-            } elseif ($llegada_tarde || $salida_temprana) {
-              $estado_clase = $llegada_tarde ? 'late-entry' : 'early-exit';
-              $estado_texto = '<span class="badge bg-warning">Irregular</span>';
-            } else {
-              $estado_clase = 'perfect-attendance';
-              $estado_texto = '<span class="badge bg-success">Completo</span>';
-            }
-            
-            // Calcular horas trabajadas
-            $horas_trabajadas = '';
-            if ($registro->salida) {
-              $segundos_trabajados = strtotime($registro->salida) - strtotime($registro->entrada);
-              $horas = floor($segundos_trabajados / 3600);
-              $minutos = floor(($segundos_trabajados % 3600) / 60);
-              $horas_trabajadas = "{$horas}h {$minutos}m";
-            } else {
-              $horas_trabajadas = '<span class="text-muted">--</span>';
-            }
-            
-            echo "<tr class='{$estado_clase}'>";
-            echo "<td class='text-center'><strong>" . date('d/m/Y', strtotime($registro->entrada)) . "</strong></td>";
-            echo "<td class='text-center'>{$dia_semana_es}</td>";
-            echo "<td class='text-center time-display'>" . date('H:i:s', strtotime($registro->entrada)) . "</td>";
-            echo "<td class='text-center time-display'>" . ($registro->salida ? date('H:i:s', strtotime($registro->salida)) : '<span class="text-muted">--</span>') . "</td>";
-            echo "<td class='text-center'><strong>{$horas_trabajadas}</strong></td>";
-            echo "<td class='text-center'>{$estado_texto}</td>";
-            echo "<td class='text-center'>";
-            if (empty($observaciones)) {
-              echo '<span class="text-muted">Normal</span>';
-            } else {
-              echo '<small>' . implode('<br>', $observaciones) . '</small>';
-            }
-            echo "</td>";
-            echo "</tr>";
           }
-        }
-        ?>
-      </tbody>
-    </table>
+          ?>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <!-- Resumen del período -->
   <?php if (!empty($registros_array)): ?>
-  <div class="card card-rbl mt-4">
-    <div class="card-header" style="background-color: var(--rbl-secondary); color: white;">
-      <h6 class="mb-0"><i class="fa-solid fa-chart-line me-2"></i>Resumen del Período</h6>
-    </div>
-    <div class="card-body">
-      <div class="row">
-        <div class="col-md-3">
-          <h6>Total de Horas Trabajadas</h6>
-          <h4 style="color: var(--rbl-primary);"><?=number_format($total_horas, 1)?> horas</h4>
-        </div>
-        <div class="col-md-3">
-          <h6>Porcentaje de Asistencia Completa</h6>
-          <h4 style="color: var(--rbl-success);">
-            <?=$total_dias > 0 ? number_format(($dias_completos / $total_dias) * 100, 1) : 0?>%
-          </h4>
-        </div>
-        <div class="col-md-3">
-          <h6>Porcentaje de Puntualidad</h6>
-          <h4 style="color: var(--rbl-info);">
-            <?=$total_dias > 0 ? number_format((($total_dias - $llegadas_tarde) / $total_dias) * 100, 1) : 0?>%
-          </h4>
-        </div>
-        <div class="col-md-3">
-          <h6>Días Laborales</h6>
-          <h4 style="color: var(--rbl-secondary);"><?=$total_dias?> días</h4>
+  <div class="toolbar-section">
+    <div class="card card-rbl">
+      <div class="card-header" style="background-color: var(--rbl-secondary); color: white;">
+        <h6 class="mb-0"><i class="fa-solid fa-chart-line me-2"></i>Resumen del Período</h6>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+            <h6>Total de Horas Trabajadas</h6>
+            <h4 style="color: var(--rbl-primary);"><?=number_format($total_horas, 1)?> horas</h4>
+          </div>
+          <div class="col-md-3">
+            <h6>Porcentaje de Asistencia Completa</h6>
+            <h4 style="color: var(--rbl-success);">
+              <?=$total_dias > 0 ? number_format(($dias_completos / $total_dias) * 100, 1) : 0?>%
+            </h4>
+          </div>
+          <div class="col-md-3">
+            <h6>Porcentaje de Puntualidad</h6>
+            <h4 style="color: var(--rbl-info);">
+              <?=$total_dias > 0 ? number_format((($total_dias - $llegadas_tarde) / $total_dias) * 100, 1) : 0?>%
+            </h4>
+          </div>
+          <div class="col-md-3">
+            <h6>Días Laborales</h6>
+            <h4 style="color: var(--rbl-secondary);"><?=$total_dias?> días</h4>
+          </div>
         </div>
       </div>
     </div>
@@ -533,6 +1184,132 @@ function generarReporte() {
   
   window.open(`reporte_asistencia_pdf.php?id=${empleadoId}&fecha_inicio=${fechaInicio}&fecha_fin=${fechaFin}`, '_blank');
 }
+
+// Función para aplicar filtros automáticamente
+function aplicarFiltros() {
+  const form = document.querySelector('.filter-form');
+  const formData = new FormData(form);
+  const params = new URLSearchParams();
+  
+  // Agregar todos los parámetros del formulario
+  for (let [key, value] of formData.entries()) {
+    params.append(key, value);
+  }
+  
+  // Redirigir con los nuevos parámetros
+  window.location.href = `ver_asistencia.php?${params.toString()}`;
+}
+
+// Funcionalidad de filtros con estilo
+document.addEventListener('DOMContentLoaded', function() {
+  // Evento para filtro por fecha inicio
+  const fechaInicioInput = document.getElementById('fechaInicioFilter');
+  if (fechaInicioInput) {
+    fechaInicioInput.addEventListener('change', function() {
+      aplicarFiltros();
+    });
+  }
+  
+  // Evento para filtro por fecha fin
+  const fechaFinInput = document.getElementById('fechaFinFilter');
+  if (fechaFinInput) {
+    fechaFinInput.addEventListener('change', function() {
+      aplicarFiltros();
+    });
+  }
+
+  // Función para abrir el calendario (fecha inicio)
+  function openDatePickerInicio() {
+    const dateInput = document.getElementById('fechaInicioFilter');
+    if (!dateInput) return;
+    
+    // Método 1: showPicker() (navegadores modernos)
+    if (typeof dateInput.showPicker === 'function') {
+      try {
+        dateInput.showPicker();
+        return;
+      } catch (e) {
+        console.log('showPicker no disponible');
+      }
+    }
+    
+    // Método 2: Focus y click
+    dateInput.focus();
+    dateInput.click();
+  }
+
+  // Función para abrir el calendario (fecha fin)
+  function openDatePickerFin() {
+    const dateInput = document.getElementById('fechaFinFilter');
+    if (!dateInput) return;
+    
+    // Método 1: showPicker() (navegadores modernos)
+    if (typeof dateInput.showPicker === 'function') {
+      try {
+        dateInput.showPicker();
+        return;
+      } catch (e) {
+        console.log('showPicker no disponible');
+      }
+    }
+    
+    // Método 2: Focus y click
+    dateInput.focus();
+    dateInput.click();
+  }
+
+  // Hacer que todo el contenedor de fecha inicio sea clickeable
+  const fechaInicioWrapper = document.querySelector('.date-filter-wrapper:first-of-type');
+  if (fechaInicioWrapper) {
+    fechaInicioWrapper.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openDatePickerInicio();
+    });
+  }
+
+  // Hacer que todo el contenedor de fecha fin sea clickeable
+  const fechaFinWrapper = document.querySelector('.date-filter-wrapper:last-of-type');
+  if (fechaFinWrapper) {
+    fechaFinWrapper.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openDatePickerFin();
+    });
+  }
+  
+  // Evento para el icono de calendario Google Material Icons (fecha inicio)
+  const fechaInicioIcon = document.querySelector('.date-filter-wrapper:first-of-type .date-icon');
+  if (fechaInicioIcon) {
+    fechaInicioIcon.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dateInput = document.getElementById('fechaInicioFilter');
+      if (dateInput && typeof dateInput.showPicker === 'function') {
+        dateInput.showPicker();
+      } else {
+        dateInput.focus();
+        dateInput.click();
+      }
+    });
+  }
+
+  // Evento para el icono de calendario Google Material Icons (fecha fin)
+  const fechaFinIcon = document.querySelector('.date-filter-wrapper:last-of-type .date-icon');
+  if (fechaFinIcon) {
+    fechaFinIcon.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dateInput = document.getElementById('fechaFinFilter');
+      if (dateInput && typeof dateInput.showPicker === 'function') {
+        dateInput.showPicker();
+      } else {
+        dateInput.focus();
+        dateInput.click();
+      }
+    });
+  }
+});
 </script>
 
 <!-- por ultimo se carga el footer -->

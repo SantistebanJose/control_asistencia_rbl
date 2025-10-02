@@ -5,15 +5,194 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 }
 ?>
 
-<style>
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-  /* Tabla para cargos */
-  .table {
-    border: none;
-    border-radius: 0;
+<style>
+  /* Layout específico para cargo.php */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  /* Grid responsivo para estadísticas */
+  .stats-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 1.5rem !important;
+  }
+
+  .stats-card {
+    flex: 1 !important;
+    min-width: 0 !important;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    position: relative;
     overflow: hidden;
+  }
+
+  .stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+
+  .stats-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .stats-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .stats-number.primary {
+    color: #007bff;
+  }
+
+  .stats-number.success {
+    color: #28a745;
+  }
+
+  .stats-number.warning {
+    color: #ffc107;
+  }
+
+  .stats-number.danger {
+    color: #dc3545;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+    
+    .stats-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      gap: 1rem !important;
+    }
+    
+    .stats-card {
+      flex: 0 0 calc(50% - 0.5rem) !important;
+      padding: 1rem;
+      min-height: 100px;
+    }
+    
+    .stats-number {
+      font-size: 2rem;
+    }
+    
+    .stats-label {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+    
+    .stats-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      gap: 0.5rem !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    
+    .stats-card {
+      flex: 0 0 120px !important;
+      padding: 0.75rem;
+      min-height: 80px;
+      min-width: 120px;
+    }
+    
+    .stats-number {
+      font-size: 1.2rem;
+    }
+    
+    .stats-label {
+      font-size: 0.7rem;
+    }
+  }
+
+  /* Tablas Responsivas */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+  }
+
+  .table-responsive table {
+    margin-bottom: 0;
+    width: 100%;
+    min-width: 500px;
+  }
+
+  /* Tabla minimalista */
+  .table {
+    border-collapse: collapse;
+    width: 100%;
     background: #ffffff;
-    box-shadow: none;
   }
 
   .table thead th {
@@ -37,15 +216,17 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   }
 
   .table tbody tr:hover {
-    background: #f8f9fa;
+    background-color: #f8f9fa;
   }
 
   .table tbody td {
     padding: 0.75rem;
     border-bottom: 1px solid #e9ecef;
     border-right: 1px solid #e9ecef;
-    color: #343a40;
+    font-weight: 400;
+    vertical-align: middle;
     font-size: 0.875rem;
+    color: #343a40;
   }
 
   .table tbody td:last-child {
@@ -55,39 +236,58 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   /* Estilos para barra de herramientas */
   .toolbar-section {
     background: transparent;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Botones modernos de la sección de herramientas */
+  .btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
     border: none;
-    padding: 0;
-    box-shadow: none;
-    margin-bottom: 0.5rem;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 44px;
+    min-height: 44px;
+    line-height: 1;
+  }
+
+  .btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-modern:active {
+    transform: translateY(0);
+  }
+
+  .btn-modern .material-icons {
+    font-size: 1.1rem;
   }
 
   /* Botón Exportar */
   .btn-exportar {
     background: #ffffff !important;
     border: 1px solid #dee2e6 !important;
-    color: #343a40 !important;
-    padding: 0.5rem 1rem !important;
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    height: 36px !important;
-    transition: all 0.2s ease !important;
+    color: #1F2322 !important;
   }
 
   .btn-exportar:hover {
     background: #f8f9fa !important;
-    border-color: #343a40 !important;
+    color: #1F2322 !important;
   }
 
-  /* Botón Agregar Cargo */
+  /* Botón Agregar */
   .btn-agregar {
     background: #1F2322 !important;
     border: 1px solid #1F2322 !important;
     color: #ffffff !important;
-    padding: 0.5rem 1rem !important;
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    height: 36px !important;
-    transition: all 0.2s ease !important;
   }
 
   .btn-agregar:hover {
@@ -96,33 +296,59 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     color: #ffffff !important;
   }
 
-  /* Campo de búsqueda */
+  .search-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  /* Campo de búsqueda moderno */
   .search-input-wrapper {
-    height: 36px !important;
-    width: auto !important;
     position: relative;
-    margin-bottom: 10;
+    flex: 1;
+    min-width: 280px;
   }
 
   .search-icon {
     position: absolute;
-    left: 10px;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
     color: #6c757d;
-    font-size: 0.875rem;
+    font-size: 1.2rem;
     z-index: 2;
     pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    width: 20px;
   }
 
   .search-input {
-    padding-left: 35px !important;
-    border: 1px solid #dee2e6 !important;
-    background: #ffffff !important;
-    color: #343a40 !important;
-    font-size: 0.875rem !important;
-    box-shadow: none !important;
-    transition: all 0.2s ease !important;
+    width: 100%;
+    height: 44px;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .search-input:focus {
+    border-color: #1F2322;
+    box-shadow: 0 0 0 3px rgba(31, 35, 34, 0.1);
+    outline: none;
+  }
+
+  .search-input::placeholder {
+    color: #6c757d;
+    font-weight: 400;
   }
 
 
@@ -222,6 +448,42 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   .stats-number.warning {
     color: #ffc107 !important;
     background: transparent !important;
+  }
+
+  /* Badges modernos con tamaño uniforme como empleado.php */
+  .badge-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .badge-empleados-asignados {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-color: #bbdefb;
+  }
+
+  .badge-empleados-asignados .material-icons {
+    color: #1976d2;
+    font-size: 18px;
+    margin-right: 4px;
+  }
+
+  .badge-sin-empleados {
+    background: #f5f5f5;
+    color: #616161;
+    border-color: #e0e0e0;
+  }
+
+  .badge-sin-empleados .material-icons {
+    color: #616161;
+    font-size: 18px;
+    margin-right: 4px;
   }
 
   /* Badges minimalistas para empleados asignados */
@@ -433,6 +695,102 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     color: #ffffff !important;
   }
 
+  /* Botones de acción estilo imagen */
+  .btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    background: #ffffff;
+    color: #1F2322;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    box-shadow: none;
+    font-size: 0;
+  }
+
+  .btn-sm:hover {
+    background: #f8f9fa;
+    border-color: #1F2322;
+    color: #1F2322;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .btn-sm:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .btn-sm .material-icons {
+    font-size: 16px;
+    color: #1F2322;
+  }
+
+  .btn-sm:hover .material-icons {
+    color: #1F2322;
+  }
+
+  /* Contenedor de botones */
+  .btn-container {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  /* Responsive para filtros */
+  @media (max-width: 768px) {
+    .toolbar-section {
+      padding: 15px;
+    }
+
+    .search-container {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input-wrapper {
+      min-width: 100%;
+    }
+
+    /* Botones responsivos */
+    .d-flex.justify-content-center {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .btn-modern {
+      width: 100%;
+      max-width: 250px;
+      justify-content: center;
+    }
+  }
+
+  /* Responsive para botones */
+  @media (max-width: 576px) {
+    .btn-container {
+      gap: 4px;
+      min-height: 30px;
+    }
+
+    .btn-sm {
+      width: 28px;
+      height: 28px;
+    }
+
+    .btn-sm .material-icons {
+      font-size: 14px;
+    }
+  }
+
 </style>
 
 <!-- primero se carga el topbar -->
@@ -538,21 +896,17 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   }
   ?>
 
-  <!-- Estadísticas -->
-  <div class="row mb-4">
-    <div class="col-md-4">
+  <!-- Sección de Estadísticas -->
+  <div class="toolbar-section">
+    <div class="stats-grid">
       <div class="stats-card">
         <div class="stats-label">Total Cargos</div>
         <div class="stats-number primary"><?=$stats->total_cargos?></div>
       </div>
-    </div>
-    <div class="col-md-4">
       <div class="stats-card">
         <div class="stats-label">Con Empleados</div>
         <div class="stats-number success"><?=$stats->cargos_utilizados?></div>
       </div>
-    </div>
-    <div class="col-md-4">
       <div class="stats-card">
         <div class="stats-label">Sin Empleados</div>
         <div class="stats-number warning"><?=$stats->cargos_sin_usar?></div>
@@ -561,31 +915,34 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   </div>
   
   <!-- Barra de herramientas superior -->
-  <div class="toolbar-section mb-4">
-    <div class="d-flex justify-content-between align-items-center">
-      <div class="search-container">
-        <div class="search-input-wrapper">
-          <input type="text" id="searchInput" class="form-control search-input" placeholder="Buscar cargos...">
-          <i class="fa-solid fa-search search-icon"></i>
-        </div>
+  <div class="toolbar-section">
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar cargos...">
+        <span class="material-icons search-icon">search</span>
       </div>
-      <div class="action-buttons d-flex align-items-center gap-3">
-        <button type="button" class="btn btn-exportar" onclick="exportarTabla()">
-          <i class="fa-solid fa-download"></i> &nbsp; Exportar
-        </button>
-        <a href="registro_cargo.php" class="btn btn-agregar">
-          <i class="fa-solid fa-plus"></i> &nbsp; Agregar Cargo
-        </a>
-      </div>
+    </div>
+  </div>
+
+  <!-- Sección de botones de acción -->
+  <div class="toolbar-section">
+    <div class="d-flex justify-content-center align-items-center flex-wrap gap-3">
+      <button type="button" class="btn btn-exportar btn-modern" onclick="exportarTabla()">
+        <span class="material-icons me-2">download</span>
+        Exportar
+      </button>
+      <a href="registro_cargo.php" class="btn btn-agregar btn-modern">
+        <span class="material-icons me-2">add</span>
+        Agregar Cargo
+      </a>
     </div>
   </div>
   
   <!-- Contenedor responsivo para la tabla -->
   <div class="table-responsive">
     <table class="table table-bordered table-hover w-100" id="example">
-      <thead>
+      <thead class="table-dark">
         <tr>
-          <th scope="col" class="text-center">Id</th>
           <th scope="col">Nombre del Cargo</th>
           <th scope="col" class="text-center">Cantidad de Empleados</th>
           <th scope="col" class="text-center">Acciones</th>
@@ -604,38 +961,38 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
         
         while ($datos = $sql->fetch_object()) { ?>
           <tr>
-            <td class="text-center"><?=$datos->id_cargo?></td>
             <td><?=htmlspecialchars($datos->nombre)?></td>
             <td class="text-center">
-              <span class="badge bg-<?=$datos->total_empleados > 0 ? 'primary' : 'secondary'?>">
+              <span class="badge-modern <?=$datos->total_empleados > 0 ? 'badge-empleados-asignados' : 'badge-sin-empleados'?>">
+                <span class="material-icons"><?=$datos->total_empleados > 0 ? 'people' : 'person_off'?></span>
                 <?=$datos->total_empleados?> empleado(s)
               </span>
             </td>
             <td class="text-center">
-              <div class="btn-group" role="group">
+              <div class="btn-container">
                 <button type="button" 
-                        class="btn btn-outline-secondary btn-sm" 
+                        class="btn btn-warning btn-sm" 
                         title="Editar"
                         onclick="abrirModalEditar(<?=$datos->id_cargo?>, '<?=addslashes($datos->nombre)?>')">
-                  <i class="fa-solid fa-pen-to-square"></i>
+                  <span class="material-icons">edit</span>
                 </button>
                 
                 <?php if ($datos->total_empleados == 0): ?>
                   <a href="cargo.php?action=delete&id=<?=$datos->id_cargo?>" 
-                     class="btn btn-outline-secondary btn-sm" 
+                     class="btn btn-danger btn-sm" 
                      title="Eliminar"
                      onclick="return confirmarEliminacion('<?=addslashes($datos->nombre)?>')">
-                    <i class="fa-solid fa-trash"></i>
+                    <span class="material-icons">delete</span>
                   </a>
                 <?php else: ?>
-                  <button class="btn btn-outline-secondary btn-sm" disabled title="No se puede eliminar - Tiene empleados asignados">
-                    <i class="fa-solid fa-trash"></i>
+                  <button class="btn btn-secondary btn-sm" disabled title="No se puede eliminar - Tiene empleados asignados">
+                    <span class="material-icons">delete</span>
                   </button>
                 <?php endif; ?>
                 
                 <a href="ver_empleados_cargo.php?id=<?=$datos->id_cargo?>" 
-                   class="btn btn-outline-secondary btn-sm" title="Ver empleados">
-                  <i class="fa-solid fa-users"></i>
+                   class="btn btn-info btn-sm" title="Ver empleados">
+                  <span class="material-icons">visibility</span>
                 </a>
               </div>
             </td>

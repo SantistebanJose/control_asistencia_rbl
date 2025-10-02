@@ -10,171 +10,284 @@ function isActive($page_name, $current_page)
 }
 ?>
 
+<!-- Google Material Icons -->
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
+<!-- Sidebar -->
 <style>
-    .logo {
+     .sidebar {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 260px;
+         height: 100vh;
+         background: #1F2322;
+         z-index: 999;
+         overflow-y: auto;
+         transition: width 0.3s ease;
+     }
+
+    .sidebar-header {
+        padding: 10px 15px;
+        text-align: left;
+    }
+
+    .sidebar-logo {
         display: flex;
-        min-width: 50px;
-    }
-
-    .logo img {
-        max-width: 200px;
-        height: auto;
-    }
-
-    .side-menu {
-        background: #1F2322 !important;
-        position: fixed;
-        z-index: 1001;
-        flex-direction: column;
-        border-top-right-radius: 20px;
-        border-bottom-right-radius: 20px;
-    }
-
-    .side-menu-list {
-        display: flex;
-        flex-direction: column;
-        list-style: none;
-    }
-
-    .side-menu a {
-        display: flex;
-        flex-direction: row;
         align-items: center;
-        background-color: transparent;
-        color: #ffffff !important;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+    }
+
+    .logo-image {
+        height: 70px;
+        width: auto;
+        max-width: 200px;
+        object-fit: contain;
+    }
+
+    .sidebar-toggle {
+        background: none;
+        border: none;
+        color: #6c757d;
+        font-size: 16px;
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+
+    .sidebar-toggle:hover {
+        color:rgba(243, 215, 124, 0.67);
+    }
+
+    /* Sidebar collapsed state */
+    .sidebar.collapsed {
+        width: 60px;
+    }
+
+    .sidebar.collapsed .sidebar-logo {
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar.collapsed .logo-image {
+        display: none;
+    }
+
+    .sidebar.collapsed .nav-text {
+        display: none;
+    }
+
+    .sidebar.collapsed .nav-link {
+        justify-content: center;
+        padding: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar.collapsed .nav-link i {
+        margin-right: 0;
+    }
+
+    .sidebar-nav {
+        padding: 10px 0;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 12px 30px;
+        color:rgb(255, 255, 255);
         text-decoration: none;
-        transition: color 0.3s ease;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+        position: relative;
     }
 
-    .side-menu a .material-icons {
-        min-width: 70px;
+    .nav-link:hover {
+        background:transparent;
+        color: #F6BD00;
+    }
+
+    .nav-link.active {
+        background: transparent;
+        color:  #F6BD00;;
+    }
+
+    .active-indicator {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: #F6BD00;
+    }
+
+    .nav-link .material-icons {
+        width: 20px;
+        margin-right: 12px;
         text-align: center;
-        transition: color 0.3s ease;
+        font-size: 18px;
+    }
+
+    .nav-text {
+        flex: 1;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 60px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
         
+        .sidebar .logo-image {
+            display: none;
+        }
+        
+        .sidebar .nav-text {
+            display: none;
+        }
+        
+        .sidebar .nav-link {
+            justify-content: center;
+            padding: 12px;
+        }
+        
+        .sidebar .nav-link i {
+            margin-right: 0;
+        }
+        
+        .sidebar .sidebar-logo {
+            justify-content: center;
+        }
+        
+        .sidebar-toggle {
+            display: none;
+        }
     }
 
-    .side-menu a .lbl {
-        font-size: 15px;
-        font-weight: bold;
-        transition: color 0.3s ease;
-    }
-
-    .side-menu a:hover {
-        background-color: transparent !important;
-    }
-
-    .side-menu a:hover .material-icons,
-    .side-menu a:hover .lbl {
-        background-color: transparent !important;
-        color: #f1c40f !important;
-    }
-
-    .side-menu a.activo .material-icons,
-    .side-menu a.activo .lbl {
-        color: #f1c40f !important;
+    @media (max-width: 576px) {
+        .sidebar {
+            width: 50px;
+        }
+        
+        .sidebar .nav-link {
+            padding: 10px;
+        }
+        
+        .sidebar .nav-link i {
+            font-size: 14px;
+        }
+        
+        .sidebar-header {
+            padding: 8px 10px;
+        }
     }
 </style>
-
-<nav class="side-menu">
-
-    <div class="logo">
-        <img src="../public/img-inicio/logo1.png" alt="RBL">
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <img src="../public/img-inicio/Logotipo 05_1.svg" alt="RBL Logo" class="logo-image">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span class="material-icons">chevron_left</span>
+            </button>
+        </div>
     </div>
 
-    <ul class="side-menu-list p-0">
-        <li class="asistencia">
-            <a href="inicio.php" class="<?php echo isActive('inicio.php', $current_page); ?>">
-                <span class="material-icons">schedule</span>
-                <span class="lbl">Asistencia</span>
-            </a>
-        </li>
-
-        <li class="usuario">
-            <a href="usuario.php" class="<?php echo isActive('usuario.php', $current_page); ?>">
-                <span class="material-icons">person</span>
-                <span class="lbl">Usuarios</span>
-            </a>
-        </li>
-
-        <li class="empleado">
-            <a href="empleado.php" class="<?php echo isActive('empleado.php', $current_page); ?>">
-                <span class="material-icons">group</span>
-                <span class="lbl">Empleados</span>
-            </a>
-        </li>
-
-        <li class="cargo">
-            <a href="cargo.php" class="<?php echo isActive('cargo.php', $current_page); ?>">
-                <span class="material-icons">work</span>
-                <span class="lbl">Cargos</span>
-            </a>
-        </li>
-
-        <li class="acerca">
-            <a href="proyectos.php" class="<?php echo isActive('proyectos.php', $current_page); ?>">
-                <span class="material-icons">info</span>
-                <span class="lbl">Proyectos</span>
-            </a>
-        </li>
-         <li class="acerca">
-            <a href="acerca.php" class="<?php echo isActive('acerca.php', $current_page); ?>">
-                <span class="material-icons">info</span>
-                <span class="lbl">Acerca de</span>
-            </a>
-        </li>
-
-        <li class="cerrar_sesion">
-            <a href="../controlador/controlador_cerrar_sesion.php" class="<?php echo isActive('controlador_cerrar_sesion.php', $current_page); ?>">
-                <span class="material-icons">logout</span>
-                <span class="lbl">Cerrar sesión</span>
-            </a>
-        </li>
-    </ul>
+    <div class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="inicio.php" class="nav-link <?php echo isActive('inicio.php', $current_page) ? 'active' : ''; ?>">
+                    <span class="material-icons">schedule</span>
+                    <span class="nav-text">Asistencia</span>
+                    <?php if(isActive('inicio.php', $current_page)): ?>
+                        <div class="active-indicator"></div>
+                    <?php endif; ?>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="usuario.php" class="nav-link <?php echo isActive('usuario.php', $current_page) ? 'active' : ''; ?>">
+                    <span class="material-icons">people</span>
+                    <span class="nav-text">Usuarios</span>
+                    <?php if(isActive('usuario.php', $current_page)): ?>
+                        <div class="active-indicator"></div>
+                    <?php endif; ?>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="empleado.php" class="nav-link">
+                    <span class="material-icons">group</span>
+                    <span class="nav-text">Empleados</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="cargo.php" class="nav-link">
+                    <span class="material-icons">work</span>
+                    <span class="nav-text">Cargos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="proyectos.php" class="nav-link">
+                    <span class="material-icons">folder</span>
+                    <span class="nav-text">Proyectos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="acerca.php" class="nav-link">
+                    <span class="material-icons">info</span>
+                    <span class="nav-text">Acerca de</span>
+                </a>
+            </li>
+        </ul>
+    </div>
 </nav>
 
-<?php
-// OPCIÓN ALTERNATIVA: Si quieres más control, puedes usar un array de páginas
-/*
-$menu_items = [
-    'inicio.php' => ['label' => 'ASISTENCIA', 'icon' => 'house.png'],
-    'usuario.php' => ['label' => 'USUARIOS', 'icon' => 'user.png'],
-    'subir_archivos.php' => ['label' => 'COMPARTIR ARCHIVOS', 'icon' => 'cuota.png'],
-    'ver_trabajos.php' => ['label' => 'VER TRABAJOS', 'icon' => 'archivo.png'],
-    'controlador_cerrar_sesion.php' => ['label' => 'CERRAR SESIÓN', 'icon' => 'archivo.png']
-];
-
-foreach ($menu_items as $page => $item) {
-    $active_class = ($current_page === $page) ? 'activo' : '';
-    echo "<li class='red'>";
-    echo "<a href='{$page}' class='{$active_class}'>";
-    echo "<img src='../public/img-inicio/{$item['icon']}' class='img-inicio' alt=''>";
-    echo "<span class='lbl'>{$item['label']}</span>";
-    echo "</a>";
-    echo "</li>";
-}
-*/
-?>
-
-<!-- EJEMPLO DE CÓMO INCLUIR EL MENÚ EN TUS PÁGINAS -->
-<?php
-// En inicio.php, usuario.php, etc.
-// include 'components/menu.php';
-?>
-
-<!-- OPCIÓN 3: Si necesitas más flexibilidad, puedes pasar el nombre de la página -->
-<?php
-/*
-// components/menu.php
-$active_page = isset($page_name) ? $page_name : basename($_SERVER['PHP_SELF']);
-
-function isActiveCustom($page_name, $active_page) {
-    return $active_page === $page_name ? 'activo' : '';
-}
-
-// Y en cada página definir:
-// $page_name = 'inicio.php';
-// include 'components/menu.php';
-*/
-?>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    const toggleIcon = toggleBtn.querySelector('i');
+    const topBar = document.querySelector('.top-bar');
+    const mainContent = document.querySelector('.main-content');
+    const pageContent = document.querySelector('.page-content');
+    
+    // Check if mobile
+    function isMobile() {
+        return window.innerWidth <= 768;
+    }
+    
+    // Toggle sidebar collapse with synchronized transitions
+    toggleBtn.addEventListener('click', function() {
+        if (isMobile()) {
+            // Mobile: sidebar is always visible, no toggle needed
+            return;
+        } else {
+            // Desktop behavior: collapse/expand
+            // Add transition to all elements for smooth animation
+            sidebar.style.transition = 'width 0.3s ease';
+            if (topBar) topBar.style.transition = 'left 0.3s ease';
+            if (mainContent) mainContent.style.transition = 'margin-left 0.3s ease';
+            if (pageContent) pageContent.style.transition = 'margin-left 0.3s ease';
+            
+            // Toggle classes
+            sidebar.classList.toggle('collapsed');
+            if (topBar) topBar.classList.toggle('sidebar-collapsed');
+            if (mainContent) mainContent.classList.toggle('sidebar-collapsed');
+            if (pageContent) pageContent.classList.toggle('sidebar-collapsed');
+            
+            // Change icon direction with slight delay to match animation
+            setTimeout(() => {
+                if (sidebar.classList.contains('collapsed')) {
+                    toggleIcon.textContent = 'chevron_right';
+                } else {
+                    toggleIcon.textContent = 'chevron_left';
+                }
+            }, 150);
+        }
+    });
+});
+</script>

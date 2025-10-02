@@ -15,40 +15,541 @@ $mensaje = '';
 $tipo_mensaje = '';
 ?>
 
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
 <style>
-    ul li:nth-child(1).activo {
-        background: rgb(11, 150, 214) !important;
+  /* Layout */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+  }
+
+  /* Título de página */
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .page-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-title {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Cards modernas */
+  .justificacion-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+  }
+
+  .card-header {
+    background: rgb(233, 233, 233) !important;
+    border-bottom: none;
+    padding: 20px 24px;
+  }
+
+  .card-header h5 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    color: #1F2322;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-body {
+    padding: 20px 24px;
+  }
+
+  /* Elementos de información*/
+  .info-item {
+    border-bottom: 1px solid #f1f3f4;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+  }
+  
+  .info-item:last-child {
+    border-bottom: none;
+  }
+  
+  .info-label {
+    font-weight: 400;
+    color: #495057;
+    min-width: 140px;
+    display: inline-block;
+    font-size: 14px;
+  }
+  
+  .info-value {
+    color: #2c3e50;
+    font-weight: 400;
+    font-size: 14px;
+  }
+
+  /* Botones */
+  .btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 44px;
+    min-height: 44px;
+    line-height: 1;
+    margin-right: 10px;
+    margin-bottom: 15px;
+  }
+
+  .btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-modern:active {
+    transform: translateY(0);
+  }
+
+  .btn-modern .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Botón Volver */
+  .btn-volver {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+  }
+
+  .btn-volver:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botón Listado */
+  .btn-listado {
+    background: #6c757d !important;
+    border: 1px solid #6c757d !important;
+    color: #ffffff !important;
+  }
+
+  .btn-listado:hover {
+    background: #5a6268 !important;
+    border-color: #5a6268 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botón Limpiar */
+  .btn-limpiar {
+    background: #6c757d !important;
+    border: 1px solid #6c757d !important;
+    color: #ffffff !important;
+  }
+
+  .btn-limpiar:hover {
+    background: #5a6268 !important;
+    border-color: #5a6268 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botón Enviar */
+  .btn-enviar {
+    background: #1F2322 !important;
+    border: 1px solid #1F2322 !important;
+    color: #ffffff !important;
+  }
+
+  .btn-enviar:hover {
+    background: #333333 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* Formularios modernos */
+  .form-control {
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    color: #2c3e50;
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .form-control:focus {
+    border-color: #1F2322;
+    box-shadow: 0 0 0 3px rgba(31, 35, 34, 0.1);
+    outline: none;
+  }
+
+  .form-label {
+    font-weight: 400;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    display: block;
+    width: 100%;
+  }
+
+  .form-text {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 4px;
+  }
+
+  /* Alertas modernas */
+  .alert-custom {
+    border: none;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-size: 16px;
+  }
+
+  .alert-info {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    font-size: 16px;
+    color: #1F2322;
+    border-left: 4px solid #1F2322;
+  }
+
+  .alert-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+
+  .alert-header .material-icons {
+    font-size: 16px;
+    margin-right: 8px;
+    color: #1F2322;
+  }
+
+  .alert-header h6 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1F2322;
+  }
+
+  .alert-list {
+    margin: 0;
+    padding-left: 20px;
+    list-style: none;
+    font-size: 16px;
+  }
+
+  .alert-list li {
+    position: relative;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1F2322;
+    font-weight: 400;
+  }
+
+  .alert-list li:before {
+    content: "•";
+    color: #1F2322;
+    font-weight: bold;
+    position: absolute;
+    left: -16px;
+    font-size: 14px;
+  }
+
+  .alert-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .alert-warning {
+    background: #fff3e0;
+    color: #f57c00;
+    border-left: 4px solid #ff9800;
+  }
+
+  .alert-success {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border-left: 4px solid #4caf50;
+  }
+
+  .alert-danger {
+    background: #ffebee;
+    color: #c62828;
+    border-left: 4px solid #f44336;
+  }
+
+  /* Badges modernos */
+  .badge-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .badge-estado-tardanza {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+
+  .badge-estado-temprana {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border: 1px solid #e1bee7;
+  }
+
+  .badge-estado-completa {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+  }
+
+  .badge-estado-curso {
+    background: #fff3e0;
+    color: #f57c00;
+    border: 1px solid #ffcc02;
+  }
+
+  /* Información del empleado estilo tarjeta */
+  .info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f3f4;
+  }
+
+  .info-item:last-child {
+    border-bottom: none;
+  }
+
+  .info-label {
+    font-weight: 400;
+    color: #495057;
+    min-width: 140px;
+    display: inline-block;
+    font-size: 14px;
+  }
+
+  .info-value {
+    color: #2c3e50;
+    font-weight: 400;
+    font-size: 14px;
+    text-align: left;
+    flex: 1;
+  }
+
+  /* Tablas modernas */
+  .table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #ffffff;
+  }
+
+  .table thead th {
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    padding: 0.75rem;
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+  }
+
+  .table thead th:last-child {
+    border-right: none;
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    background: #ffffff;
+  }
+
+  .table tbody tr:hover {
+    background: #f8f9fa;
+  }
+
+  .table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #e9ecef;
+    color: #343a40;
+    font-size: 0.875rem;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+
+  .table tbody td:last-child {
+    border-right: none;
+  }
+
+  /* Responsive para elementos de información */
+  @media (max-width: 768px) {
+    .info-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 0;
     }
     
-    .justificacion-card {
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        border-radius: 10px;
-        margin-bottom: 20px;
+    .info-label {
+      min-width: auto;
+      font-size: 13px;
+      font-weight: 400;
     }
     
-    .estado-badge {
-        font-size: 1em;
-        padding: 0.5em 1em;
-        border-radius: 20px;
+    .info-value {
+      font-size: 13px;
+      font-weight: 400;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .info-item {
+      padding: 8px 0;
     }
     
-    .estado-tardanza {
-        background-color: #dc3545;
-        color: white;
+    .info-label {
+      font-size: 12px;
+      font-weight: 400;
     }
     
-    .estado-temprana {
-        background-color: #6c757d;
-        color: white;
+    .info-value {
+      font-size: 12px;
+      font-weight: 400;
+      text-align: left;
+    }
+  }
+
+  /* Responsive para cards */
+  @media (max-width: 768px) {
+    .card-header {
+      padding: 15px 20px;
     }
     
-    .highlight-box {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        color: white;
-        border-radius: 10px;
-        padding: 20px;
-        text-align: center;
-        margin-bottom: 20px;
+    .card-header h5 {
+      font-size: 16px;
+    }
+    
+    .card-body {
+      padding: 15px 20px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .card-header {
+      padding: 12px 16px;
+    }
+    
+    .card-header h5 {
+      font-size: 14px;
+    }
+    
+    .card-body {
+      padding: 12px 16px;
+    }
+  }
+    
+  .estado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  
+  .estado-tardanza {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+
+  .estado-tardanza .material-icons {
+    color: #ef4444;
+    font-size: 14px;
+    margin-right: 2px;
+  }
+  
+  .estado-temprana {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border: 1px solid #e1bee7;
+  }
+
+  .estado-temprana .material-icons {
+    color: #8b5cf6;
+    font-size: 14px;
+    margin-right: 2px;
     }
     
     .form-control:focus {
@@ -86,16 +587,45 @@ $tipo_mensaje = '';
         box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     
+    .form-text-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        width: 100%;
+    }
+    
     .textarea-counter {
-        position: absolute;
-        bottom: 10px;
-        right: 15px;
         font-size: 0.8em;
+        color: #dc3545;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+    
+    .form-text {
+        font-size: 0.8rem;
         color: #6c757d;
+        margin-bottom: 0;
+        flex: 1;
+        margin-right: 16px;
+    }
+    
+    .form-section-container {
+        margin-bottom: 24px;
+        background: #ffffff;
+        border-radius: 8px;
     }
     
     .form-group {
         position: relative;
+        margin-bottom: 0;
+    }
+    
+    .form-actions {
+        display: flex;
+        justify-content: flex-start;
+        gap: 12px;
+        margin-top: 24px;
     }
 </style>
 
@@ -106,6 +636,8 @@ $tipo_mensaje = '';
 
 <!-- inicio del contenido principal -->
 <div class="page-content">
+    
+    <h1 class="page-title">Justificar Asistencia</h1>
     
     <?php
     include '../modelo/conexion.php';
@@ -208,17 +740,10 @@ $tipo_mensaje = '';
     $justificacion_data = $tiene_justificacion ? $justificacion_actual->fetch_object() : null;
     ?>
 
-    <!-- Encabezado -->
-    <div class="highlight-box">
-        <h3><i class="fa-solid fa-file-text"></i> Justificar Asistencia</h3>
-        <p class="mb-0">Empleado: <?= ucwords(strtolower($datos->nombre_empleado . " " . $datos->apellido)) ?></p>
-        <small><?= date('d/m/Y', strtotime($datos->fecha_asistencia)) ?></small>
-    </div>
-
     <!-- Mostrar mensaje si existe -->
     <?php if ($mensaje): ?>
     <div class="alert alert-<?= $tipo_mensaje ?> alert-custom alert-dismissible fade show" role="alert">
-        <i class="fa-solid fa-<?= $tipo_mensaje == 'success' ? 'check-circle' : ($tipo_mensaje == 'warning' ? 'exclamation-triangle' : 'times-circle') ?>"></i>
+        <span class="material-icons"><?= $tipo_mensaje == 'success' ? 'check_circle' : ($tipo_mensaje == 'warning' ? 'warning' : 'error') ?></span>
         <?= $mensaje ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
@@ -226,11 +751,11 @@ $tipo_mensaje = '';
 
     <!-- Botones de navegación -->
     <div class="mb-3">
-        <a href="detalle_asistencia.php?id=<?= $datos->id_asistencia ?>" class="btn btn-secondary">
-            <i class="fa-solid fa-arrow-left"></i> Volver a Detalles
+        <a href="detalle_asistencia.php?id=<?= $datos->id_asistencia ?>" class="btn btn-modern btn-volver">
+            <span class="material-icons">arrow_back</span> Volver a Detalles
         </a>
-        <a href="inicio.php" class="btn btn-outline-secondary">
-            <i class="fa-solid fa-list"></i> Ver Listado
+        <a href="inicio.php" class="btn btn-modern btn-listado">
+            <span class="material-icons">list</span> Ver Listado
         </a>
     </div>
 
@@ -238,54 +763,84 @@ $tipo_mensaje = '';
         <!-- Resumen de la Incidencia -->
         <div class="col-lg-5">
             <div class="card justificacion-card">
-                <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0"><i class="fa-solid fa-exclamation-triangle"></i> Resumen de la Incidencia</h5>
+                <div class="card-header">
+                    <h5 class="mb-0"><span class="material-icons">person</span> Información del Empleado</h5>
                 </div>
                 <div class="card-body">
-                    <div class="info-resumen">
-                        <strong>Empleado:</strong><br>
-                        <?= ucwords(strtolower($datos->nombre_empleado . " " . $datos->apellido)) ?>
-                        <br><small class="text-muted">DNI: <?= $datos->dni ?> | <?= ucwords(strtolower($datos->nombre_cargo)) ?></small>
+                    <div class="info-item">
+                        <div class="info-label">Nombre Completo:</div>
+                        <div class="info-value"><?= ucwords(strtolower($datos->nombre_empleado . " " . $datos->apellido)) ?></div>
                     </div>
                     
-                    <div class="info-resumen">
-                        <strong>Fecha:</strong> <?= date('d/m/Y', strtotime($datos->fecha_asistencia)) ?><br>
-                        <strong>Turno:</strong> <?= $datos->turno ? $datos->turno : 'No asignado' ?>
+                    <div class="info-item">
+                        <div class="info-label">DNI:</div>
+                        <div class="info-value"><?= $datos->dni ?></div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Cargo:</div>
+                        <div class="info-value"><?= ucwords(strtolower($datos->nombre_cargo)) ?></div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Fecha:</div>
+                        <div class="info-value"><?= date('d/m/Y', strtotime($datos->fecha_asistencia)) ?></div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Turno:</div>
+                        <div class="info-value"><?= $datos->turno ? $datos->turno : 'No asignado' ?></div>
+                    </div>
+                    
                         <?php if($datos->turno): ?>
-                        <br><small class="text-muted">
+                    <div class="info-item">
+                        <div class="info-label">Horario:</div>
+                        <div class="info-value">
                             <?= date('H:i', strtotime($datos->hora_entrada_programada)) ?> - 
                             <?= date('H:i', strtotime($datos->hora_salida_programada)) ?>
-                        </small>
-                        <?php endif; ?>
+                        </div>
                     </div>
+                    <?php endif; ?>
 
-                    <div class="info-resumen">
-                        <strong>Problema identificado:</strong><br>
+                    <div class="info-item">
+                        <div class="info-label">Estado:</div>
+                        <div class="info-value">
                         <span class="estado-badge <?= $datos->estado == 'Tardanza' ? 'estado-tardanza' : 'estado-temprana' ?>">
-                            <i class="fa-solid fa-<?= $datos->estado == 'Tardanza' ? 'clock' : 'arrow-left' ?>"></i>
+                                <span class="material-icons"><?= $datos->estado == 'Tardanza' ? 'warning' : 'arrow_back' ?></span>
                             <?= $datos->estado ?>
                         </span>
+                        </div>
+                    </div>
                         
                         <?php if($datos->estado == 'Tardanza' && $datos->minutos_tardanza > 0): ?>
-                        <br><small class="text-danger mt-2 d-block">
-                            <strong>Tardanza:</strong> <?= $datos->minutos_tardanza ?> minutos
-                            <br>Entrada: <?= date('H:i', strtotime($datos->entrada)) ?> 
+                    <div class="info-item">
+                        <div class="info-label">Detalle:</div>
+                        <div class="info-value">
+                            <strong>Tardanza:</strong> <?= $datos->minutos_tardanza ?> minutos<br>
+                            <small class="text-muted">
+                                Entrada: <?= date('H:i', strtotime($datos->entrada)) ?> 
                             (Programada: <?= date('H:i', strtotime($datos->hora_entrada_programada)) ?>)
                         </small>
+                        </div>
+                    </div>
                         <?php endif; ?>
                         
                         <?php if($datos->estado == 'Salida temprana' && $datos->minutos_temprano > 0): ?>
-                        <br><small class="text-warning mt-2 d-block">
-                            <strong>Salida temprana:</strong> <?= $datos->minutos_temprano ?> minutos antes
-                            <br>Salida: <?= date('H:i', strtotime($datos->salida)) ?> 
+                    <div class="info-item">
+                        <div class="info-label">Detalle:</div>
+                        <div class="info-value">
+                            <strong>Salida temprana:</strong> <?= $datos->minutos_temprano ?> minutos<br>
+                            <small class="text-muted">
+                                Salida: <?= date('H:i', strtotime($datos->salida)) ?> 
                             (Programada: <?= date('H:i', strtotime($datos->hora_salida_programada)) ?>)
                         </small>
-                        <?php endif; ?>
+                        </div>
                     </div>
+                    <?php endif; ?>
 
                     <?php if($tiene_justificacion): ?>
                     <div class="alert alert-info alert-custom">
-                        <h6><i class="fa-solid fa-info-circle"></i> Justificación Actual:</h6>
+                        <h6><span class="material-icons">info</span> Justificación Actual:</h6>
                         <p class="mb-2"><?= htmlspecialchars($justificacion_data->motivo) ?></p>
                         <span class="badge <?= $justificacion_data->aprobado ? 'bg-success' : 'bg-warning text-dark' ?>">
                             <?= $justificacion_data->aprobado ? 'Aprobada' : 'Pendiente de aprobación' ?>
@@ -299,10 +854,10 @@ $tipo_mensaje = '';
         <!-- Formulario de Justificación -->
         <div class="col-lg-7">
             <div class="card justificacion-card">
-                <div class="card-header bg-primary text-white">
+                <div class="card-header">
                     <h5 class="mb-0">
-                        <i class="fa-solid fa-pen"></i> 
-                        <?= $tiene_justificacion ? 'Modificar Justificación' : 'Registrar Justificación' ?>
+                        <span class="material-icons">edit</span> 
+                        Registrar Justificación
                     </h5>
                 </div>
                 <div class="card-body">
@@ -310,74 +865,71 @@ $tipo_mensaje = '';
                         <input type="hidden" name="id_empleado" value="<?= $datos->id_empleado ?>">
                         <input type="hidden" name="fecha" value="<?= $datos->fecha_asistencia ?>">
                         
-                        <!-- Motivos sugeridos -->
-                        <div class="mb-4">
-                            <label class="form-label"><strong>Motivos frecuentes (opcional):</strong></label>
-                            <div class="row">
-                                <?php 
-                                $motivos_sugeridos = [
-                                    'Problemas de transporte público',
-                                    'Emergencia médica personal',
-                                    'Cita médica programada',
-                                    'Emergencia familiar',
-                                    'Problemas de tráfico excepcional',
-                                    'Fallo de alarma/despertador',
-                                    'Problemas con vehículo personal',
-                                    'Trámite administrativo urgente'
-                                ];
-                                
-                                foreach($motivos_sugeridos as $motivo): ?>
-                                <div class="col-md-6 mb-2">
-                                    <div class="card motivo-sugerido" onclick="seleccionarMotivo('<?= $motivo ?>')">
-                                        <div class="card-body p-2 text-center">
-                                            <small><?= $motivo ?></small>
-                                        </div>
+                        <!-- Contenedor Motivos frecuentes -->
+                        <div class="form-section-container">
+                            <div class="form-group">
+                                <label for="motivo_sugerido" class="form-label">Motivos frecuentes (opcional):</label>
+                                <select class="form-control" id="motivo_sugerido" onchange="seleccionarMotivoCombo()">
+                                    <option value="">Seleccione un motivo frecuente...</option>
+                                    <option value="Problemas de transporte público">Problemas de transporte público</option>
+                                    <option value="Emergencia médica personal">Emergencia médica personal</option>
+                                    <option value="Cita médica programada">Cita médica programada</option>
+                                    <option value="Emergencia familiar">Emergencia familiar</option>
+                                    <option value="Problemas de tráfico excepcional">Problemas de tráfico excepcional</option>
+                                    <option value="Fallo de alarma/despertador">Fallo de alarma/despertador</option>
+                                    <option value="Problemas con vehículo personal">Problemas con vehículo personal</option>
+                                    <option value="Trámite administrativo urgente">Trámite administrativo urgente</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Contenedor Detalle del motivo -->
+                        <div class="form-section-container">
+                            <div class="form-group">
+                                <label for="motivo" class="form-label">
+                                    Detalle del motivo de la tardanza: *</strong>
+                                </label>
+                                <textarea class="form-control" 
+                                          id="motivo" 
+                                          name="motivo" 
+                                          rows="6" 
+                                          maxlength="500" 
+                                          placeholder="Describa detalladamente el motivo de su tardanza. Sea específico y honesto en su explicación..."
+                                          required
+                                          oninput="contarCaracteres()"><?= $tiene_justificacion ? htmlspecialchars($justificacion_data->motivo) : '' ?></textarea>
+                                <div class="form-text-container">
+                                    <small class="form-text text-muted">
+                                        Sea claro y específico en su explicación.
+                                    </small>
+                                    <div class="textarea-counter">
+                                        <span id="contador">0</span>/500 caracteres
                                     </div>
                                 </div>
-                                <?php endforeach; ?>
                             </div>
                         </div>
 
-                        <!-- Área de texto para el motivo -->
-                        <div class="form-group mb-4">
-                            <label for="motivo" class="form-label">
-                                <strong>Detalle del motivo de la <?= strtolower($datos->estado) ?>: *</strong>
-                            </label>
-                            <textarea class="form-control" 
-                                      id="motivo" 
-                                      name="motivo" 
-                                      rows="6" 
-                                      maxlength="500" 
-                                      placeholder="Describa detalladamente el motivo de su <?= strtolower($datos->estado) ?>. Sea específico y honesto en su explicación..."
-                                      required
-                                      oninput="contarCaracteres()"><?= $tiene_justificacion ? htmlspecialchars($justificacion_data->motivo) : '' ?></textarea>
-                            <div class="textarea-counter">
-                                <span id="contador">0</span>/500 caracteres
+                        <!-- Información importante -->
+                        <div class="alert alert-info alert-custom mb-4">
+                            <div class="alert-header">
+                                <span class="material-icons">info</span>
+                                <h6>Importante:</h6>
                             </div>
-                            <small class="form-text text-muted">
-                                Mínimo 10 caracteres. Sea claro y específico en su explicación.
-                            </small>
-                        </div>
-
-                        <!-- Información adicional -->
-                        <div class="alert alert-info alert-custom">
-                            <h6><i class="fa-solid fa-info-circle"></i> Importante:</h6>
-                            <ul class="mb-0 ps-3">
+                            <ul class="alert-list">
                                 <li>La justificación será revisada por su supervisor</li>
                                 <li>Proporcione información veraz y detallada</li>
                                 <li>Puede adjuntar documentos de respaldo posteriormente</li>
-                                <li><?= $tiene_justificacion ? 'Al modificar, el estado volverá a "Pendiente"' : 'Una vez enviada, podrá ser modificada hasta su aprobación' ?></li>
+                                <li>Una vez enviada, podrá ser modificada hasta su aprobación</li>
                             </ul>
                         </div>
 
                         <!-- Botones de acción -->
-                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <button type="button" class="btn btn-outline-secondary btn-custom" onclick="limpiarFormulario()">
-                                <i class="fa-solid fa-eraser"></i> Limpiar
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-modern btn-limpiar" onclick="limpiarFormulario()">
+                                <span class="material-icons">clear</span> Limpiar
                             </button>
-                            <button type="submit" class="btn btn-primary btn-custom" id="btnEnviar">
-                                <i class="fa-solid fa-paper-plane"></i> 
-                                <?= $tiene_justificacion ? 'Actualizar Justificación' : 'Enviar Justificación' ?>
+                            <button type="submit" class="btn btn-modern btn-enviar" id="btnEnviar">
+                                <span class="material-icons">send</span> 
+                                Enviar Justificación
                             </button>
                         </div>
                     </form>
@@ -391,7 +943,7 @@ $tipo_mensaje = '';
         <div class="col-12">
             <div class="card justificacion-card">
                 <div class="card-header bg-secondary text-white">
-                    <h5 class="mb-0"><i class="fa-solid fa-history"></i> Historial de Justificaciones</h5>
+                    <h5 class="mb-0"><span class="material-icons">history</span> Historial de Justificaciones</h5>
                 </div>
                 <div class="card-body">
                     <?php
@@ -411,7 +963,7 @@ $tipo_mensaje = '';
                     
                     <?php if($historial_just->num_rows > 0): ?>
                     <div class="table-responsive">
-                        <table class="table table-sm table-striped">
+                        <table class="table table-bordered table-hover w-100">
                             <thead>
                                 <tr>
                                     <th>Fecha</th>
@@ -438,8 +990,10 @@ $tipo_mensaje = '';
                     </div>
                     <?php else: ?>
                     <div class="alert alert-info alert-custom">
-                        <i class="fa-solid fa-info-circle"></i> 
-                        No hay justificaciones anteriores registradas.
+                        <div class="alert-header">
+                            <span class="material-icons">info</span>
+                            <h6>No hay justificaciones anteriores registradas.</h6>
+                        </div>
                     </div>
                     <?php endif; ?>
                 </div>
@@ -451,10 +1005,27 @@ $tipo_mensaje = '';
 
 <!-- JavaScript personalizado -->
 <script>
-function seleccionarMotivo(motivo) {
-    document.getElementById('motivo').value = motivo + '. ';
-    document.getElementById('motivo').focus();
+function seleccionarMotivoCombo() {
+    const select = document.getElementById('motivo_sugerido');
+    const motivo = select.value;
+    
+    if (motivo) {
+        const textarea = document.getElementById('motivo');
+        const textoActual = textarea.value.trim();
+        
+        // Si ya hay texto, agregar el motivo al final
+        if (textoActual) {
+            textarea.value = textoActual + ' ' + motivo + '. ';
+        } else {
+            textarea.value = motivo + '. ';
+        }
+        
+        textarea.focus();
     contarCaracteres();
+        
+        // Limpiar la selección del combobox
+        select.value = '';
+    }
 }
 
 function contarCaracteres() {

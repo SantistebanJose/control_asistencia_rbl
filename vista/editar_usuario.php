@@ -35,7 +35,63 @@ $rol_actual = isset($_SESSION['rol']) ? $_SESSION['rol'] : 'usuario';
 include '../controlador/controlador_editar_usuario.php';
 ?>
 
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
 <style>
+  /* Layout específico para editar_usuario.php */
+  .page-content {
+    margin-left: 260px;
+    margin-top: 81px;
+    padding: 25px 30px;
+    background: rgb(248, 248, 248);
+    min-height: calc(100vh - 81px);
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+
+  .page-content.sidebar-collapsed {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-content {
+      margin-left: 60px;
+      margin-top: 70px;
+      padding: 15px 20px;
+      width: calc(100% - 60px);
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .page-content {
+      margin-left: 50px;
+      margin-top: 60px;
+      padding: 10px 15px;
+      width: calc(100% - 50px);
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+    }
+  }
+
   ul li:nth-child(2).activo{
     background: rgb(11, 150, 214) !important;
   }
@@ -120,21 +176,73 @@ include '../controlador/controlador_editar_usuario.php';
     margin-top: 2px;
   }
 
-  .btn-formulario {
+  /* Botones modernos consistentes con otras páginas */
+  .btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 44px;
+    min-height: 44px;
+    line-height: 1;
+  }
+
+  .btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-modern:active {
+    transform: translateY(0);
+  }
+
+  .btn-modern .material-icons {
+    font-size: 1.1rem;
+  }
+
+  /* Botón Actualizar */
+  .btn-actualizar {
     background: #1F2322 !important;
     border: 1px solid #1F2322 !important;
-    border-radius: 4px;
     color: #ffffff !important;
-    padding: 0.5rem 1rem !important;
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    height: 36px !important;
-    transition: all 0.2s ease !important;
   }
-  .btn-formulario:hover {
+
+  .btn-actualizar:hover {
     background: #333333 !important;
     border-color: #333333 !important;
     color: #ffffff !important;
+  }
+
+  /* Botón Desbloquear */
+  .btn-desbloquear {
+    background: #28a745 !important;
+    border: 1px solid #28a745 !important;
+    color: #ffffff !important;
+  }
+
+  .btn-desbloquear:hover {
+    background: #218838 !important;
+    border-color: #218838 !important;
+    color: #ffffff !important;
+  }
+
+  /* Botón Volver */
+  .btn-volver {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    color: #1F2322 !important;
+  }
+
+  .btn-volver:hover {
+    background: #f8f9fa !important;
+    color: #1F2322 !important;
   }
 
   .required-field {
@@ -158,14 +266,45 @@ include '../controlador/controlador_editar_usuario.php';
     flex-wrap: wrap;
   }
 
+  /* Responsive para botones */
   @media (max-width: 768px) {
     .form-actions {
       flex-direction: column;
+      gap: 15px;
       align-items: stretch;
     }
-    
-    .form-actions .btn-group {
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-modern {
+      width: 100%;
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .form-actions {
+      padding: 15px 20px;
+    }
+
+    .btn-group {
+      gap: 8px;
+    }
+
+    .btn-modern {
+      height: 40px;
+      min-height: 40px;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+    }
+
+    .btn-modern .material-icons {
+      font-size: 1rem;
     }
   }
 </style>
@@ -177,7 +316,6 @@ include '../controlador/controlador_editar_usuario.php';
 
 <!-- inicio del contenido principal -->
 <div class="page-content">
-
   <div class="form-container">
     <div class="form-section">
       <h4 class="lbl-titulo">
@@ -325,20 +463,18 @@ include '../controlador/controlador_editar_usuario.php';
           <small class="text-muted"><span class="required-field">*</span> Campos obligatorios</small>
         </div>
         <div class="btn-group">
-          <button type="submit" name="btn-actualizar-usuario" class="btn-formulario">
-            <i class="fa-solid fa-save"></i> Actualizar Usuario
-          </button>
-          
+          <a href="usuario.php" class="btn-modern btn-volver">
+            <span class="material-icons">arrow_back</span> Volver al Listado
+          </a>
           <?php if ($usuario_data->bloqueado == 1): ?>
-            <a href="usuario.php?action=unlock&id=<?=$id_usuario?>" class="btn-formulario" 
+            <a href="usuario.php?action=unlock&id=<?=$id_usuario?>" class="btn-modern btn-desbloquear" 
                onclick="return confirm('¿Desbloquear este usuario?')">
-              <i class="fa-solid fa-unlock"></i> Desbloquear
+              <span class="material-icons">lock_open</span> Desbloquear
             </a>
           <?php endif; ?>
-          
-          <a href="usuario.php" class="btn-formulario">
-            <i class="fa-solid fa-arrow-left"></i> Volver al Listado
-          </a>
+          <button type="submit" name="btn-actualizar-usuario" class="btn-modern btn-actualizar">
+            <span class="material-icons">save</span> Actualizar Usuario
+          </button>
         </div>
       </div>
 
