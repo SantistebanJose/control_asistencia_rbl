@@ -155,7 +155,6 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
     font-weight: 300;
     margin-bottom: 0.5rem;
     line-height: 1;
-    margin-top: 0.5rem;
   }
 
   .stats-number.primary { color: var(--yellow-accent); }
@@ -190,7 +189,6 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 
 <!-- inicio del contenido principal -->
 <div class="page-content">
-
   <h1 class="page-title">Control de Asistencia</h1>
 
   <!-- Resumen del día -->
@@ -430,11 +428,9 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
 
 </div>
 <!-- fin del contenido principal -->
-
 <!-- Scripts específicos para esta página -->
 <script>
 // Scripts específicos para la página de inicio (si se necesitan en el futuro)
 </script>
-
 <!-- por ultimo se carga el footer -->
 <?php require('./layout/footer.php'); ?>

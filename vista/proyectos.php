@@ -5,6 +5,9 @@ if (empty($_SESSION['nombre']) and empty($_SESSION['apellido'])) {
   exit;
 }
 
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
 include '../modelo/conexion.php';
 
 // Incluir funciones del controlador para obtener datos
